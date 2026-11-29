@@ -600,6 +600,7 @@ function BOOT_GAME(S,name){
   };
   function ping(){S.ls.set('nh_playing',JSON.stringify({g:name,t:Date.now()}))}
   ping();setInterval(ping,20000);
+  addEventListener('beforeunload',function(e){e.preventDefault();e.returnValue=''});
   addEventListener('pagehide',function(){S.ls.set('nh_playing','');S.log(name,Math.round((Date.now()-t0)/1000))});
   if(S.ls.get('nh_fr')==='1')fr.start();
 }
