@@ -583,7 +583,7 @@ function SHARED(){
 function BOOT_GAME(S,name){
   var d=document,b=d.createElement('button'),p=d.createElement('div'),z=d.createElement('div'),t0=Date.now();
   b.id='m';b.textContent='\u2261';p.id='p';p.className='nh';p.hidden=true;z.id='tz';z.hidden=true;
-  p.innerHTML='<div class="r"><span class="l on" data-t="0">friends</span><span class="l" data-t="1">tab</span><span class="l" data-t="2" style="margin-left:auto">close</span></div><div id="c1"></div><div id="c0" hidden></div>';
+  p.innerHTML='<div class="r"><span class="l on" data-t="0">friends</span><span class="l" data-t="1">tab</span><span class="l" data-t="r">refresh</span><span class="l" data-t="2" style="margin-left:auto">close</span></div><div id="c1"></div><div id="c0" hidden></div>';
   d.body.append(b,p,z);
   var c0=d.getElementById('c0'),c1=d.getElementById('c1'),tabs=p.querySelectorAll('[data-t]');
   S.cloak(c0,'New Tab');
@@ -593,6 +593,7 @@ function BOOT_GAME(S,name){
   b.onclick=function(){p.hidden=!p.hidden;if(!p.hidden&&!c1.hidden)fr.start()};
   p.onclick=function(e){
     var t=e.target.dataset&&e.target.dataset.t;if(t==null)return;
+    if(t==='r'){rf();return}
     if(t==='2'){p.hidden=true;return}
     c1.hidden=t!=='0';c0.hidden=t!=='1';
     for(var i=0;i<2;i++)tabs[i].classList.toggle('on',String(i)===t);
@@ -600,7 +601,8 @@ function BOOT_GAME(S,name){
   };
   function ping(){S.ls.set('nh_playing',JSON.stringify({g:name,t:Date.now()}))}
   ping();setInterval(ping,20000);
-  addEventListener('beforeunload',function(e){e.preventDefault();e.returnValue=''});
+  function rf(){var f=d.getElementById('g');if(!f||(!f.getAttribute('srcdoc')&&!f.getAttribute('src')))return;var s=d.getElementById('s');if(s)s.remove();f.parentNode.replaceChild(f.cloneNode(false),f)}
+  addEventListener('beforeunload',function(e){e.preventDefault();e.returnValue='';if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;setTimeout(rf,0)});
   addEventListener('pagehide',function(){S.ls.set('nh_playing','');S.log(name,Math.round((Date.now()-t0)/1000))});
   if(S.ls.get('nh_fr')==='1')fr.start();
 }
