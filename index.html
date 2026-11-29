@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NovHub</title><link id="fv" rel="icon" href="data:,">
+<title>New Tab</title><link id="fv" rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:#0d0f24;color:#e6e8f5;font:14px Arial,Helvetica,sans-serif}
@@ -984,12 +984,14 @@ async function rlive(){
 if(/^https?:/.test(location.protocol))ls.set('nh_src',location.href.split('#')[0]);
 function relaunch(){
   const w=window.open('about:blank','_blank');if(!w){alert('allow popups for this site');return}
-  const s=ls.get('nh_src'),go=h=>{w.document.open();w.document.write(h);w.document.close();window.close();setTimeout(()=>{location.replace('about:blank')},300)};
+  const s=ls.get('nh_src'),go=h=>{nhA=0;w.document.open();w.document.write(h);w.document.close();window.close();setTimeout(()=>{location.replace('about:blank')},300)};
   (s?fetch(s,{cache:'reload'}).then(r=>{if(!r.ok)throw 0;return r.text()}):Promise.reject()).then(go,()=>go(ORIG));
 }
 function nu(id){$('#nu').hidden=false;$('#nu').dataset.id=id;$('#nus').hidden=false}
 $('#nu').onclick=e=>{const a=e.target.closest('a');if(!a)return;if(a.dataset.k==='i'){ls.set('nh_ign',$('#nu').dataset.id);$('#nu').hidden=true;$('#nus').hidden=true}else relaunch()};
 $('#rl').onclick=relaunch;
 rdraw();rsync(1);rlive();setInterval(()=>{if(!document.hidden)rsync(0)},300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)rsync(0)});
-S.cloak($('#ck'),'NovHub');S.saved('NovHub');look();show('home');
+S.cloak($('#ck'),'New Tab');S.saved('New Tab');look();show('home');
+let nhA=0;['pointerdown','keydown','touchstart'].forEach(v=>addEventListener(v,()=>{nhA=1},{once:true,capture:true}));
+addEventListener('beforeunload',e=>{if(!nhA)return;e.preventDefault();e.returnValue=''});
 </script></body></html>
