@@ -1193,18 +1193,27 @@ function BOOT_GAME(S,name){
   var fr=S.friends(c1,{game:name,
     toast:function(x){z.textContent=x;z.hidden=false;clearTimeout(z._t);z._t=setTimeout(function(){z.hidden=true},4000)},
     onunread:function(n){b.textContent=n?'\u2261 '+n:'\u2261'}});
-  b.onclick=function(){p.hidden=!p.hidden;if(!p.hidden&&!c1.hidden)fr.start()};
+  function gfocus(){var g=d.getElementById('g');if(g){try{g.focus();g.contentWindow&&g.contentWindow.focus()}catch(e){}}}
+  b.onclick=function(){p.hidden=!p.hidden;if(!p.hidden&&!c1.hidden)fr.start();if(p.hidden)gfocus()};
+  /* if keyboard focus is stuck on this outer page (not the game), pass the keys into the game */
+  function fwd(e){
+    if(e.isTrusted===false)return;var t=e.target;if(t&&t!==d.body&&t!==d.documentElement)return;
+    var g=d.getElementById('g');if(!g)return;
+    try{var w=g.contentWindow,doc=g.contentDocument;if(!w||!doc)return;
+      doc.dispatchEvent(new w.KeyboardEvent(e.type,{key:e.key,code:e.code,location:e.location,repeat:e.repeat,ctrlKey:e.ctrlKey,shiftKey:e.shiftKey,altKey:e.altKey,metaKey:e.metaKey,keyCode:e.keyCode,which:e.which,bubbles:true,cancelable:true}))}catch(x){}
+  }
+  addEventListener('keydown',fwd,true);addEventListener('keyup',fwd,true);
   p.onclick=function(e){
     var t=e.target.dataset&&e.target.dataset.t;if(t==null)return;
     if(t==='r'){rf();return}
-    if(t==='2'){p.hidden=true;return}
+    if(t==='2'){p.hidden=true;gfocus();return}
     c1.hidden=t!=='0';c0.hidden=t!=='1';
     for(var i=0;i<2;i++)tabs[i].classList.toggle('on',String(i)===t);
     if(t==='0')fr.start();
   };
   function ping(){S.ls.set('nh_playing',JSON.stringify({g:name,t:Date.now()}))}
   ping();setInterval(ping,20000);
-  function rf(){var f=d.getElementById('g');if(!f||(!f.getAttribute('srcdoc')&&!f.getAttribute('src')))return;var s=d.getElementById('s');if(s)s.remove();f.parentNode.replaceChild(f.cloneNode(false),f)}
+  function rf(){var f=d.getElementById('g');if(!f||(!f.getAttribute('srcdoc')&&!f.getAttribute('src')))return;var s=d.getElementById('s');if(s)s.remove();var n=f.cloneNode(false);f.parentNode.replaceChild(n,f);n.addEventListener('load',gfocus)}
   function tl(){var t=S.ls.get('nh_t')||'New Tab',i=S.ls.get('nh_i')||'data:,',l=d.querySelector('link[rel~=icon]');d.title=t;if(!l){l=d.createElement('link');l.rel='icon';d.head.appendChild(l)}l.href='data:,';setTimeout(function(){l.href=i},30)}
   addEventListener('beforeunload',function(e){e.preventDefault();e.returnValue='';if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;setTimeout(function(){rf();tl()},0)});
   addEventListener('pagehide',function(){S.ls.set('nh_playing','');S.log(name,Math.round((Date.now()-t0)/1000))});
@@ -1219,6 +1228,7 @@ const SHIM='<scr'+'ipt>(function(){try{var U=window.URL;'
   +'function N(u,b){var a=fx(b);try{return a===undefined?new U(u):new U(u,a)}catch(e){if(a===undefined&&!/^about:/i.test(document.baseURI))return new U(u,document.baseURI);throw e}}'
   +'N.prototype=U.prototype;Object.setPrototypeOf(N,U);window.URL=N;'
   +'["pushState","replaceState"].forEach(function(k){var o=history[k];history[k]=function(){try{return o.apply(this,arguments)}catch(e){}}})'
+  +';["pointerdown","mousedown","touchstart","click"].forEach(function(t){addEventListener(t,function(){try{window.focus()}catch(e){}},true)})'
   +'}catch(e){}})();</scr'+'ipt>';
 const ALLOW=['fullscreen','autoplay','clipboard-read','clipboard-write','gamepad','microphone','camera','midi','accelerometer','gyroscope','magnetometer','encrypted-media',
   'geolocation','display-capture','screen-wake-lock','picture-in-picture','web-share','payment','usb','serial','hid','bluetooth','idle-detection',
@@ -1265,6 +1275,7 @@ function openGame(g,hook){
   iv=setInterval(()=>{if(w.closed){ctl.ac.abort();H.done()}},700);
   ctl.w=w;w.document.open();w.document.write(shell(g.n));w.document.close();
   const f=w.document.getElementById('g'),s=w.document.getElementById('s');
+  f.addEventListener('load',()=>{try{f.focus();f.contentWindow.focus()}catch(e){}});
   const say=t=>{try{if(s)s.textContent=t||''}catch(e){}H.prog(t)};
   /* click gate: shown on the game tab itself; nothing is fetched until the user clicks it */
   const cg=w.document.createElement('div');
