@@ -508,6 +508,55 @@ const GAMES=[
     url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/minesweeper.html",
     fetch:  true
   },
+
+
+  {
+    name:   "MotoX3m",
+    grid:   "https://cdn2.steamgriddb.com/thumb/5bb35a3cf74e9b55296f92efea03b856.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/1f48932d2cf45778dc4ecc056916178a.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/a433e9ef4ab45e38b9b9d31b170e9550.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/clmotox3mm.html",
+    fetch:  true
+  },
+
+  {
+    name:   "MotoX3m 2",
+    grid:   "https://cdn2.steamgriddb.com/thumb/f9c3c7c9c7a9f2a27ef9774680c7a7e7.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/b11a38c02cdcab38925bc9e8e7dc2479.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/0147c7858d3cdcb91fd47100303509ee.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/clmotox3m2.html",
+    fetch:  true
+  },
+
+
+  {
+    name:   "MotoX3m 3",
+    grid:   "https://cdn2.steamgriddb.com/thumb/a28832a43181ef67fa163b85b3c7ffbc.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/1779bdd97919a292600d78a7b88aef37.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/50cc228c7b3fc8aece8e76f7fe40cb48.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/clmotox3m3.html",
+    fetch:  true
+  },
+
+
+  {
+    name:   "MotoX3m Spooky Land",
+    grid:   "https://slopegameaz.io/data/image/motox3mspookyland.png",
+    banner: "https://i.ytimg.com/vi/tRr_Ob9W_fA/maxresdefault.jpg",
+    icon:   "https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=314,height=314,fit=cover,f=auto/3f8a297822df891a1c158576b6461014/moto-x3m-spooky-land-logo.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/clmotox3mspookyland.html",
+    fetch:  true
+  },
+
+  {
+    name:   "MotoX3m Winter",
+    grid:   "https://cdn2.steamgriddb.com/thumb/13193e73de15d21174a8b5e0e0a2e562.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/190cb89251e3f2074c2ff4bbf18157c5.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/4be2d139ea4a43e69d6581d22c1b16cb.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/clmotox3mwinter.html",
+    fetch:  true
+  },
+
   {
     name:   "Nubby's Number Factory",
     grid:   "https://cdn2.steamgriddb.com/thumb/3509f0a2f44b1887df91f7de2c06761d.jpg",
@@ -593,6 +642,17 @@ const GAMES=[
     url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/rounds.html",
     fetch:  true
   },
+
+  {
+    name:   "Run 3",
+    grid:   "https://cdn2.steamgriddb.com/thumb/15cb33efbb931b2dda5db64a5b19ef7e.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/06cdfee73fbb16ea0a84a5a59735c846.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/833cc7b10966fa0202801496bffccb37.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/clrun3.html",
+    fetch:  true
+  },
+
+
   {
     name:   "Slime Rancher",
     grid:   "https://cdn2.steamgriddb.com/thumb/475fadbe2153d029069c05befb0c4255.jpg",
@@ -718,7 +778,7 @@ const MC=[
     fetch:  true
   }
 ].map(GM);
-const PROXY='https://lms.rocket-soft.org/store/1047/setting/avatar.svg';
+const PROXY='https://d2s8dc4t0gtyuz.cloudfront.net/';
 const UI_CSS='.nh,.nh *{box-sizing:border-box}.nh{font:14px system-ui,sans-serif;color:#e6e8f5}'
 +'.nh .i,.nh input[type=text],.nh input[type=password],.nh textarea{background:#0b0c14;border:1px solid #333650;color:#fff;padding:7px 9px;border-radius:6px;font:inherit;width:100%}'
 +'.nh .b{background:#262a45;border:1px solid #3a3f66;color:#fff;padding:7px 12px;border-radius:6px;cursor:pointer;font:inherit}.nh .b:hover{background:var(--a,#7c6dfa)}.nh .b.pr{background:var(--a,#7c6dfa);border-color:var(--a,#7c6dfa)}.nh .b.dg{color:#f87171}'
@@ -1215,7 +1275,9 @@ function BOOT_GAME(S,name){
   ping();setInterval(ping,20000);
   function rf(){var f=d.getElementById('g');if(!f||(!f.getAttribute('srcdoc')&&!f.getAttribute('src')))return;var s=d.getElementById('s');if(s)s.remove();var n=f.cloneNode(false);f.parentNode.replaceChild(n,f);n.addEventListener('load',gfocus)}
   function tl(){var t=S.ls.get('nh_t')||'New Tab',i=S.ls.get('nh_i')||'data:,',l=d.querySelector('link[rel~=icon]');d.title=t;if(!l){l=d.createElement('link');l.rel='icon';d.head.appendChild(l)}l.href='data:,';setTimeout(function(){l.href=i},30)}
-  addEventListener('beforeunload',function(e){e.preventDefault();e.returnValue='';if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;setTimeout(function(){rf();tl()},0)});
+  function tg(){var t=S.ls.get('nh_t')||'New Tab';if(d.title!==t)tl()}
+  addEventListener('beforeunload',function(e){e.preventDefault();e.returnValue='';if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;setTimeout(function(){rf();tl()},0);[60,200,500,1200,2500].forEach(function(ms){setTimeout(tg,ms)})});
+  setInterval(tg,500);addEventListener('focus',tg);
   addEventListener('pagehide',function(){S.ls.set('nh_playing','');S.log(name,Math.round((Date.now()-t0)/1000))});
   if(S.ls.get('nh_fr')==='1')fr.start();
 }
@@ -1229,6 +1291,7 @@ const SHIM='<scr'+'ipt>(function(){try{var U=window.URL;'
   +'N.prototype=U.prototype;Object.setPrototypeOf(N,U);window.URL=N;'
   +'["pushState","replaceState"].forEach(function(k){var o=history[k];history[k]=function(){try{return o.apply(this,arguments)}catch(e){}}})'
   +';["pointerdown","mousedown","touchstart","click"].forEach(function(t){addEventListener(t,function(){try{window.focus()}catch(e){}},true)})'
+  +';try{var D=Object.getOwnPropertyDescriptor(Document.prototype,\"URL\");if(D&&D.get)Object.defineProperty(document,\"URL\",{configurable:true,get:function(){var u=D.get.call(document);if(u.indexOf(\"//\")>-1)return u;var b=document.baseURI;return b&&b.indexOf(\"//\")>-1?b:\"https://localhost/\"}})}catch(e){}'
   +'}catch(e){}})();</scr'+'ipt>';
 const ALLOW=['fullscreen','autoplay','clipboard-read','clipboard-write','gamepad','microphone','camera','midi','accelerometer','gyroscope','magnetometer','encrypted-media',
   'geolocation','display-capture','screen-wake-lock','picture-in-picture','web-share','payment','usb','serial','hid','bluetooth','idle-detection',
@@ -1321,7 +1384,7 @@ function openGame(g,hook){
 }
 
 /* ---------- games: featured + grid + detail page ---------- */
-let cur=null,ftT=null,ftI=0,ftN=0;
+let cur=null,ftT=null,ftI=0,ftN=0,gsy=0;
 function feat(){
   const p=S.pt(),r=Object.keys(p).filter(n=>p[n].l).sort((a,b)=>p[b].l-p[a].l).map(n=>GAMES.find(g=>g.n===n)).filter(Boolean).slice(0,5);
   if(r.length)return{l:r,t:'recently played'};
@@ -1347,6 +1410,7 @@ function play(g,btn,out){
   if(!c)setTimeout(end,2500);
 }
 function detail(g){
+  if(!cur)gsy=window.scrollY||document.documentElement.scrollTop||0;
   cur=g;ftStop();$('#gl').hidden=true;const d=$('#gd');d.hidden=false;
   const p=S.pt()[g.n]||{},day=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
   d.innerHTML='<div class="bn"><img src="'+E(g.b||g.g)+'" alt=""><button class="bk" data-a="bk">&larr; back</button></div>'
@@ -1354,7 +1418,7 @@ function detail(g){
     +'<div class="sts"><div><small>total playtime</small><b>'+(p.s?S.fmt(p.s):'-')+'</b></div><div><small>last played</small><b>'+(p.l?day(p.l):'-')+'</b></div></div><div class="s" id="gs" style="margin:10px 18px"></div>';
   scrollTo(0,0);
 }
-function back(){$('#gd').hidden=true;$('#gl').hidden=false;cur=null;ftDraw();ftStart()}
+function back(){$('#gd').hidden=true;$('#gl').hidden=false;cur=null;ftDraw();ftStart();const y=gsy;scrollTo(0,y);requestAnimationFrame(()=>{scrollTo(0,y);setTimeout(()=>scrollTo(0,y),120)})}
 $('#gr').innerHTML=GAMES.map((g,i)=>'<div class="t" data-i="'+i+'"><div class="im"><img loading="lazy" decoding="async" src="'+E(g.g)+'" alt=""></div><div class="n">'+E(g.n)+'</div></div>').join('');
 $('#cnt').textContent=GAMES.length+' games';
 $('#gr').onclick=e=>{const t=e.target.closest('.t');if(t)detail(GAMES[t.dataset.i])};
@@ -1636,7 +1700,10 @@ if(/^https?:/.test(location.protocol))ls.set('nh_src',location.href.split('#')[0
 function relaunch(){
   const w=window.open('about:blank','_blank');if(!w){alert('allow popups for this site');return}
   const s=ls.get('nh_src'),go=h=>{nhA=0;w.document.open();w.document.write(h);w.document.close();window.close();setTimeout(()=>{location.replace('about:blank')},300)};
-  (s?fetch(s,{cache:'reload'}).then(r=>{if(!r.ok)throw 0;return r.text()}):Promise.reject()).then(go,()=>go(ORIG));
+  /* beat CDN caches: jsdelivr /gh/ links -> raw github, plus a unique query so every relaunch is a cache miss */
+  const fresh=u=>{try{const x=new URL(u),m=/(^|\.)jsdelivr\.net$/i.test(x.hostname)&&x.pathname.match(/^\/gh\/([^/]+)\/([^@/]+)(?:@([^/]+))?\/(.+)$/);if(m){x.protocol='https:';x.hostname='raw.githubusercontent.com';x.pathname='/'+m[1]+'/'+m[2]+'/'+(m[3]||'main')+'/'+m[4]}x.searchParams.set('_nh',Date.now());return x.href}catch(e){return u}};
+  const get=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()});
+  (s?get(fresh(s)).catch(()=>get(s)):Promise.reject()).then(go,()=>go(ORIG));
 }
 function nu(id){$('#nu').hidden=false;$('#nu').dataset.id=id;$('#nus').hidden=false}
 $('#nu').onclick=e=>{const a=e.target.closest('a');if(!a)return;if(a.dataset.k==='i'){ls.set('nh_ign',$('#nu').dataset.id);$('#nu').hidden=true;$('#nus').hidden=true}else relaunch()};
@@ -1645,5 +1712,7 @@ rdraw();rsync(1);rlive();setInterval(()=>{if(!document.hidden)rsync(0)},300000);
 S.cloak($('#ck'),'New Tab');S.saved('New Tab');look();show('home');
 let nhA=0;['pointerdown','keydown','touchstart'].forEach(v=>addEventListener(v,()=>{nhA=1},{once:true,capture:true}));
 const nhTl=()=>{document.title=ls.get('nh_t')||'New Tab';let l=document.querySelector('link[rel~=icon]');if(!l){l=document.createElement('link');l.rel='icon';document.head.appendChild(l)}l.href='data:,';setTimeout(()=>{l.href=ls.get('nh_i')||'data:,'},30)};
-addEventListener('beforeunload',e=>{if(!nhA)return;e.preventDefault();e.returnValue='';setTimeout(nhTl,0)});
+const nhTg=()=>{const t=ls.get('nh_t')||'New Tab';if(document.title!==t)nhTl()};
+addEventListener('beforeunload',e=>{if(!nhA)return;e.preventDefault();e.returnValue='';setTimeout(nhTl,0);[60,200,500,1200,2500].forEach(ms=>setTimeout(nhTg,ms))});
+setInterval(nhTg,500);addEventListener('focus',nhTg);
 </script></body></html>
