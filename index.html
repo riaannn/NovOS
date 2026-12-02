@@ -109,12 +109,615 @@ label{display:block;margin:12px 0 4px;color:#8b90ad;font-size:12px}
 <h3>tab cloak</h3><div id="ck"></div><div class="r" style="margin-top:28px"><button class="b" id="rl">relaunch</button><span class="red" id="nus" hidden>New Update</span></div></section>
 </div>
 <script>
-const ORIG='<!doctype html>'+document.documentElement.outerHTML;const IMG='https://cdn2.steamgriddb.com/',RAW='https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/';
-const MIR=['https://fastly.jsdelivr.net/gh/riaannn/NovOS@main/Games%20html/','https://raw.githack.com/riaannn/NovOS/main/Games%20html/',RAW,'https://gcore.jsdelivr.net/gh/riaannn/NovOS@main/Games%20html/','https://rawcdn.githack.com/riaannn/NovOS/main/Games%20html/','https://cdn.statically.io/gh/riaannn/NovOS/main/Games%20html/','https://cdn.jsdelivr.net/gh/riaannn/NovOS@main/Games%20html/'];
+const ORIG='<!doctype html>'+document.documentElement.outerHTML;const RAW='https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/';
+const MIR=[RAW,'https://fastly.jsdelivr.net/gh/riaannn/NovOS@main/Games%20html/','https://raw.githack.com/riaannn/NovOS/main/Games%20html/','https://gcore.jsdelivr.net/gh/riaannn/NovOS@main/Games%20html/','https://rawcdn.githack.com/riaannn/NovOS/main/Games%20html/','https://cdn.statically.io/gh/riaannn/NovOS/main/Games%20html/','https://cdn.jsdelivr.net/gh/riaannn/NovOS@main/Games%20html/'];
 const urls=u=>u.indexOf(RAW)===0?MIR.map(m=>m+u.slice(RAW.length)):[u];
-const X=s=>!s?'':s[0]==='~'?IMG+s.slice(1):s[0]==='^'?RAW+s.slice(1):s;
-const GM=a=>({n:a[0],g:X(a[1]),b:X(a[2]),i:X(a[3]),u:X(a[4]),r:a[5]});
-const GAMES=[["20 Minutes Till Dawn","~thumb/ed80c5716d534376000b1fc615f4518f.jpg","~hero_thumb/0fdcfca5e4be5dd653fcfdfa4788c911.jpg","~icon/94c83444ad7225785cf634d94a286da0/32/160x160.png","^20%20Minutes%20Till%20Dawn.html",1],["Ages of Conflict","~thumb/d7b0e26cad60cc84a88365140e802474.jpg","~hero_thumb/f53d0ce77df68306b6aaae600e444355.jpg","~icon/16dbfd4b5c61386527dbf58f6d0cff7b/32/256x256.png","^AgesOfConflict%20(2).html",1],["Among Us","~thumb/09246ffb824ca2c5bc47a64cb302d3cb.jpg","~hero_thumb/c5136a36b0bdea61cf049154a776ecc2.jpg","~icon/c1b782bc1cdd29464a9d0e7298a91678/32/512x512.png","^amongus.html",1],["Angry Birds 2","~thumb/f85bcb0a9daf8ad46f5f14339e19987a.jpg","~hero_thumb/ede9a28e3faab252a9b93ed1b300de70.jpg","~icon/514ee3dbfcf30e6280f4a16f8a1c40be/32/512x512.png","https://raw.githubusercontent.com/riaannn/angry-birds-2/refs/heads/main/index.html",1],["Angry Birds Epic","~thumb/ac59323d5db1e846b88232a194286b26.jpg","~hero_thumb/6ea3a17abd40cbefedd8c506c0f4e0fd.jpg","https://i.imgur.com/ql7Gz9e.jpeg","^Angry%20Birds%20Epic.html",1],["Bad Piggies","~thumb/657a31af8fbe8343ec22cbe528c3cbfe.jpg","~hero_thumb/a315bb3296a043597fc3758b29dbe9ff.jpg","~icon_thumb/e723e2ae3e04e8028e119ee592e81974.png","^Bad%20Piggies.html",1],["Balatro","~thumb/704f72562168940fbfa7e9f01e0f84aa.jpg","~hero_thumb/e25c8f3b6421b1795ba83b623d1d82c0.jpg","~icon/066e25a0712b306a9b95230f6ec4a051.ico","^balatro(3).html",1],["Baldi's Basics","~thumb/7df86f327e06e70c62e7b8c9c093a7d5.jpg","~hero_thumb/bc871eb3ba2d7ea24e7c1eca913f06cb.jpg","~icon/729db3e07a09db3a41dc1734e04ce44e/32/256x256.png","^Baldi's%20Basics.html",1],["Block Blast","~thumb/6149979bc419b3dbd34daa3e99d25776.jpg","~hero_thumb/80655109fb8195970e9c5b46bb7775b2.jpg","~icon_thumb/9e16745e09e3c2f0c7a0c722a1b12af8.png","https://raw.githubusercontent.com/dudeluther/bb-port/refs/heads/main/index.html",1],["Bowmasters","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6noSgwOlS97ijnl5gemYxMrWwUqjrJxp7STXLBZ_evgO9opEv8YRPBF8H&s=10","https://cdn.aptoide.com/imgs/a/b/9/ab90b9dec0ec087d5df2b2d76118bd72_fgraphic.png","~icon_thumb/229b1c42c67f73dabb0df116445526ea.png","^BowMasters.html",1],["Brotato All Pain No Gain v1.15","https://i.ytimg.com/vi/MgdZGQxEGcc/sardefault.jpg?sqp=-oaymwEYCJUDENAFSFqQAgHyq4qpAwcIARUAAIhC&rs=AOn4CLANiHUZ55XP2DHOB_kAVVq2jreFsQ","~hero_thumb/33207b44a178cdb4fb6550b8a027732b.jpg","~icon/2e904afa80a8ca949f187f64ff2d15b2/32/256x256.png","^brotatopain.html",1],["Brotato New Dawn v1.13","~grid/6d6af712d02a059b358636645c036915.png","~hero_thumb/2b926646ad919f48e7bc25fa95c0c88a.jpg","~icon/2e904afa80a8ca949f187f64ff2d15b2/32/256x256.png","^Brotato.html",1],["Brotato Primal Dread v1.20","https://images.gog-statics.com/93188280df2f7f40ddfdc86ce97357b7daee50e36d5be455044169034add6a80.jpg","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4498220/2fb981a9829ca117250349730d535ee7813d8b86/page_bg_raw.jpg?t=1793640854","~icon/2e904afa80a8ca949f187f64ff2d15b2/32/256x256.png","^BrotatoPrimal.html",1],["Celeste","~thumb/0d45814d8f22968ee3cfe99b8904d746.jpg","~hero_thumb/0a552abf945aad2831a917bd58bbdc70.jpg","~icon/f7e6c85504ce6e82442c770f7c8606f0/24/256x256.png","^Celeste%20(1).html",1],["Clover Pit","~thumb/e79333b088968399d736de65d5f0222c.jpg","~hero_thumb/52075d4bdac6f71fdb7613f470ca2a86.jpg","~icon/078f65312167d70e83297ca2fbb8761c/32/256x256.png","^Clover%20Pit.html",1],["ClusterTruck","~thumb/298cb17c3d5afee17168371de158f85c.jpg","~hero_thumb/b169037388372dcbd818fd7b24c23062.png","~icon/97e49161287e7a4f9b745366e4f9431b/32/512x512.png","^clustertruck.html",1],["Cookie Clicker","~thumb/6342a41fa4ddb84665842c312aea3e0b.jpg","~hero_thumb/e1317cd5ba81bed3ce96b2578b5b3c44.jpg","~icon/806c0bf65a5cc8e89564ac7391bb3f76/32/256x256.png","^clcookieclickerFIXED.html",1],["Crossy Road","~thumb/2b37dcb0e189f4886f1a934da4c5cc0f.jpg","~hero_thumb/d8baddc195497f70ed815daebf4aaac6.jpg","~icon_thumb/d69bc0b1aeafcc63c7d99509a65e0492.png","^clcrossyroad.html",1],["Cuphead","~thumb/d15feb8148aab9951a15575df23ca2c0.jpg","~hero_thumb/23ce88322d3298cbfac813448612a1c9.jpg","~icon/bc704a858bd5ae7588f5f4da6a95fb2b/32/256x256.png","^Cuphead.html",1],["Dadish","~thumb/ae66880d9336a9fde9ec34472f49f397.jpg","~hero_thumb/b384cf1e04c25c0cd4c0194e16117be2.jpg","https://cdn.jsdelivr.net/gh/freebuisness/covers@main/357.png","^Dadish.html",1],["Dadish 2","~thumb/d22ee0196e941e806131587dfe38802f.png","https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1525320/capsule_616x353.jpg?t=1614538233","https://cdn.jsdelivr.net/gh/freebuisness/covers@main/355.png","^Dadish%202.html",1],["Dadish 3","~thumb/4ca3a07e1540ba75e04559dedaf1d70a.jpg","~hero_thumb/679df2ff70b899cc12f0e4ddecad9032.jpg","https://cdn.jsdelivr.net/gh/freebuisness/covers@main/356.png","^Dadish%203.html",1],["Dice A Million","~thumb/a8c63cbbe8b5c31d129c8295807e2893.png","~hero_thumb/d135a79d61ec5a78d3b675fdbde19617.jpg","https://apkvision.org/wp-content/uploads/2026/09/dice-a-million-1.jpg","^Dice%20a%20Million.html",1],["Escape Road","https://i.imgur.com/uoov9mH.png","https://img.magnific.com/free-photo/abstract-solid-shining-yellow-gradient-studio-wall-room-background_1258-70808.jpg?semt=ais_hybrid&w=740&q=80","https://avatars.githubusercontent.com/u/196004817?v=4","^Escape%20Road.html",1],["FISH","~thumb/de5e87e8474a2e0d2ed6d633801573bc.jpg","~hero_thumb/e29b651898164cea9eb79a6c7d4d361b.png","~icon/be7e14e5fdde96bbee86960a5a007e4b/32/512x512.png","^FISH.html",1],["Five Nights at Freddy's","~thumb/c7e30c4f80e9452d40245385c6572936.jpg","~hero_thumb/db36d4e03c06b2174e2eb289f98fad37.jpg","~icon/25e828afe5f637410a84442d27029c38/32/256x256.png","^Five%20Nights%20at%20Freddy's(1).html",1],["Five Nights at Freddy's 2","~thumb/e29bf70f227398b1790a631aafa71e55.jpg","~hero_thumb/9e983b1b19a0e55c4451389508ed40b0.jpg","~icon_thumb/fe7ee8fc1959cc7214fa21c4840dff0a.png","^Five%20Nights%20at%20Freddy's%202.html",1],["Five Nights at Freddy's 3","~thumb/ee60c22e4bfe1543ac99218d9376d56f.jpg","~hero_thumb/a6e813bfd3bad8a6f142ed29d4a88558.jpg","~icon_thumb/54a367d629152b720749e187b3eaa11b.png","^Five%20Nights%20at%20Freddy's%203(1).html",1],["Five Nights at Freddy's 4","~thumb/12cc97842f39de60ed91cd3740d551b2.jpg","~hero_thumb/ebc03fa648c2cd7da9d63b9ed835664e.jpg","~icon_thumb/39d352b0395ba768e18f042c6e2a8621.png","^Five%20Nights%20at%20Freddy's%204.html",1],["Five Nights at Freddy's 4 Halloween Edition","~thumb/642563560b43218dd570122c006f785d.jpg","~hero_thumb/e829ef65c088b7eac63bc2e15d941765.jpg","~icon_thumb/e570e7bc1c2caf5d2431fabd203c0c36.png","^Five%20Nights%20at%20Freddy's%204_%20Halloween(1).html",1],["Five Nights at Freddy's Pizzeria Simulator","~thumb/51060a71b320845fcb23e31f4550c257.jpg","~hero_thumb/f6b373606643e17448acc495e0f2dacb.jpg","~icon_thumb/d93ed5b6db83be78efb0d05ae420158e.png","^Five%20Nights%20at%20Freddy's_%20Pizza%20Simulator(1).html",1],["Five Nights at Freddy's Sister Location","~thumb/58672b837ee984722513f40096f5bd05.jpg","~hero_thumb/9782c50d0c747e4c0be05fc786a7709c.jpg","~icon_thumb/df6d2338b2b8fce1ec2f6dda0a630eb0.png","^Five%20Nights%20at%20Freddy's_%20World(1).html",1],["Five Nights at Freddy's Ultimate Custom Night","~thumb/34698bd23fc12010e0a390ce04f81b70.jpg","~hero_thumb/b798b781ff3e76af1548f71ab8b0feea.jpg","~icon_thumb/f3b7e5d3eb074cde5b76e26bc0fb5776.png","^Five%20Nights%20at%20Freddy's_%20Ultimate%20Custom%20Night(1).html",1],["Five Nights at Freddy's World","~thumb/53ba5bb19dddfe339330e09b2eeff372.jpg","~hero_thumb/f7f580e11d00a75814d2ded41fe8e8fe.jpg","~icon/135be22cf9925e829549d95e75bac07a/32/256x256.png","^Five%20Nights%20at%20Freddy's%204_%20Halloween(1).html",1],["Five Nights at Frickbears 3","~thumb/f911729fb0648cee0132520d2da82396.jpg","~hero_thumb/7401093a394c32f08ace2316adf1dcee.jpg","~icon_thumb/8ad9025a2a8e02ad98d7342feec7e5a4.png","^frickbears.html",1],["Gang Beasts","~thumb/66d39d2a5cb9dcc15b27cb22deee24fa.png","~hero_thumb/a33f9041667929bbc90828a4594cc0a3.jpg","https://image.api.playstation.com/vulcan/ap/rnd/202310/1216/1c6232385de9a836ac9c16ba5d2ddd1f632df409d7e807af.png","https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games html/gangbeastsinglefil.html",1],["Geometry Dash","~thumb/818d9d1eaede1c656acf1db6a10d9866.jpg","~hero_thumb/a9f7b62f1fa0212d6809420dc83023e8.jpg","~icon/750ed96f0d56d3346cda66d24bc0cbd5/32/256x256.png","https://school.euforiacs.com/f/WxUUCwMfSgMRHVoPCAgAHFoaAQsK/",0],["Getting Over It","~thumb/2157b6d660df50a65047393f125c07ab.jpg","~hero_thumb/0726e051d18e9ae347c103a30035f9a1.jpg","~icon_thumb/4bb1ec1ff58ad39558e8468054bfc469.png","^Getting%20Over%20It%20with%20Bennett%20Foddy.html",1],["Grand Theft Auto III","~thumb/7856a3a5b530f10a69bec1c57d90330e.jpg","~hero_thumb/00b76fddeaaa7d8c2c43d504b2babd8a.jpg","~icon/253614bbac999b38b5b60cae531c4969/32/256x256.png","^GTA3.html",1],["Grand Theft Auto Vice City","~thumb/76a9fd680119bf71fc910d611bdded45.png","~hero_thumb/5588902a8054f6e22ed3484c140ffc62.jpg","~icon_thumb/f420063e121d14a0e66d79946b28219a.png","^Grand%20Theft%20Auto%20Vice%20City.html",1],["Granny","~thumb/5788c89947da0ee5c644bb4368475cba.jpg","~hero_thumb/c625e524ec59839f5fbc5918b80ce3c8.jpg","https://img.utdstc.com/icon/307/95f/30795f2ffbff795738108567ba5ae03cef007e0eaf3c73a5b7a7733b7518dc68:200","^Granny%20(2).html",1],["Granny 2","~thumb/5fabd1b2d6e42870d9a828d7f18779c7.jpg","~hero_thumb/d38dbd48d274b662075848a4af06bb6f.jpg","https://play-lh.googleusercontent.com/iZ7NP-56YenT2dpgKEAw3n7IKFyu-S_9Iu3ayo28XYTgZpFtxsK_HXltV36pysSJqq8","^Granny2.html",1],["Granny 3","~thumb/bdd0881c3fa568b910a4df43e1f542a6.jpg","~hero_thumb/5fcbea2c5f4b90fbf93577bdbc5f31bc.jpg","https://play-lh.googleusercontent.com/QvKhAg9SyqVZ24DdjJCkuwPVpO4kz7cdbNO3bUxGALrlaeVTxJLLL9zHyaFq-NJ6eLg7","^granny3.html",1],["Hollow Knight","~thumb/d18c832e8c956b4ef8b92862e6bf470d.jpg","~hero_thumb/2a23698064df1354a4ba703528ef20e9.jpg","~icon/602d1305678a8d5fdb372271e980da6a/32/256x256.png","^HollowKnight.html",1],["Kerbal Space Program","~thumb/e6627c57ec25f931e0c332cdcbe8f892.jpg","~hero_thumb/f5a6742b21e3375ab4ed03b72c5ebb74.jpg","~icon_thumb/0e11b56d493ed726dea457a742ceea33.png","^kspTrue.html",1],["Lethal Company","~thumb/f394ea330fd8b51494cf4d27e436f6f5.jpg","~hero_thumb/7f03db64373165b57e80dcfbd1b72a2a.jpg","~icon/5d29c687a58bc919bd4b28609e2f7134/32/512x512.png","^lethalcompany.html",1],["Little Alchemy 2","~thumb/a8a1cf82e12809a573782d9ec360e2fc.jpg","~hero_thumb/79e37bcad0cb33df149a35c8999e4886.jpg","~icon_thumb/37f653f9417817d75d1d1d4eb1360f3a.png","^littlealchemy2.html",1],["Minesweeper Plus","~thumb/6fbc073976c4d320e4a19d26aae9cece.jpg","~hero_thumb/13ec70c64e9b3d24301393db75f6dc12.jpg","~icon_thumb/454f813dcace59aef418268bad554c23.png","^minesweeper.html",1],["Nubby's Number Factory","~thumb/3509f0a2f44b1887df91f7de2c06761d.jpg","~hero_thumb/e6ff9322edf7f42415bbcff66318de4b.jpg","~icon/657a7cea2fdbb7f7bdf65b72ada7f38d/32/512x512.png","^Nubby's%20Number%20Factory.html",1],["OneShot (LEGACY)","~thumb/eafb53798f7d99f73ec0506ecd221a55.jpg","~hero_thumb/9f3a66823a9c66e1283f0505d6509768.jpg","~icon/ef469da55386b89993b2b644f5ba5140/32/1024x1024.png","^Oneshot%20(LEGACY).html",1],["Plague Inc Evolved","~thumb/da8a8e9cbcc29f7a06600fc7b6ce72ba.jpg","~hero_thumb/3187b1703c3b9b19bb63c027d8efc2f1.jpg","https://play-lh.googleusercontent.com/qLgeusnY6S6JC_qB7s1qz5rPzrzMIuiXDvQN2R9qZhuQb3xTw4adMD0-Ktk12LrLwFB_wn_ftNVvLDsixSBeGQ","^Plague%20Inc.html",1],["Plants vs Zombies Fusion","~thumb/7ad10ff61745a1e6f12f8ff703e0d157.jpg","~hero_thumb/19316b8689a5a7fa2a496ffa49c81862.jpg","~icon_thumb/043555cbce9685a223341da753a18198.png","^PlantsvsZombiesFusion.html",1],["Plants vs Zombies GOTY Edition","~thumb/ee7aa4daa3d20f02cbe3d9d68bbd869a.jpg","~hero_thumb/9ede8c9dd8c41578d8b7096426a2c828.jpg","~icon/c724bedfba9b4aeb92b446fbb6baf31c.png","^PVZ%20GOTY.html",1],["Plants vs Zombies Roguelike","https://i.imgur.com/MJXTTgP.png","https://m.gjcdn.net/game-header/2000/996727-ll-daip4zja-v4.webp","https://i.imgur.com/VAYyuwP.png","^PVZRogue.html",1],["Pressing Under Pressure","https://play-lh.googleusercontent.com/2z8YneHAFLGYaW4Qef59BjKme-oNunhKbbR7wCfv-Yoaw2PqWKiGKn_594Q74b11lpNbG9ZRxsy2L2ULGrajw3g=w526-h296-rw","https://i.imgur.com/dmtCtyw.png","https://img.itch.zone/aW1nLzU5ODc0MjUucG5n/315x250%23c/KxjDTx.png","^PressingUnderPressure.html",1],["Retro Bowl","https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2mnn.jpg","https://games.gg/cdn-cgi/image/width=1920,quality=75,format=auto,fit=scale-down,metadata=none,onerror=redirect/https://assets.games.gg/NFL_Retro_Bowl_27_Coming_to_Apple_Arcade_with_Gauntlet_Mode_960f53caa9.jpg","https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=314,height=314,fit=cover,f=auto/ee9ca3764ef4289a48a1ebf457ef605441ed1f35a0f2eb12707a70d609e53686/retro-bowl-logo.png","^Retro%20Bowl.html",1],["ROUNDS","~thumb/ed561a1e0cca7ff5284f3cf76caa48fe.jpg","~hero_thumb/12c7c68e4e25a6bb27bcdbccf500b5fd.jpg","~icon_thumb/59ec71c4b305cafcf52bc5b2c09e6e80.png","^rounds.html",1],["Slime Rancher","~thumb/475fadbe2153d029069c05befb0c4255.jpg","~hero_thumb/e144a462bd73bd9637b37e09f0bc3b9d.jpg","~icon_thumb/d24fb9e15b6e0464c336856ec4c69cc0.png","^Slime%20Rancher.html",1],["Stardew Valley","~thumb/996e24639b91722571c81723760023e0.jpg","~hero_thumb/d44c78dcad9de0aed2f37902ea02cef2.png","~icon/a429ee6281b4bad77a94b44df89f4036/32/512x512.png","^Stardew%20Valley.html",1],["Terraria","~thumb/9bc661e8362657d8cbbe4bb41d17c7f3.jpg","~hero_thumb/38dadc9fae7b5a4415d01986ee4907fe.jpg","https://cdn.jsdelivr.net/gh/freebuisness/covers@main/669.png","^Terraria.html",1],["Totally Accurate Battle Simulator (TABS)","~thumb/e4db82f0b118fd16cd2864f1c2a3c5c1.jpg","~hero_thumb/9527f862774325cefd158e74c3045c1e.jpg","https://img.tapimg.net/market/images/501346ca4110ebc74df303bdab4590a2.png/appicon?t=1","^Totally%20Accurate%20Battle%20Simulator%20(TABS).html",1],["Trombone Champ","~thumb/3b3b263a1f2e70ec2f0e722087ed507c.jpg","~hero_thumb/d390b7d1af40252a3ba81b6256304d9b.jpg","~icon/863f26505ec22ffe51927c6aef85b648/32/256x256.png","^Trombone%20Champion.html",1],["Vampire Survivors","~thumb/b6c580b0ed08cf19c925be5a68475cd4.jpg","~hero_thumb/d55c063e665cf55517a9f186af1b48e4.jpg","~icon/6551eee9b14143cac7eb1baf35ed4739/32/256x256.png","^Vampire%20Survivors.html",1],["while True: learn()","~thumb/d5e6ed690bb51e3b03a670daeab1b8a4.jpg","~hero_thumb/879076927f643b14ada250ec07ef4a88.jpg","~icon/0f79c3f3e971e1af245a3551b53a8737/32/256x256.png","^whiletrue.html",1],["Worldbox","~thumb/ca7324689f3e3cd53ef200c5223a5769.jpg","~hero_thumb/29ac2cd8c9463697d28f46c7af743395.jpg","~icon_thumb/32c3215de8110a85d451202e083fe156.png","^wb0x",1],["Yume Nikki","~thumb/4c2e8faa0d9bd4c4b6affe7f83d1fec8.jpg","~hero_thumb/96de2547f44254c97f5f4f1f402711c1.jpg","~icon/aa568ecc41df858800f7b6777e9a9271/32/256x256.png","^Yume%20Nikki.html",1]].map(GM),MC=[["Minecraft 26.3","~thumb/a73027901f88055aaa0fd1a9e25d36c7.jpg","~hero_thumb/945a7c90799a612f5d07ffea88bfb479.jpg","~icon/e52ff15f1c6cff78c4e54fd19026256d/32/1024x1024.png","^minecraft-web-silent.html",1],["Minecraft 26.2","~thumb/1a22f0ef3aec25d1cb15d26895d13b88.jpg","~hero_thumb/2062a2ce318d18ac0661743a9213cb0e.jpg","~icon/e52ff15f1c6cff78c4e54fd19026256d/32/1024x1024.png","^Minecraft%2026.2.html",1],["Minecraft 1.20.6","~thumb/ee897a8699b37568c5c8dd72f78c2bf1.jpg","~hero_thumb/ecd812da02543c0269cfc2c56ab3c3c0.jpg","~icon/e52ff15f1c6cff78c4e54fd19026256d/32/1024x1024.png","^clEaglercraftX_1.20.6_WASM-GC_Offline.html",1],["Minecraft 1.12","~thumb/286afc63607600765569a515dabc500d.jpg","~hero_thumb/ae93f6696a2a89b67aa6fb45092eded7.jpg","~icon/add7a048049671970976f3e18f21ade3/32/256x256.png","^cltuffclient.html",1],["Minecraft Story Mode","~thumb/ec3b845037b384da387d9cd90cd03410.jpg","~hero_thumb/fae0b0b603da36da25b191fbd4a4bb76.jpg","~icon_thumb/b3e8cbfb85502744feeea93512913608.png","^Minecraft_%20Story%20Mode.html",1],["Minecraft Pocket Edition","~icon_thumb/12a2f5837972bb3cc86c3216c5a660b8.png","~hero_thumb/239d2d749714cc0cc400152beb20c991.jpg","~icon_thumb/12a2f5837972bb3cc86c3216c5a660b8.png","^Minecraft%20Pocket%20Edition.html",1]].map(GM);
+const GM=o=>({n:o.name,g:o.grid,b:o.banner,i:o.icon,u:o.url,r:o.fetch?1:0});
+/* ================= GAME LIST =================
+   To add a game: copy one block, paste it, change the fields.
+   name   = title shown in the hub
+   grid   = small cover image URL (library grid)
+   banner = wide image URL (featured + game page)
+   icon   = square icon URL
+   url    = link to the game's html page
+   fetch  = true: download the html (with mirrors) and run it
+            false: open url directly inside the game tab
+   Every value is a full URL. */
+const GAMES=[
+  {
+    name:   "20 Minutes Till Dawn",
+    grid:   "https://cdn2.steamgriddb.com/thumb/ed80c5716d534376000b1fc615f4518f.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/0fdcfca5e4be5dd653fcfdfa4788c911.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/94c83444ad7225785cf634d94a286da0/32/160x160.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/20%20Minutes%20Till%20Dawn.html",
+    fetch:  true
+  },
+  {
+    name:   "Ages of Conflict",
+    grid:   "https://cdn2.steamgriddb.com/thumb/d7b0e26cad60cc84a88365140e802474.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/f53d0ce77df68306b6aaae600e444355.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/16dbfd4b5c61386527dbf58f6d0cff7b/32/256x256.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/AgesOfConflict%20(2).html",
+    fetch:  true
+  },
+  {
+    name:   "Among Us",
+    grid:   "https://cdn2.steamgriddb.com/thumb/09246ffb824ca2c5bc47a64cb302d3cb.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/c5136a36b0bdea61cf049154a776ecc2.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/c1b782bc1cdd29464a9d0e7298a91678/32/512x512.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/amongus.html",
+    fetch:  true
+  },
+  {
+    name:   "Angry Birds 2",
+    grid:   "https://cdn2.steamgriddb.com/thumb/f85bcb0a9daf8ad46f5f14339e19987a.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/ede9a28e3faab252a9b93ed1b300de70.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/514ee3dbfcf30e6280f4a16f8a1c40be/32/512x512.png",
+    url:    "https://raw.githubusercontent.com/riaannn/angry-birds-2/refs/heads/main/index.html",
+    fetch:  true
+  },
+  {
+    name:   "Angry Birds Epic",
+    grid:   "https://cdn2.steamgriddb.com/thumb/ac59323d5db1e846b88232a194286b26.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/6ea3a17abd40cbefedd8c506c0f4e0fd.jpg",
+    icon:   "https://i.imgur.com/ql7Gz9e.jpeg",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Angry%20Birds%20Epic.html",
+    fetch:  true
+  },
+  {
+    name:   "Bad Piggies",
+    grid:   "https://cdn2.steamgriddb.com/thumb/657a31af8fbe8343ec22cbe528c3cbfe.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/a315bb3296a043597fc3758b29dbe9ff.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/e723e2ae3e04e8028e119ee592e81974.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Bad%20Piggies.html",
+    fetch:  true
+  },
+  {
+    name:   "Balatro",
+    grid:   "https://cdn2.steamgriddb.com/thumb/704f72562168940fbfa7e9f01e0f84aa.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/e25c8f3b6421b1795ba83b623d1d82c0.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/066e25a0712b306a9b95230f6ec4a051.ico",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/balatro(3).html",
+    fetch:  true
+  },
+  {
+    name:   "Baldi's Basics",
+    grid:   "https://cdn2.steamgriddb.com/thumb/7df86f327e06e70c62e7b8c9c093a7d5.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/bc871eb3ba2d7ea24e7c1eca913f06cb.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/729db3e07a09db3a41dc1734e04ce44e/32/256x256.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Baldi's%20Basics.html",
+    fetch:  true
+  },
+  {
+    name:   "Block Blast",
+    grid:   "https://cdn2.steamgriddb.com/thumb/6149979bc419b3dbd34daa3e99d25776.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/80655109fb8195970e9c5b46bb7775b2.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/9e16745e09e3c2f0c7a0c722a1b12af8.png",
+    url:    "https://raw.githubusercontent.com/dudeluther/bb-port/refs/heads/main/index.html",
+    fetch:  true
+  },
+  {
+    name:   "Bowmasters",
+    grid:   "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6noSgwOlS97ijnl5gemYxMrWwUqjrJxp7STXLBZ_evgO9opEv8YRPBF8H&s=10",
+    banner: "https://cdn.aptoide.com/imgs/a/b/9/ab90b9dec0ec087d5df2b2d76118bd72_fgraphic.png",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/229b1c42c67f73dabb0df116445526ea.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/BowMasters.html",
+    fetch:  true
+  },
+  {
+    name:   "Brotato All Pain No Gain v1.15",
+    grid:   "https://i.ytimg.com/vi/MgdZGQxEGcc/sardefault.jpg?sqp=-oaymwEYCJUDENAFSFqQAgHyq4qpAwcIARUAAIhC&rs=AOn4CLANiHUZ55XP2DHOB_kAVVq2jreFsQ",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/33207b44a178cdb4fb6550b8a027732b.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/2e904afa80a8ca949f187f64ff2d15b2/32/256x256.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/brotatopain.html",
+    fetch:  true
+  },
+  {
+    name:   "Brotato New Dawn v1.13",
+    grid:   "https://cdn2.steamgriddb.com/grid/6d6af712d02a059b358636645c036915.png",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/2b926646ad919f48e7bc25fa95c0c88a.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/2e904afa80a8ca949f187f64ff2d15b2/32/256x256.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Brotato.html",
+    fetch:  true
+  },
+  {
+    name:   "Brotato Primal Dread v1.20",
+    grid:   "https://images.gog-statics.com/93188280df2f7f40ddfdc86ce97357b7daee50e36d5be455044169034add6a80.jpg",
+    banner: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4498220/2fb981a9829ca117250349730d535ee7813d8b86/page_bg_raw.jpg?t=1793640854",
+    icon:   "https://cdn2.steamgriddb.com/icon/2e904afa80a8ca949f187f64ff2d15b2/32/256x256.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/BrotatoPrimal.html",
+    fetch:  true
+  },
+  {
+    name:   "Celeste",
+    grid:   "https://cdn2.steamgriddb.com/thumb/0d45814d8f22968ee3cfe99b8904d746.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/0a552abf945aad2831a917bd58bbdc70.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/f7e6c85504ce6e82442c770f7c8606f0/24/256x256.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Celeste%20(1).html",
+    fetch:  true
+  },
+  {
+    name:   "Clover Pit",
+    grid:   "https://cdn2.steamgriddb.com/thumb/e79333b088968399d736de65d5f0222c.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/52075d4bdac6f71fdb7613f470ca2a86.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/078f65312167d70e83297ca2fbb8761c/32/256x256.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Clover%20Pit.html",
+    fetch:  true
+  },
+  {
+    name:   "ClusterTruck",
+    grid:   "https://cdn2.steamgriddb.com/thumb/298cb17c3d5afee17168371de158f85c.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/b169037388372dcbd818fd7b24c23062.png",
+    icon:   "https://cdn2.steamgriddb.com/icon/97e49161287e7a4f9b745366e4f9431b/32/512x512.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/clustertruck.html",
+    fetch:  true
+  },
+  {
+    name:   "Cookie Clicker",
+    grid:   "https://cdn2.steamgriddb.com/thumb/6342a41fa4ddb84665842c312aea3e0b.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/e1317cd5ba81bed3ce96b2578b5b3c44.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/806c0bf65a5cc8e89564ac7391bb3f76/32/256x256.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/clcookieclickerFIXED.html",
+    fetch:  true
+  },
+  {
+    name:   "Crossy Road",
+    grid:   "https://cdn2.steamgriddb.com/thumb/2b37dcb0e189f4886f1a934da4c5cc0f.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/d8baddc195497f70ed815daebf4aaac6.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/d69bc0b1aeafcc63c7d99509a65e0492.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/clcrossyroad.html",
+    fetch:  true
+  },
+  {
+    name:   "Cuphead",
+    grid:   "https://cdn2.steamgriddb.com/thumb/d15feb8148aab9951a15575df23ca2c0.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/23ce88322d3298cbfac813448612a1c9.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/bc704a858bd5ae7588f5f4da6a95fb2b/32/256x256.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Cuphead.html",
+    fetch:  true
+  },
+  {
+    name:   "Dadish",
+    grid:   "https://cdn2.steamgriddb.com/thumb/ae66880d9336a9fde9ec34472f49f397.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/b384cf1e04c25c0cd4c0194e16117be2.jpg",
+    icon:   "https://cdn.jsdelivr.net/gh/freebuisness/covers@main/357.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Dadish.html",
+    fetch:  true
+  },
+  {
+    name:   "Dadish 2",
+    grid:   "https://cdn2.steamgriddb.com/thumb/d22ee0196e941e806131587dfe38802f.png",
+    banner: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1525320/capsule_616x353.jpg?t=1614538233",
+    icon:   "https://cdn.jsdelivr.net/gh/freebuisness/covers@main/355.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Dadish%202.html",
+    fetch:  true
+  },
+  {
+    name:   "Dadish 3",
+    grid:   "https://cdn2.steamgriddb.com/thumb/4ca3a07e1540ba75e04559dedaf1d70a.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/679df2ff70b899cc12f0e4ddecad9032.jpg",
+    icon:   "https://cdn.jsdelivr.net/gh/freebuisness/covers@main/356.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Dadish%203.html",
+    fetch:  true
+  },
+  {
+    name:   "Dice A Million",
+    grid:   "https://cdn2.steamgriddb.com/thumb/a8c63cbbe8b5c31d129c8295807e2893.png",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/d135a79d61ec5a78d3b675fdbde19617.jpg",
+    icon:   "https://apkvision.org/wp-content/uploads/2026/09/dice-a-million-1.jpg",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Dice%20a%20Million.html",
+    fetch:  true
+  },
+  {
+    name:   "Escape Road",
+    grid:   "https://i.imgur.com/uoov9mH.png",
+    banner: "https://img.magnific.com/free-photo/abstract-solid-shining-yellow-gradient-studio-wall-room-background_1258-70808.jpg?semt=ais_hybrid&w=740&q=80",
+    icon:   "https://avatars.githubusercontent.com/u/196004817?v=4",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Escape%20Road.html",
+    fetch:  true
+  },
+  {
+    name:   "FISH",
+    grid:   "https://cdn2.steamgriddb.com/thumb/de5e87e8474a2e0d2ed6d633801573bc.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/e29b651898164cea9eb79a6c7d4d361b.png",
+    icon:   "https://cdn2.steamgriddb.com/icon/be7e14e5fdde96bbee86960a5a007e4b/32/512x512.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/FISH.html",
+    fetch:  true
+  },
+  {
+    name:   "Five Nights at Freddy's",
+    grid:   "https://cdn2.steamgriddb.com/thumb/c7e30c4f80e9452d40245385c6572936.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/db36d4e03c06b2174e2eb289f98fad37.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/25e828afe5f637410a84442d27029c38/32/256x256.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Five%20Nights%20at%20Freddy's(1).html",
+    fetch:  true
+  },
+  {
+    name:   "Five Nights at Freddy's 2",
+    grid:   "https://cdn2.steamgriddb.com/thumb/e29bf70f227398b1790a631aafa71e55.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/9e983b1b19a0e55c4451389508ed40b0.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/fe7ee8fc1959cc7214fa21c4840dff0a.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Five%20Nights%20at%20Freddy's%202.html",
+    fetch:  true
+  },
+  {
+    name:   "Five Nights at Freddy's 3",
+    grid:   "https://cdn2.steamgriddb.com/thumb/ee60c22e4bfe1543ac99218d9376d56f.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/a6e813bfd3bad8a6f142ed29d4a88558.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/54a367d629152b720749e187b3eaa11b.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Five%20Nights%20at%20Freddy's%203(1).html",
+    fetch:  true
+  },
+  {
+    name:   "Five Nights at Freddy's 4",
+    grid:   "https://cdn2.steamgriddb.com/thumb/12cc97842f39de60ed91cd3740d551b2.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/ebc03fa648c2cd7da9d63b9ed835664e.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/39d352b0395ba768e18f042c6e2a8621.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Five%20Nights%20at%20Freddy's%204.html",
+    fetch:  true
+  },
+  {
+    name:   "Five Nights at Freddy's 4 Halloween Edition",
+    grid:   "https://cdn2.steamgriddb.com/thumb/642563560b43218dd570122c006f785d.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/e829ef65c088b7eac63bc2e15d941765.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/e570e7bc1c2caf5d2431fabd203c0c36.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Five%20Nights%20at%20Freddy's%204_%20Halloween(1).html",
+    fetch:  true
+  },
+  {
+    name:   "Five Nights at Freddy's Pizzeria Simulator",
+    grid:   "https://cdn2.steamgriddb.com/thumb/51060a71b320845fcb23e31f4550c257.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/f6b373606643e17448acc495e0f2dacb.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/d93ed5b6db83be78efb0d05ae420158e.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Five%20Nights%20at%20Freddy's_%20Pizza%20Simulator(1).html",
+    fetch:  true
+  },
+  {
+    name:   "Five Nights at Freddy's Sister Location",
+    grid:   "https://cdn2.steamgriddb.com/thumb/58672b837ee984722513f40096f5bd05.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/9782c50d0c747e4c0be05fc786a7709c.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/df6d2338b2b8fce1ec2f6dda0a630eb0.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Five%20Nights%20at%20Freddy's_%20World(1).html",
+    fetch:  true
+  },
+  {
+    name:   "Five Nights at Freddy's Ultimate Custom Night",
+    grid:   "https://cdn2.steamgriddb.com/thumb/34698bd23fc12010e0a390ce04f81b70.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/b798b781ff3e76af1548f71ab8b0feea.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/f3b7e5d3eb074cde5b76e26bc0fb5776.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Five%20Nights%20at%20Freddy's_%20Ultimate%20Custom%20Night(1).html",
+    fetch:  true
+  },
+  {
+    name:   "Five Nights at Freddy's World",
+    grid:   "https://cdn2.steamgriddb.com/thumb/53ba5bb19dddfe339330e09b2eeff372.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/f7f580e11d00a75814d2ded41fe8e8fe.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/135be22cf9925e829549d95e75bac07a/32/256x256.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Five%20Nights%20at%20Freddy's_%20World(1).html",
+    fetch:  true
+  },
+  {
+    name:   "Five Nights at Frickbears 3",
+    grid:   "https://cdn2.steamgriddb.com/thumb/f911729fb0648cee0132520d2da82396.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/7401093a394c32f08ace2316adf1dcee.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/8ad9025a2a8e02ad98d7342feec7e5a4.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/frickbears.html",
+    fetch:  true
+  },
+  {
+    name:   "Gang Beasts",
+    grid:   "https://cdn2.steamgriddb.com/thumb/66d39d2a5cb9dcc15b27cb22deee24fa.png",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/a33f9041667929bbc90828a4594cc0a3.jpg",
+    icon:   "https://image.api.playstation.com/vulcan/ap/rnd/202310/1216/1c6232385de9a836ac9c16ba5d2ddd1f632df409d7e807af.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/gangbeastsinglefil.html",
+    fetch:  true
+  },
+  {
+    name:   "Geometry Dash",
+    grid:   "https://cdn2.steamgriddb.com/thumb/818d9d1eaede1c656acf1db6a10d9866.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/a9f7b62f1fa0212d6809420dc83023e8.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/750ed96f0d56d3346cda66d24bc0cbd5/32/256x256.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/geometrydash.html",
+    fetch:  true
+  },
+  {
+    name:   "Getting Over It",
+    grid:   "https://cdn2.steamgriddb.com/thumb/2157b6d660df50a65047393f125c07ab.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/0726e051d18e9ae347c103a30035f9a1.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/4bb1ec1ff58ad39558e8468054bfc469.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Getting%20Over%20It%20with%20Bennett%20Foddy.html",
+    fetch:  true
+  },
+  {
+    name:   "Grand Theft Auto III",
+    grid:   "https://cdn2.steamgriddb.com/thumb/7856a3a5b530f10a69bec1c57d90330e.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/00b76fddeaaa7d8c2c43d504b2babd8a.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/253614bbac999b38b5b60cae531c4969/32/256x256.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/GTA3.html",
+    fetch:  true
+  },
+  {
+    name:   "Grand Theft Auto Vice City",
+    grid:   "https://cdn2.steamgriddb.com/thumb/76a9fd680119bf71fc910d611bdded45.png",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/5588902a8054f6e22ed3484c140ffc62.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/f420063e121d14a0e66d79946b28219a.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Grand%20Theft%20Auto%20Vice%20City.html",
+    fetch:  true
+  },
+  {
+    name:   "Granny",
+    grid:   "https://cdn2.steamgriddb.com/thumb/5788c89947da0ee5c644bb4368475cba.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/c625e524ec59839f5fbc5918b80ce3c8.jpg",
+    icon:   "https://img.utdstc.com/icon/307/95f/30795f2ffbff795738108567ba5ae03cef007e0eaf3c73a5b7a7733b7518dc68:200",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Granny%20(2).html",
+    fetch:  true
+  },
+  {
+    name:   "Granny 2",
+    grid:   "https://cdn2.steamgriddb.com/thumb/5fabd1b2d6e42870d9a828d7f18779c7.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/d38dbd48d274b662075848a4af06bb6f.jpg",
+    icon:   "https://play-lh.googleusercontent.com/iZ7NP-56YenT2dpgKEAw3n7IKFyu-S_9Iu3ayo28XYTgZpFtxsK_HXltV36pysSJqq8",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Granny2.html",
+    fetch:  true
+  },
+  {
+    name:   "Granny 3",
+    grid:   "https://cdn2.steamgriddb.com/thumb/bdd0881c3fa568b910a4df43e1f542a6.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/5fcbea2c5f4b90fbf93577bdbc5f31bc.jpg",
+    icon:   "https://play-lh.googleusercontent.com/QvKhAg9SyqVZ24DdjJCkuwPVpO4kz7cdbNO3bUxGALrlaeVTxJLLL9zHyaFq-NJ6eLg7",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/granny3.html",
+    fetch:  true
+  },
+  {
+    name:   "Hollow Knight",
+    grid:   "https://cdn2.steamgriddb.com/thumb/d18c832e8c956b4ef8b92862e6bf470d.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/2a23698064df1354a4ba703528ef20e9.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/602d1305678a8d5fdb372271e980da6a/32/256x256.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/HollowKnight.html",
+    fetch:  true
+  },
+  {
+    name:   "Kerbal Space Program",
+    grid:   "https://cdn2.steamgriddb.com/thumb/e6627c57ec25f931e0c332cdcbe8f892.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/f5a6742b21e3375ab4ed03b72c5ebb74.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/0e11b56d493ed726dea457a742ceea33.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/kspTrue.html",
+    fetch:  true
+  },
+  {
+    name:   "Lethal Company",
+    grid:   "https://cdn2.steamgriddb.com/thumb/f394ea330fd8b51494cf4d27e436f6f5.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/7f03db64373165b57e80dcfbd1b72a2a.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/5d29c687a58bc919bd4b28609e2f7134/32/512x512.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/lethalcompany.html",
+    fetch:  true
+  },
+  {
+    name:   "Little Alchemy 2",
+    grid:   "https://cdn2.steamgriddb.com/thumb/a8a1cf82e12809a573782d9ec360e2fc.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/79e37bcad0cb33df149a35c8999e4886.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/37f653f9417817d75d1d1d4eb1360f3a.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/littlealchemy2.html",
+    fetch:  true
+  },
+  {
+    name:   "Minesweeper Plus",
+    grid:   "https://cdn2.steamgriddb.com/thumb/6fbc073976c4d320e4a19d26aae9cece.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/13ec70c64e9b3d24301393db75f6dc12.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/454f813dcace59aef418268bad554c23.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/minesweeper.html",
+    fetch:  true
+  },
+  {
+    name:   "Nubby's Number Factory",
+    grid:   "https://cdn2.steamgriddb.com/thumb/3509f0a2f44b1887df91f7de2c06761d.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/e6ff9322edf7f42415bbcff66318de4b.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/657a7cea2fdbb7f7bdf65b72ada7f38d/32/512x512.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Nubby's%20Number%20Factory.html",
+    fetch:  true
+  },
+  {
+    name:   "OneShot (LEGACY)",
+    grid:   "https://cdn2.steamgriddb.com/thumb/eafb53798f7d99f73ec0506ecd221a55.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/9f3a66823a9c66e1283f0505d6509768.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/ef469da55386b89993b2b644f5ba5140/32/1024x1024.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Oneshot%20(LEGACY).html",
+    fetch:  true
+  },
+  {
+    name:   "Plague Inc Evolved",
+    grid:   "https://cdn2.steamgriddb.com/thumb/da8a8e9cbcc29f7a06600fc7b6ce72ba.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/3187b1703c3b9b19bb63c027d8efc2f1.jpg",
+    icon:   "https://play-lh.googleusercontent.com/qLgeusnY6S6JC_qB7s1qz5rPzrzMIuiXDvQN2R9qZhuQb3xTw4adMD0-Ktk12LrLwFB_wn_ftNVvLDsixSBeGQ",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Plague%20Inc.html",
+    fetch:  true
+  },
+  {
+    name:   "Plants vs Zombies Fusion",
+    grid:   "https://cdn2.steamgriddb.com/thumb/7ad10ff61745a1e6f12f8ff703e0d157.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/19316b8689a5a7fa2a496ffa49c81862.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/043555cbce9685a223341da753a18198.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/PlantsvsZombiesFusion.html",
+    fetch:  true
+  },
+  {
+    name:   "Plants vs Zombies GOTY Edition",
+    grid:   "https://cdn2.steamgriddb.com/thumb/ee7aa4daa3d20f02cbe3d9d68bbd869a.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/9ede8c9dd8c41578d8b7096426a2c828.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/c724bedfba9b4aeb92b446fbb6baf31c.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/PVZ%20GOTY.html",
+    fetch:  true
+  },
+  {
+    name:   "Plants vs Zombies Roguelike",
+    grid:   "https://i.imgur.com/MJXTTgP.png",
+    banner: "https://m.gjcdn.net/game-header/2000/996727-ll-daip4zja-v4.webp",
+    icon:   "https://i.imgur.com/VAYyuwP.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/PVZRogue.html",
+    fetch:  true
+  },
+  {
+    name:   "Pressing Under Pressure",
+    grid:   "https://play-lh.googleusercontent.com/2z8YneHAFLGYaW4Qef59BjKme-oNunhKbbR7wCfv-Yoaw2PqWKiGKn_594Q74b11lpNbG9ZRxsy2L2ULGrajw3g=w526-h296-rw",
+    banner: "https://i.imgur.com/dmtCtyw.png",
+    icon:   "https://img.itch.zone/aW1nLzU5ODc0MjUucG5n/315x250%23c/KxjDTx.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/PressingUnderPressure.html",
+    fetch:  true
+  },
+  {
+    name:   "Retro Bowl",
+    grid:   "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2mnn.jpg",
+    banner: "https://games.gg/cdn-cgi/image/width=1920,quality=75,format=auto,fit=scale-down,metadata=none,onerror=redirect/https://assets.games.gg/NFL_Retro_Bowl_27_Coming_to_Apple_Arcade_with_Gauntlet_Mode_960f53caa9.jpg",
+    icon:   "https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=314,height=314,fit=cover,f=auto/ee9ca3764ef4289a48a1ebf457ef605441ed1f35a0f2eb12707a70d609e53686/retro-bowl-logo.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Retro%20Bowl.html",
+    fetch:  true
+  },
+
+
+  {
+    name:   "Rocket League",
+    grid:   "https://cdn2.steamgriddb.com/thumb/e4e4005042cf598805d581754fe9256f.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/e6da32eef072f987685b6eddca072d4f.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/f1e513f02d2dbe70b939178cb7d4fbac/32/1024x1024.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/RLeague.html",
+    fetch:  true
+  },
+
+
+
+  {
+    name:   "ROUNDS",
+    grid:   "https://cdn2.steamgriddb.com/thumb/ed561a1e0cca7ff5284f3cf76caa48fe.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/12c7c68e4e25a6bb27bcdbccf500b5fd.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/59ec71c4b305cafcf52bc5b2c09e6e80.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/rounds.html",
+    fetch:  true
+  },
+  {
+    name:   "Slime Rancher",
+    grid:   "https://cdn2.steamgriddb.com/thumb/475fadbe2153d029069c05befb0c4255.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/e144a462bd73bd9637b37e09f0bc3b9d.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/d24fb9e15b6e0464c336856ec4c69cc0.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Slime%20Rancher.html",
+    fetch:  true
+  },
+  {
+    name:   "Stardew Valley",
+    grid:   "https://cdn2.steamgriddb.com/thumb/996e24639b91722571c81723760023e0.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/d44c78dcad9de0aed2f37902ea02cef2.png",
+    icon:   "https://cdn2.steamgriddb.com/icon/a429ee6281b4bad77a94b44df89f4036/32/512x512.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Stardew%20Valley.html",
+    fetch:  true
+  },
+  {
+    name:   "Terraria",
+    grid:   "https://cdn2.steamgriddb.com/thumb/9bc661e8362657d8cbbe4bb41d17c7f3.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/38dadc9fae7b5a4415d01986ee4907fe.jpg",
+    icon:   "https://cdn.jsdelivr.net/gh/freebuisness/covers@main/669.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Terraria.html",
+    fetch:  true
+  },
+  {
+    name:   "Totally Accurate Battle Simulator (TABS)",
+    grid:   "https://cdn2.steamgriddb.com/thumb/e4db82f0b118fd16cd2864f1c2a3c5c1.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/9527f862774325cefd158e74c3045c1e.jpg",
+    icon:   "https://img.tapimg.net/market/images/501346ca4110ebc74df303bdab4590a2.png/appicon?t=1",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Totally%20Accurate%20Battle%20Simulator%20(TABS).html",
+    fetch:  true
+  },
+  {
+    name:   "Trombone Champ",
+    grid:   "https://cdn2.steamgriddb.com/thumb/3b3b263a1f2e70ec2f0e722087ed507c.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/d390b7d1af40252a3ba81b6256304d9b.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/863f26505ec22ffe51927c6aef85b648/32/256x256.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Trombone%20Champion.html",
+    fetch:  true
+  },
+  {
+    name:   "Vampire Survivors",
+    grid:   "https://cdn2.steamgriddb.com/thumb/b6c580b0ed08cf19c925be5a68475cd4.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/d55c063e665cf55517a9f186af1b48e4.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/6551eee9b14143cac7eb1baf35ed4739/32/256x256.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Vampire%20Survivors.html",
+    fetch:  true
+  },
+  {
+    name:   "while True: learn()",
+    grid:   "https://cdn2.steamgriddb.com/thumb/d5e6ed690bb51e3b03a670daeab1b8a4.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/879076927f643b14ada250ec07ef4a88.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/0f79c3f3e971e1af245a3551b53a8737/32/256x256.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/whiletrue.html",
+    fetch:  true
+  },
+  {
+    name:   "Worldbox",
+    grid:   "https://cdn2.steamgriddb.com/thumb/ca7324689f3e3cd53ef200c5223a5769.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/29ac2cd8c9463697d28f46c7af743395.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/32c3215de8110a85d451202e083fe156.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/wb0x",
+    fetch:  true
+  },
+  {
+    name:   "Yume Nikki",
+    grid:   "https://cdn2.steamgriddb.com/thumb/4c2e8faa0d9bd4c4b6affe7f83d1fec8.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/96de2547f44254c97f5f4f1f402711c1.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/aa568ecc41df858800f7b6777e9a9271/32/256x256.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Yume%20Nikki.html",
+    fetch:  true
+  }
+].map(GM);
+
+/* ================= MINECRAFT VERSIONS (same format) ================= */
+const MC=[
+  {
+    name:   "Minecraft 26.3",
+    grid:   "https://cdn2.steamgriddb.com/thumb/a73027901f88055aaa0fd1a9e25d36c7.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/945a7c90799a612f5d07ffea88bfb479.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/e52ff15f1c6cff78c4e54fd19026256d/32/1024x1024.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/webcraft-silent.html",
+    fetch:  true
+  },
+  {
+    name:   "Minecraft 26.2",
+    grid:   "https://cdn2.steamgriddb.com/thumb/1a22f0ef3aec25d1cb15d26895d13b88.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/2062a2ce318d18ac0661743a9213cb0e.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/e52ff15f1c6cff78c4e54fd19026256d/32/1024x1024.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Minecraft%2026.2.html",
+    fetch:  true
+  },
+  {
+    name:   "Minecraft 1.20.6",
+    grid:   "https://cdn2.steamgriddb.com/thumb/ee897a8699b37568c5c8dd72f78c2bf1.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/ecd812da02543c0269cfc2c56ab3c3c0.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/e52ff15f1c6cff78c4e54fd19026256d/32/1024x1024.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/clEaglercraftX_1.20.6_WASM-GC_Offline.html",
+    fetch:  true
+  },
+  {
+    name:   "Minecraft 1.12",
+    grid:   "https://cdn2.steamgriddb.com/thumb/286afc63607600765569a515dabc500d.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/ae93f6696a2a89b67aa6fb45092eded7.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon/add7a048049671970976f3e18f21ade3/32/256x256.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/cltuffclient.html",
+    fetch:  true
+  },
+  {
+    name:   "Minecraft Story Mode",
+    grid:   "https://cdn2.steamgriddb.com/thumb/ec3b845037b384da387d9cd90cd03410.jpg",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/fae0b0b603da36da25b191fbd4a4bb76.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/b3e8cbfb85502744feeea93512913608.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/mcsm-singlefile.html",
+    fetch:  true
+  },
+  {
+    name:   "Minecraft Pocket Edition",
+    grid:   "https://cdn2.steamgriddb.com/icon_thumb/12a2f5837972bb3cc86c3216c5a660b8.png",
+    banner: "https://cdn2.steamgriddb.com/hero_thumb/239d2d749714cc0cc400152beb20c991.jpg",
+    icon:   "https://cdn2.steamgriddb.com/icon_thumb/12a2f5837972bb3cc86c3216c5a660b8.png",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/Minecraft%20Pocket%20Edition.html",
+    fetch:  true
+  }
+].map(GM);
 const PROXY='https://lms.rocket-soft.org/store/1047/setting/avatar.svg';
 const UI_CSS='.nh,.nh *{box-sizing:border-box}.nh{font:14px system-ui,sans-serif;color:#e6e8f5}'
 +'.nh .i,.nh input[type=text],.nh input[type=password],.nh textarea{background:#0b0c14;border:1px solid #333650;color:#fff;padding:7px 9px;border-radius:6px;font:inherit;width:100%}'
@@ -590,26 +1193,47 @@ function BOOT_GAME(S,name){
   var fr=S.friends(c1,{game:name,
     toast:function(x){z.textContent=x;z.hidden=false;clearTimeout(z._t);z._t=setTimeout(function(){z.hidden=true},4000)},
     onunread:function(n){b.textContent=n?'\u2261 '+n:'\u2261'}});
-  b.onclick=function(){p.hidden=!p.hidden;if(!p.hidden&&!c1.hidden)fr.start()};
+  function gfocus(){var g=d.getElementById('g');if(g){try{g.focus();g.contentWindow&&g.contentWindow.focus()}catch(e){}}}
+  b.onclick=function(){p.hidden=!p.hidden;if(!p.hidden&&!c1.hidden)fr.start();if(p.hidden)gfocus()};
+  /* if keyboard focus is stuck on this outer page (not the game), pass the keys into the game */
+  function fwd(e){
+    if(e.isTrusted===false)return;var t=e.target;if(t&&t!==d.body&&t!==d.documentElement)return;
+    var g=d.getElementById('g');if(!g)return;
+    try{var w=g.contentWindow,doc=g.contentDocument;if(!w||!doc)return;
+      doc.dispatchEvent(new w.KeyboardEvent(e.type,{key:e.key,code:e.code,location:e.location,repeat:e.repeat,ctrlKey:e.ctrlKey,shiftKey:e.shiftKey,altKey:e.altKey,metaKey:e.metaKey,keyCode:e.keyCode,which:e.which,bubbles:true,cancelable:true}))}catch(x){}
+  }
+  addEventListener('keydown',fwd,true);addEventListener('keyup',fwd,true);
   p.onclick=function(e){
     var t=e.target.dataset&&e.target.dataset.t;if(t==null)return;
     if(t==='r'){rf();return}
-    if(t==='2'){p.hidden=true;return}
+    if(t==='2'){p.hidden=true;gfocus();return}
     c1.hidden=t!=='0';c0.hidden=t!=='1';
     for(var i=0;i<2;i++)tabs[i].classList.toggle('on',String(i)===t);
     if(t==='0')fr.start();
   };
   function ping(){S.ls.set('nh_playing',JSON.stringify({g:name,t:Date.now()}))}
   ping();setInterval(ping,20000);
-  function rf(){var f=d.getElementById('g');if(!f||(!f.getAttribute('srcdoc')&&!f.getAttribute('src')))return;var s=d.getElementById('s');if(s)s.remove();f.parentNode.replaceChild(f.cloneNode(false),f)}
-  addEventListener('beforeunload',function(e){e.preventDefault();e.returnValue='';if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;setTimeout(rf,0)});
+  function rf(){var f=d.getElementById('g');if(!f||(!f.getAttribute('srcdoc')&&!f.getAttribute('src')))return;var s=d.getElementById('s');if(s)s.remove();var n=f.cloneNode(false);f.parentNode.replaceChild(n,f);n.addEventListener('load',gfocus)}
+  function tl(){var t=S.ls.get('nh_t')||'New Tab',i=S.ls.get('nh_i')||'data:,',l=d.querySelector('link[rel~=icon]');d.title=t;if(!l){l=d.createElement('link');l.rel='icon';d.head.appendChild(l)}l.href='data:,';setTimeout(function(){l.href=i},30)}
+  addEventListener('beforeunload',function(e){e.preventDefault();e.returnValue='';if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;setTimeout(function(){rf();tl()},0)});
   addEventListener('pagehide',function(){S.ls.set('nh_playing','');S.log(name,Math.round((Date.now()-t0)/1000))});
   if(S.ls.get('nh_fr')==='1')fr.start();
 }
 
 const S=SHARED(),$=s=>document.querySelector(s),ls=S.ls,E=S.E;
 {const st=document.createElement('style');st.textContent=UI_CSS+FR_CSS;document.head.appendChild(st)}
-const ALLOW='fullscreen; autoplay; clipboard-read; clipboard-write; pointer-lock; gamepad; microphone; camera; midi; accelerometer; gyroscope; encrypted-media';
+/* runs first inside every game: srcdoc pages have document.URL = "about:srcdoc", which breaks new URL(rel, document.URL) (Unity loaders etc.) */
+const SHIM='<scr'+'ipt>(function(){try{var U=window.URL;'
+  +'function fx(b){if(b==null)return b;var s=String(b);return /^(about|blob|data):/i.test(s)?document.baseURI:b}'
+  +'function N(u,b){var a=fx(b);try{return a===undefined?new U(u):new U(u,a)}catch(e){if(a===undefined&&!/^about:/i.test(document.baseURI))return new U(u,document.baseURI);throw e}}'
+  +'N.prototype=U.prototype;Object.setPrototypeOf(N,U);window.URL=N;'
+  +'["pushState","replaceState"].forEach(function(k){var o=history[k];history[k]=function(){try{return o.apply(this,arguments)}catch(e){}}})'
+  +';["pointerdown","mousedown","touchstart","click"].forEach(function(t){addEventListener(t,function(){try{window.focus()}catch(e){}},true)})'
+  +'}catch(e){}})();</scr'+'ipt>';
+const ALLOW=['fullscreen','autoplay','clipboard-read','clipboard-write','gamepad','microphone','camera','midi','accelerometer','gyroscope','magnetometer','encrypted-media',
+  'geolocation','display-capture','screen-wake-lock','picture-in-picture','web-share','payment','usb','serial','hid','bluetooth','idle-detection',
+  'local-fonts','keyboard-map','speaker-selection','storage-access','window-management','xr-spatial-tracking','compute-pressure','cross-origin-isolated',
+  'publickey-credentials-get','publickey-credentials-create','otp-credentials'].join('; ');
 
 /* every game opens in a fresh about:blank tab (iframe shell + friends/cloak menu) */
 function shell(name){
@@ -620,7 +1244,7 @@ function shell(name){
     +'#m{position:fixed;top:6px;right:6px;z-index:9;opacity:.3;background:#14162e;color:#fff;border:1px solid #3a3f66;border-radius:4px;min-width:30px;height:28px;cursor:pointer}#m:hover{opacity:1}'
     +'#p{position:fixed;top:0;right:0;bottom:0;width:380px;max-width:100%;background:#14162e;z-index:10;padding:12px;overflow:auto;--fh:calc(100vh - 70px);--a:'+E(ls.get('nh_ac')||'#7c6dfa')+'}#p[hidden]{display:none}[hidden]{display:none!important}'
     +'#tz{position:fixed;top:44px;right:8px;z-index:11;background:#14162e;color:#fff;border:1px solid #3a3f66;border-radius:10px;padding:8px 12px;max-width:260px;font:13px system-ui,sans-serif}#tz[hidden]{display:none}'
-    +UI_CSS+FR_CSS+'</style></head><body><iframe id="g" allow="'+ALLOW+'" allowfullscreen></iframe><div id="s">starting...</div>'
+    +UI_CSS+FR_CSS+'</style></head><body><iframe id="g" allow="'+ALLOW+'"></iframe><div id="s">starting...</div>'
     +'<script>var S=('+SHARED.toString()+')();('+BOOT_GAME.toString()+')(S,'+JSON.stringify(name)+');<\/script></body></html>';
 }
 const mb=n=>(n/1048576).toFixed(1)+' MB';
@@ -645,11 +1269,25 @@ function openGame(g,hook){
   const ctl={ac:new AbortController(),paused:false,w:null,cancel(){ctl.ac.abort();try{ctl.w&&ctl.w.close()}catch(e){}}};
   const w=window.open('about:blank','_blank');
   if(!w){hook.prog('allow popups for this site');if(hook.fail)hook.fail();return null}
+  /* if the game tab is closed before the game starts, stop and free the launch button */
+  let fin=0,iv=0;const once=fn=>()=>{if(fin)return;fin=1;clearInterval(iv);if(fn)fn()};
+  const H={prog:hook.prog,done:once(hook.done),fail:once(hook.fail)};
+  iv=setInterval(()=>{if(w.closed){ctl.ac.abort();H.done()}},700);
   ctl.w=w;w.document.open();w.document.write(shell(g.n));w.document.close();
-  S.touch(g.n);
   const f=w.document.getElementById('g'),s=w.document.getElementById('s');
-  const say=t=>{try{if(s)s.textContent=t||''}catch(e){}hook.prog(t)};
-  if(!g.r){f.src=g.u;if(s)s.remove();hook.prog('');hook.done();return ctl}
+  f.addEventListener('load',()=>{try{f.focus();f.contentWindow.focus()}catch(e){}});
+  const say=t=>{try{if(s)s.textContent=t||''}catch(e){}H.prog(t)};
+  /* click gate: shown on the game tab itself; nothing is fetched until the user clicks it */
+  const cg=w.document.createElement('div');
+  cg.style.cssText='position:fixed;inset:0;z-index:99;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font:bold 20px Arial,Helvetica,sans-serif;cursor:pointer;user-select:none';
+  cg.textContent='Click anywhere to launch';
+  w.document.body.appendChild(cg);
+  if(s)s.hidden=true;
+  H.prog('waiting for click...');
+  cg.onclick=()=>{cg.remove();if(s)s.hidden=false;S.touch(g.n);start()};
+  return ctl;
+  function start(){
+  if(!g.r){f.src=g.u;if(s)s.remove();H.prog('');H.done();return}
   say('starting...');
   const us=urls(g.u);
   const at=i=>{
@@ -661,15 +1299,25 @@ function openGame(g,hook){
   };
   at(0).then(({h,base})=>{
     say('launching...');
-    const b='<base href="'+E(base)+'">';
     f.onload=()=>{try{s&&s.remove()}catch(e){}};
-    f.srcdoc=/<head[^>]*>/i.test(h)?h.replace(/<head([^>]*)>/i,m=>m+b):b+h;
-    hook.done();
+    /* if the game ships its own <base href>, keep it (first <base> wins, so ours would break its assets) */
+    const ob=/(<base\s[^>]*?href\s*=\s*)(["']?)([^"'\s>]+)\2/i;
+    let out;
+    if(ob.test(h)){
+      out=h.replace(ob,(m,a,q,v)=>{let u=v;try{u=new URL(v,base).href}catch(e){}return a+'"'+E(u)+'"'});
+    }else{
+      const b='<base href="'+E(base)+'">';
+      out=/<head[^>]*>/i.test(h)?h.replace(/<head([^>]*)>/i,m=>m+b):b+h;
+    }
+    /* put the shim first, but after <!doctype> so standards mode is kept */
+    out=/^\s*<!doctype[^>]*>/i.test(out)?out.replace(/^(\s*<!doctype[^>]*>)/i,m=>m+SHIM):SHIM+out;
+    f.srcdoc=out;
+    H.done();
   }).catch(e=>{
     if(e&&e.name==='AbortError'&&ctl.ac.signal.aborted)return;
-    say('could not load this game');if(hook.fail)hook.fail();
+    say('could not load this game');if(H.fail)H.fail();
   });
-  return ctl;
+  }
 }
 
 /* ---------- games: featured + grid + detail page ---------- */
@@ -996,5 +1644,6 @@ $('#rl').onclick=relaunch;
 rdraw();rsync(1);rlive();setInterval(()=>{if(!document.hidden)rsync(0)},300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)rsync(0)});
 S.cloak($('#ck'),'New Tab');S.saved('New Tab');look();show('home');
 let nhA=0;['pointerdown','keydown','touchstart'].forEach(v=>addEventListener(v,()=>{nhA=1},{once:true,capture:true}));
-addEventListener('beforeunload',e=>{if(!nhA)return;e.preventDefault();e.returnValue=''});
+const nhTl=()=>{document.title=ls.get('nh_t')||'New Tab';let l=document.querySelector('link[rel~=icon]');if(!l){l=document.createElement('link');l.rel='icon';document.head.appendChild(l)}l.href='data:,';setTimeout(()=>{l.href=ls.get('nh_i')||'data:,'},30)};
+addEventListener('beforeunload',e=>{if(!nhA)return;e.preventDefault();e.returnValue='';setTimeout(nhTl,0)});
 </script></body></html>
