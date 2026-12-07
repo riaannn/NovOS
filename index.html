@@ -94,7 +94,7 @@ label{display:block;margin:12px 0 4px;color:#8b90ad;font-size:12px}
 </style></head>
 <body><div id="bg"></div><div id="dim"></div><div id="w">
 <div id="nu" hidden>New changes available<a data-k="i">ignore</a><a data-k="r">relaunch</a></div><nav id="n"><a data-s="home">home</a><a data-s="games">games</a><a data-s="mc">minecraft</a><a id="px">proxy</a><a data-s="friends" id="fl">friends</a><a data-s="chg">changelog</a><a data-s="settings">settings</a></nav>
-<section id="home"><div class="hl" id="hl"></div><div class="hf"><a data-h="sg">suggestions</a><a data-h="rp">report broken game</a></div></section>
+<section id="home"><h2 class="ht">home</h2><div class="hl" id="hl"></div><div class="hf"><a data-h="sg">suggestions</a><a data-h="rp">report broken game</a></div></section>
 <section id="games"><div id="gl"><h2>games</h2><div id="ft"></div><div class="bar nh"><input type="text" id="q" class="i" placeholder="search"><span class="s" id="cnt"></span></div><div class="gr" id="gr"></div></div><div id="gd" hidden></div></section>
 <section id="mc" hidden></section>
 <section id="friends" hidden><h2>friends</h2><div id="fr"></div></section><section id="chg" hidden><h2>changelog</h2><div id="cgl"></div></section><div id="pu" hidden></div>
@@ -106,8 +106,33 @@ label{display:block;margin:12px 0 4px;color:#8b90ad;font-size:12px}
 <div class="sl"><span>blur</span><input type="range" id="wb" min="0" max="20"><b></b></div>
 <div class="sl"><span>panel opacity</span><input type="range" id="po" min="30" max="100"><b></b></div>
 <div class="r"><span class="s">accent color</span><input type="color" id="ac"><button class="b" id="rs" style="margin-left:auto">reset appearance</button></div>
+<h3>performance</h3>
+<div class="r"><span class="s">resolution scale</span><select id="pfs" style="margin-left:auto"><option value="1">100%</option><option value="0.9">90%</option><option value="0.75">75%</option><option value="0.5">50%</option></select></div>
+<div class="r"><span class="s">fps cap</span><select id="pff" style="margin-left:auto"><option value="0">off</option><option value="60">60</option><option value="30">30</option></select></div>
+<div class="r"><span class="s">render size (works on any game)</span><select id="pft" style="margin-left:auto"><option value="1">100%</option><option value="0.75">75%</option><option value="0.5">50%</option></select></div>
+<div class="r"><label class="s"><input type="checkbox" id="pfg" style="width:auto"> force high-performance GPU</label></div>
+<div class="r"><label class="s"><input type="checkbox" id="pfa" style="width:auto"> turn off antialiasing</label></div>
+<div class="r"><label class="s"><input type="checkbox" id="pfc" style="width:auto"> calm mode (less background work while gaming)</label></div>
+<div class="r"><label class="s"><input type="checkbox" id="pfh" style="width:auto"> pause sound when tabbed out</label></div>
+<div class="r"><span class="s" id="gct">saved games: 0</span><button class="b" id="gcc" style="margin-left:auto">clear saved games</button></div>
+<div class="s" style="margin-bottom:8px">Applies to games you launch next. You can also change it live in the game tab menu. Some games ignore resolution scale and fps cap. Render size works on any game but looks softer. GPU and antialiasing apply when a game loads.</div>
+<h3>backup</h3>
+<div class="r"><button class="b" id="bke">export game saves</button><button class="b" id="bki">import game saves</button><input type="file" id="bkf" accept=".nhsave,.ndjson,.json,text/plain" hidden></div>
+<div class="s" id="bks" style="margin-bottom:8px">Saves your worlds and game settings to a file. Close open game tabs before importing.</div>
+<h3>storage</h3>
+<div class="s" id="stt">checking...</div><div id="stl"></div>
+<div class="r"><button class="b" id="stm">measure game data</button><button class="b" id="rsa" style="margin-left:8px;color:#ff8a8a">reset all game data</button></div>
+<div class="s" style="margin-bottom:8px">Reset all game data deletes worlds and saves for every game. Your login and home settings are kept.</div>
 <h3>tab cloak</h3><div id="ck"></div><div class="r" style="margin-top:28px"><button class="b" id="rl">relaunch</button><span class="red" id="nus" hidden>New Update</span></div></section>
 </div>
+<style>.ht{margin:26px 0 20px;font-size:21px;font-weight:700;color:#fff}
+.gdp{margin:12px 18px 18px;display:flex;flex-direction:column;gap:12px}
+.gdr{display:flex;align-items:flex-start;gap:14px}.gdc{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;flex:1;min-width:0}
+.gdl{width:92px;flex:none;padding-top:8px;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#8b90ad}
+.gdr label{display:flex;align-items:center;gap:8px;font-size:13px;color:#c9cde4}
+.gdb{background:#ffffff14;border:1px solid #ffffff26;color:#fff;padding:8px 16px;font:13px Arial,Helvetica,sans-serif;cursor:pointer}
+.gdb:hover{background:#ffffff22}.gdb.dg{color:#ff8a8a;border-color:#ff8a8a55}
+#settings select,#gd select{background:#00000059;color:#fff;border:1px solid #ffffff1f;padding:6px 8px;font:13px Arial,Helvetica,sans-serif}</style>
 <script>
 const ORIG='<!doctype html>'+document.documentElement.outerHTML;const RAW='https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/';
 const MIR=[RAW,'https://fastly.jsdelivr.net/gh/riaannn/NovOS@main/Games%20html/','https://raw.githack.com/riaannn/NovOS/main/Games%20html/','https://gcore.jsdelivr.net/gh/riaannn/NovOS@main/Games%20html/','https://rawcdn.githack.com/riaannn/NovOS/main/Games%20html/','https://cdn.statically.io/gh/riaannn/NovOS/main/Games%20html/','https://cdn.jsdelivr.net/gh/riaannn/NovOS@main/Games%20html/'];
@@ -578,7 +603,7 @@ const GAMES=[
     grid:   "https://cdn2.steamgriddb.com/thumb/7ad10ff61745a1e6f12f8ff703e0d157.jpg",
     banner: "https://cdn2.steamgriddb.com/hero_thumb/19316b8689a5a7fa2a496ffa49c81862.jpg",
     icon:   "https://cdn2.steamgriddb.com/icon_thumb/043555cbce9685a223341da753a18198.png",
-    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/PlantsvsZombiesFusion.html",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/single-pvzf.html",
     fetch:  true
   },
   {
@@ -770,7 +795,7 @@ const MC=[
     fetch:  true
   }
 ].map(GM);
-const PROXY='https://d2s8dc4t0gtyuz.cloudfront.net/';
+const PROXY='https://dy8qsm8mqzz25.cloudfront.net/';
 const UI_CSS='.nh,.nh *{box-sizing:border-box}.nh{font:14px system-ui,sans-serif;color:#e6e8f5}'
 +'.nh .i,.nh input[type=text],.nh input[type=password],.nh textarea{background:#0b0c14;border:1px solid #333650;color:#fff;padding:7px 9px;border-radius:6px;font:inherit;width:100%}'
 +'.nh .b{background:#262a45;border:1px solid #3a3f66;color:#fff;padding:7px 12px;border-radius:6px;cursor:pointer;font:inherit}.nh .b:hover{background:var(--a,#7c6dfa)}.nh .b.pr{background:var(--a,#7c6dfa);border-color:var(--a,#7c6dfa)}.nh .b.dg{color:#f87171}'
@@ -868,6 +893,180 @@ function SHARED(){
       fetch(U+'/rest/v1/activity',{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+s.access_token,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({user_id:s.user.id,game:n,seconds:sec})});
     }catch(e){}
   }
+  /* performance settings: global defaults (nh_perf) + optional per-game overrides (nh_pg) */
+  function pgAll(){try{return JSON.parse(ls.get('nh_pg')||'{}')||{}}catch(e){return{}}}
+  function perf(g){const p={s:1,f:0,c:1,h:1,t:1,g:0,a:0};try{Object.assign(p,JSON.parse(ls.get('nh_perf')||'{}'))}catch(e){}if(g)Object.assign(p,pgAll()[g]||{});return p}
+  function setPerf(k,v,g){
+    if(g){const a=pgAll(),o=a[g]||(a[g]={});if(v===''||v==null)delete o[k];else o[k]=+v;if(!Object.keys(o).length)delete a[g];ls.set('nh_pg',JSON.stringify(a));return}
+    let p={};try{p=JSON.parse(ls.get('nh_perf')||'{}')||{}}catch(e){}p[k]=v;ls.set('nh_perf',JSON.stringify(p));
+  }
+  const pgGet=g=>pgAll()[g]||{};
+  const gkAll=()=>{try{return JSON.parse(ls.get('nh_gk')||'{}')||{}}catch(e){return{}}};
+  const hubKey=k=>/^(nh_|sb-)/.test(k);
+  async function idbNames(){
+    try{return(await indexedDB.databases()).map(x=>x.name).filter(Boolean)}
+    catch(e){const m=gkAll();return[...new Set([].concat.apply([],Object.keys(m).map(g=>m[g].d||[])))]}
+  }
+  function idbOpen(n){return new Promise((res,rej)=>{const q=indexedDB.open(n);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);q.onblocked=()=>rej(new Error('blocked'))})}
+  function delDb(n){return new Promise((res,rej)=>{
+    let t=0;const q=indexedDB.deleteDatabase(n);
+    q.onsuccess=()=>{clearTimeout(t);res()};q.onerror=()=>{clearTimeout(t);rej(q.error)};
+    q.onblocked=()=>{t=setTimeout(()=>rej(new Error('close your game tabs and try again')),3000)};
+  })}
+  function mkDb(o){return new Promise((res,rej)=>{
+    const q=indexedDB.open(o.n,o.ver);
+    q.onupgradeneeded=()=>{const d=q.result;o.s.forEach(s=>{const os=d.createObjectStore(s.n,s.kp!=null?{keyPath:s.kp,autoIncrement:!!s.ai}:{autoIncrement:!!s.ai});(s.ix||[]).forEach(x=>os.createIndex(x.n,x.kp,{unique:!!x.u,multiEntry:!!x.m}))})};
+    q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);
+  })}
+  /* delete a specific set of keys / databases (used by the storage list). game = name to forget its tracking */
+  async function wipeSet(lk,db,game){
+    lk.forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+    await Promise.all(db.filter(Boolean).map(n=>new Promise(r=>{
+      const t=setTimeout(r,2500);
+      try{const q=indexedDB.deleteDatabase(n);q.onsuccess=q.onerror=q.onblocked=()=>{clearTimeout(t);r()}}catch(e){clearTimeout(t);r()}
+    })));
+    if(game){const m=gkAll();delete m[game];ls.set('nh_gk',JSON.stringify(m))}
+  }
+  function approx(v,d){
+    if(v==null)return 0;const t=typeof v;
+    if(t==='string')return v.length*2;if(t==='number')return 8;if(t==='boolean')return 4;if(t!=='object'||d>6)return 8;
+    if(v instanceof ArrayBuffer||ArrayBuffer.isView(v))return v.byteLength;
+    if(typeof Blob!=='undefined'&&v instanceof Blob)return v.size;
+    let n=0;
+    if(Array.isArray(v)){const m=Math.min(v.length,2000);for(let i=0;i<m;i++)n+=approx(v[i],d+1);return v.length>m?n*v.length/m:n}
+    for(const k in v)n+=k.length*2+approx(v[k],d+1);return n;
+  }
+  async function idbSize(n){
+    let db;try{db=await idbOpen(n)}catch(e){return 0}
+    let tot=0;
+    try{for(const sn of Array.from(db.objectStoreNames)){
+      await new Promise(res=>{const tx=db.transaction(sn,'readonly'),q=tx.objectStore(sn).openCursor();q.onsuccess=()=>{const c=q.result;if(c){tot+=approx(c.value,0)+approx(c.key,0);c.continue()}};tx.oncomplete=tx.onerror=tx.onabort=()=>res()});
+    }}catch(e){}
+    db.close();return tot;
+  }
+  /* how much space each game's saves use (games the hub has seen write data; anything older is grouped as "other") */
+  async function measure(prog){
+    const m=gkAll(),names=await idbNames(),keys=[];
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&!hubKey(k))keys.push(k)}
+    const rows=[],uL=new Set(),uD=new Set();
+    for(const g of Object.keys(m)){
+      const lk=(m[g].l||[]).filter(k=>keys.indexOf(k)>=0),db=(m[g].d||[]).filter(n=>names.indexOf(n)>=0);
+      if(!lk.length&&!db.length)continue;lk.forEach(k=>uL.add(k));db.forEach(n=>uD.add(n));rows.push({g,lk,db,b:0});
+    }
+    const oL=keys.filter(k=>!uL.has(k)),oD=names.filter(n=>!uD.has(n));
+    if(oL.length||oD.length)rows.push({g:'',lk:oL,db:oD,b:0});
+    for(const r of rows){
+      if(prog)prog('measuring '+(r.g||'other data')+'...');
+      let b=0;r.lk.forEach(k=>{b+=(k.length+(localStorage.getItem(k)||'').length)*2});
+      for(const n of r.db)b+=await idbSize(n);r.b=b;
+    }
+    rows.sort((a,b)=>b.b-a.b);
+    ls.set('nh_ms',JSON.stringify({t:Date.now(),rows}));
+    return rows;
+  }
+  /* ---- backup file (one json record per line, binary as base64) ---- */
+  const B64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+  const UB=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
+  async function enc(v){
+    if(v===undefined)return{$:'u'};if(v===null)return null;
+    const t=typeof v;if(t==='string'||t==='boolean')return v;
+    if(t==='number')return isFinite(v)?v:{$:'n',v:String(v)};
+    if(t!=='object')return null;
+    if(v instanceof Date)return{$:'d',t:v.getTime()};
+    if(v instanceof ArrayBuffer)return{$:'ab',d:B64(new Uint8Array(v))};
+    if(ArrayBuffer.isView(v))return{$:'ta',c:v.constructor.name,d:B64(new Uint8Array(v.buffer,v.byteOffset,v.byteLength))};
+    if(typeof Blob!=='undefined'&&v instanceof Blob)return{$:'bl',y:v.type,d:B64(new Uint8Array(await v.arrayBuffer()))};
+    if(Array.isArray(v)){const o=[];for(const x of v)o.push(await enc(x));return o}
+    const o={};for(const k of Object.keys(v))o[k]=await enc(v[k]);
+    return '$' in o?{$:'o',v:o}:o;
+  }
+  function decObj(x){const o={};for(const k in x)o[k]=dec(x[k]);return o}
+  function dec(x){
+    if(x===null||typeof x!=='object')return x;
+    if(Array.isArray(x))return x.map(dec);
+    if(x.$!==undefined){
+      switch(x.$){
+        case 'u':return undefined;case 'n':return Number(x.v);case 'd':return new Date(x.t);
+        case 'ab':return UB(x.d).buffer;
+        case 'ta':{const u=UB(x.d),C=self[x.c];return C&&C!==Uint8Array?new C(u.buffer):u}
+        case 'bl':return new Blob([UB(x.d)],{type:x.y});
+        case 'o':return decObj(x.v);
+      }
+    }
+    return decObj(x);
+  }
+  async function backup(game,prog){
+    const parts=[],P=o=>parts.push(JSON.stringify(o)+'\n'),m=gkAll(),tr=game&&m[game],names=await idbNames();
+    let lks=[],dbs=[];
+    if(tr&&((tr.l&&tr.l.length)||(tr.d&&tr.d.length))){lks=(tr.l||[]).filter(k=>localStorage.getItem(k)!==null);dbs=(tr.d||[]).filter(n=>names.indexOf(n)>=0)}
+    else{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&!hubKey(k))lks.push(k)}dbs=names}
+    P({t:'hdr',v:1,app:'novhub',game:game||null,time:Date.now()});
+    lks.forEach(k=>P({t:'ls',k,v:localStorage.getItem(k)}));
+    for(const n of dbs){
+      if(prog)prog('reading '+n+'...');
+      let db;try{db=await idbOpen(n)}catch(e){continue}
+      const stores=[],raw=[];
+      for(const sn of Array.from(db.objectStoreNames)){
+        const tx=db.transaction(sn,'readonly'),os=tx.objectStore(sn);
+        stores.push({n:sn,kp:os.keyPath,ai:os.autoIncrement,ix:Array.from(os.indexNames).map(i=>{const x=os.index(i);return{n:i,kp:x.keyPath,u:x.unique,m:x.multiEntry}})});
+        const recs=await new Promise(res=>{const out=[],q=os.openCursor();q.onsuccess=()=>{const c=q.result;if(c){out.push([c.key,c.value]);c.continue()}};tx.oncomplete=()=>res(out);tx.onerror=tx.onabort=()=>res(out)});
+        raw.push([sn,recs]);
+      }
+      const ver=db.version;db.close();
+      P({t:'db',n,ver,s:stores});
+      for(const e of raw){const sn=e[0],recs=e[1];for(let i=0;i<recs.length;i++){P({t:'rec',d:n,s:sn,k:await enc(recs[i][0]),v:await enc(recs[i][1])});recs[i]=null}}
+    }
+    return new Blob(parts,{type:'application/x-ndjson'});
+  }
+  async function restore(file,prog,chk){
+    const rd=file.stream().getReader(),dc=new TextDecoder();
+    let buf='',db=null,cur='',batch=[],hdr=0;const st={ls:0,db:0,rec:0};
+    const flush=async()=>{
+      if(!db||!batch.length)return;const b=batch;batch=[];
+      await new Promise((res,rej)=>{
+        const tx=db.transaction(Array.from(new Set(b.map(x=>x.s))),'readwrite');
+        b.forEach(x=>{const os=tx.objectStore(x.s);if(os.keyPath!==null)os.put(x.v);else os.put(x.v,x.k)});
+        tx.oncomplete=()=>res();tx.onerror=tx.onabort=()=>rej(tx.error||new Error('write failed'));
+      });
+    };
+    const line=async l=>{
+      if(!l.trim())return;const o=JSON.parse(l);
+      if(o.t==='hdr'){if(o.app!=='novhub')throw new Error('not a valid backup file');if(chk&&!chk(o))throw new Error('cancelled');hdr=1}
+      else if(!hdr)throw new Error('not a valid backup file');
+      else if(o.t==='ls'){if(!hubKey(o.k)){try{localStorage.setItem(o.k,o.v);st.ls++}catch(e){}}}
+      else if(o.t==='db'){await flush();if(db){db.close();db=null}if(prog)prog('restoring '+o.n+'...');await delDb(o.n);db=await mkDb(o);cur=o.n;st.db++}
+      else if(o.t==='rec'&&db&&o.d===cur){batch.push({s:o.s,k:dec(o.k),v:dec(o.v)});st.rec++;if(batch.length>=50)await flush()}
+    };
+    for(;;){
+      const c=await rd.read();if(c.done)break;
+      buf+=dc.decode(c.value,{stream:true});let i;
+      while((i=buf.indexOf('\n'))>=0){const l=buf.slice(0,i);buf=buf.slice(i+1);await line(l)}
+    }
+    buf+=dc.decode();if(buf.trim())await line(buf);
+    await flush();if(db)db.close();
+    if(!hdr)throw new Error('not a valid backup file');
+    return st;
+  }
+  function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},4000)}
+  /* reset saved game data. game=name -> only keys/dbs that game was seen writing; game=null -> everything except hub keys (nh_*, sb-*) */
+  async function wipe(game){
+    let m={};try{m=JSON.parse(ls.get('nh_gk')||'{}')||{}}catch(e){}
+    let lk=[],db=[];
+    if(game){const o=m[game]||{l:[],d:[]};lk=o.l||[];db=o.d||[]}
+    else{
+      for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&!/^(nh_|sb-)/.test(k))lk.push(k)}
+      try{db=(await indexedDB.databases()).map(x=>x.name)}catch(e){db=[].concat.apply([],Object.keys(m).map(g=>m[g].d||[]))}
+    }
+    lk.forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+    await Promise.all(db.filter(Boolean).map(n=>new Promise(r=>{
+      const t=setTimeout(r,2500);
+      try{const q=indexedDB.deleteDatabase(n);q.onsuccess=q.onerror=q.onblocked=()=>{clearTimeout(t);r()}}catch(e){clearTimeout(t);r()}
+    })));
+    if(!game){try{(await caches.keys()).filter(k=>k!=='nh-games').forEach(k=>caches.delete(k))}catch(e){}}
+    if(game)delete m[game];else m={};
+    ls.set('nh_gk',JSON.stringify(m));
+    return{n:lk.length+db.length};
+  }
   function fmt(s){s=Math.round(s);if(s<60)return s+'s';const m=Math.round(s/60);return m<60?m+'m':Math.floor(m/60)+'h '+(m%60)+'m'}
 
   /* ---- radar: pinned messages floating on screen, synced across every tab (site + game tabs) via localStorage ---- */
@@ -953,6 +1152,7 @@ function SHARED(){
     o=o||{};
     let sb,me,prof={},pf={},fl=[],rq=[],gr=[],nk={},pr={},ms={},lm={},un={},act=null,ed=null,ch,hb,rt,sy,rs,gt,off=0,qv='',col='',bp=null,hw='',syn=0,gen=0,rtOk=0,bo=0,tmpN=0,sendQ=Promise.resolve(),pend={},dr={},pins={},lu={},seen=new Set();
     const NF=notifier(),RD=radar();
+    let lead=0,lk=null,bcc=null,lt=0;
     root.classList.add('nh');
     const $=s=>root.querySelector(s);
     const now=()=>Date.now()+off;
@@ -1342,7 +1542,7 @@ function SHARED(){
       if(!sb||!me||!hw||(syn&&Date.now()-syn<15000))return;syn=Date.now();
       try{
         const r=await sb.from('messages').select('*').gt('created_at',hw).order('created_at',{ascending:true}).limit(100);
-        if(!r.error&&r.data)r.data.forEach(m=>onm(m));
+        if(!r.error&&r.data)r.data.forEach(m=>{onm(m);rl({k:'m',n:m})});
       }catch(e){}
       syn=0;
     }
@@ -1433,7 +1633,8 @@ function SHARED(){
       if(d){d.forEach(x=>pr[x.user_id]=x);rList();rHeadChat()}
     }
     function stop(){
-      clearInterval(hb);clearInterval(rt);clearInterval(sy);clearTimeout(rs);gen++;
+      clearInterval(hb);clearInterval(rt);clearInterval(sy);clearTimeout(rs);gen++;lt++;lead=0;
+      if(lk){try{lk()}catch(e){}lk=null}if(bcc){try{bcc.close()}catch(e){}bcc=null}
       removeEventListener('focus',back);removeEventListener('online',back);document.removeEventListener('visibilitychange',back);
       removeEventListener('storage',shh);document.removeEventListener('paste',pasteH);
       if(ch&&sb){try{sb.removeChannel(ch)}catch(e){}}ch=null;rtOk=0;
@@ -1444,13 +1645,13 @@ function SHARED(){
       try{if(ch)sb.removeChannel(ch)}catch(e){}
       try{
         ch=sb.channel('nh-'+me.id+'-'+Math.random().toString(36).slice(2,7))
-          .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},p=>onm(p.new))
-          .on('postgres_changes',{event:'UPDATE',schema:'public',table:'messages'},p=>onm(p.new,1))
-          .on('postgres_changes',{event:'*',schema:'public',table:'presence'},p=>{const n=p.new;if(n&&n.user_id){pr[n.user_id]=n;rList();rHeadChat()}})
-          .on('postgres_changes',{event:'*',schema:'public',table:'friendships'},refresh)
-          .on('postgres_changes',{event:'INSERT',schema:'public',table:'group_members'},refresh)
-          .on('postgres_changes',{event:'DELETE',schema:'public',table:'group_members'},refresh)
-          .on('postgres_changes',{event:'UPDATE',schema:'public',table:'groups'},refresh)
+          .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},p=>{onm(p.new);rl({k:'m',n:p.new})})
+          .on('postgres_changes',{event:'UPDATE',schema:'public',table:'messages'},p=>{onm(p.new,1);rl({k:'u',n:p.new})})
+          .on('postgres_changes',{event:'*',schema:'public',table:'presence'},p=>{const n=p.new;if(n&&n.user_id){pr[n.user_id]=n;rList();rHeadChat();rl({k:'p',n})}})
+          .on('postgres_changes',{event:'*',schema:'public',table:'friendships'},rf2)
+          .on('postgres_changes',{event:'INSERT',schema:'public',table:'group_members'},rf2)
+          .on('postgres_changes',{event:'DELETE',schema:'public',table:'group_members'},rf2)
+          .on('postgres_changes',{event:'UPDATE',schema:'public',table:'groups'},rf2)
           .subscribe(s=>{
             if(my!==gen)return;
             if(s==='SUBSCRIBED'){rtOk=1;bo=0;sync()}
@@ -1460,7 +1661,7 @@ function SHARED(){
     }
     function back(){
       if(!me||(document.hidden&&this===document))return;
-      beat();sync();if(!rtOk)sub();
+      beat();sync();if(lead&&!rtOk)sub();
       if(live()&&act&&un[act]){un[act]=0;unreadAll();markRead(act);rList()}
     }
     function shh(e){if(!me)return;if(e.key===pk()){loadPins();rPin();draw()}else if(e.key==='nh_radar')draw()}
@@ -1470,11 +1671,31 @@ function SHARED(){
       const t=e.target;if(t&&/^(INPUT|TEXTAREA)$/.test(t.tagName)&&!t.classList.contains('ci'))return;
       const fs=filesFrom(e.clipboardData);if(fs.length){e.preventDefault();stage(fs)}
     }
+    /* only one tab (the leader) keeps the live connection; it forwards everything to the other tabs of this site */
+    const rl=x=>{if(lead&&bcc){try{bcc.postMessage(x)}catch(e){}}};
+    const rf2=()=>{refresh();rl({k:'r'})};
+    function relayIn(d){
+      if(!me||!d)return;
+      if(d.k==='m')onm(d.n);else if(d.k==='u')onm(d.n,1);
+      else if(d.k==='p'){const n=d.n;if(n&&n.user_id){pr[n.user_id]=n;rList();rHeadChat()}}
+      else if(d.k==='r')refresh();
+    }
+    function goLead(){lead=1;sub();rt=setInterval(poll,30000);sync()}
+    function join(){
+      if(!navigator.locks||!window.BroadcastChannel){goLead();return}
+      const tk=++lt;
+      try{
+        bcc=new BroadcastChannel('nh-net-'+me.id);bcc.onmessage=e=>relayIn(e.data);
+        navigator.locks.request('nh-net-'+me.id,()=>{if(tk!==lt||!me)return;return new Promise(res=>{lk=res;goLead()})});
+      }catch(e){goLead()}
+    }
     function start2(){
-      stop();loadPins();beat();hb=setInterval(beat,30000);rt=setInterval(poll,30000);sy=setInterval(sync,4000);
-      sub();
+      stop();loadPins();beat();
+      hb=setInterval(()=>{if(!document.hidden||lead)beat()},30000);
+      const tick=()=>{if(lead||!document.hidden)sync();sy=setTimeout(tick,lead?((perf().c&&!live())?15000:4000):8000)};sy=setTimeout(tick,4000);
       addEventListener('focus',back);addEventListener('online',back);document.addEventListener('visibilitychange',back);
       addEventListener('storage',shh);document.addEventListener('paste',pasteH);
+      join();
     }
     async function out(){
       stop();try{await sb.rpc('go_offline')}catch(e){}
@@ -1591,23 +1812,99 @@ function SHARED(){
     RD.onopen=(k,mid)=>{if(o.reveal)o.reveal();jump(k,mid)};
     return{start:begin,jump};
   }
-  return{ls,E,cloak,friends,saved,setTab,touch,log,pt,fmt,radar};
+  return{ls,E,cloak,friends,saved,setTab,touch,log,pt,fmt,radar,wipe,perf,setPerf,pgGet,wipeSet,measure,backup,restore,dl};
 }
 
 /* Runs inside every game tab: floating menu with friends + tab cloak */
 function BOOT_GAME(S,name){
   var d=document,b=d.createElement('button'),p=d.createElement('div'),z=d.createElement('div'),t0=Date.now();
-  b.id='m';b.textContent='\u2261';p.id='p';p.className='nh';p.hidden=true;z.id='tz';z.hidden=true;
-  p.innerHTML='<div class="r"><span class="l on" data-t="0">friends</span><span class="l" data-t="1">tab</span><span class="l" data-t="r">refresh</span><span class="l" data-t="2" style="margin-left:auto">close</span></div><div id="c1"></div><div id="c0" hidden></div>';
+  var ICON='<svg viewBox="0 0 24 24" fill="none" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="1.5"/><path d="M12 2a10 10 0 0 1 0 20" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><path d="M2 12h20" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><path d="M12 2C9.5 5.5 8 8.6 8 12s1.5 6.5 4 10" stroke="#fff" stroke-width="1" stroke-linecap="round"/><path d="M4.5 7.5C6.8 8.7 9.3 9.3 12 9.3s5.2-.6 7.5-1.8M4.5 16.5C6.8 15.3 9.3 14.7 12 14.7s5.2.6 7.5 1.8" stroke="#fff" stroke-width="0.9" stroke-linecap="round" opacity="0.5"/></svg><i id="mbd" hidden></i>';
+  b.id='m';b.setAttribute('aria-label','menu');b.innerHTML=ICON;p.id='p';p.className='nh';p.hidden=true;z.id='tz';z.hidden=true;
+  p.innerHTML='<div class="r"><span class="l on" data-t="0">friends</span><span class="l" data-t="1">tab</span><span class="l" data-t="r">refresh</span><span class="l" data-t="d">data</span><span class="l" data-t="p">performance</span><span class="l" data-t="2" style="margin-left:auto">close</span></div><div id="c1"></div><div id="c0" hidden></div>';
   d.body.append(b,p,z);
+  var moved=0,dg=null;
+  function place(){
+    if(p.hidden)return;
+    var W=p.offsetWidth,H=p.offsetHeight,bx=b.offsetLeft,by=b.offsetTop,bw=b.offsetWidth,bh=b.offsetHeight;
+    var x=bx+bw/2>innerWidth/2?bx+bw-W:bx,y=by+bh+6;
+    if(y+H>innerHeight-4)y=by-H-6;
+    p.style.left=Math.max(4,Math.min(x,innerWidth-W-4))+'px';p.style.top=Math.max(4,Math.min(y,innerHeight-H-4))+'px';
+  }
+  function mset(x,y){
+    b.style.left=Math.max(0,Math.min(x,innerWidth-b.offsetWidth))+'px';b.style.top=Math.max(0,Math.min(y,innerHeight-b.offsetHeight))+'px';place();
+  }
+  (function(){var o=null;try{o=JSON.parse(S.ls.get('nh_mpos')||'null')}catch(e){}if(o&&typeof o.x==='number')mset(o.x,o.y);else mset(innerWidth-b.offsetWidth-6,6)})();
+  b.addEventListener('pointerdown',function(e){dg={x:e.clientX-b.offsetLeft,y:e.clientY-b.offsetTop,sx:e.clientX,sy:e.clientY};moved=0;try{b.setPointerCapture(e.pointerId)}catch(x){}});
+  b.addEventListener('pointermove',function(e){if(!dg)return;if(!moved&&Math.abs(e.clientX-dg.sx)+Math.abs(e.clientY-dg.sy)<5)return;moved=1;mset(e.clientX-dg.x,e.clientY-dg.y)});
+  b.addEventListener('pointerup',function(){if(!dg)return;if(moved)S.ls.set('nh_mpos',JSON.stringify({x:b.offsetLeft,y:b.offsetTop}));dg=null});
+  addEventListener('resize',function(){mset(b.offsetLeft,b.offsetTop)});
   var c0=d.getElementById('c0'),c1=d.getElementById('c1'),tabs=p.querySelectorAll('[data-t]');
   S.cloak(c0,'New Tab');
+  var c2=d.createElement('div');c2.hidden=true;
+  c2.innerHTML='<div class="s" style="margin:8px 0 10px">Game stuck or crashing? Reset its saved data (this deletes worlds and saves). Backup saves your data to a file and import brings it back. Your login and home settings are kept.</div><div class="r" style="flex-wrap:wrap"><button class="b" data-d="g">reset this game</button><button class="b" data-d="b">backup this game</button><button class="b" data-d="i">import data</button><input type="file" id="idf" accept=".nhsave,.ndjson,.json,text/plain" hidden></div><div class="s" id="dm" style="margin-top:8px"></div>';
+  p.appendChild(c2);
+  function doImport(file){
+    var msg=d.getElementById('dm'),f=d.getElementById('g');if(!f)return;
+    var sd=f.getAttribute('srcdoc'),sr=f.getAttribute('src');
+    if(sd==null&&sr){msg.textContent='this game runs on its own site, import is not available';return}
+    if(!confirm('Import this backup? It replaces saves with the same name. The game will reload.'))return;
+    msg.textContent='working...';
+    var blank=f.cloneNode(false);blank.removeAttribute('srcdoc');blank.removeAttribute('src');f.parentNode.replaceChild(blank,f);
+    var sp=d.getElementById('s');if(sp)sp.remove();
+    function reload(){var n=blank.cloneNode(false);n.setAttribute('srcdoc',sd);blank.parentNode.replaceChild(n,blank);n.addEventListener('load',gfocus)}
+    setTimeout(function(){
+      S.restore(file,function(t){msg.textContent=t},function(h){return !h.game||h.game===name||confirm('This backup is from '+h.game+'. Import it into '+name+' anyway?')}).then(function(r){
+        msg.textContent='restored '+r.ls+' settings and '+r.db+' game databases. reloading...';setTimeout(reload,600);
+      },function(e){msg.textContent='import failed: '+(e&&e.message||e);setTimeout(reload,800)});
+    },300);
+  }
+  function doBackup(){
+    var msg=d.getElementById('dm');msg.textContent='working...';
+    S.backup(name,function(t){msg.textContent=t}).then(function(b){S.dl(b,'game-saves-'+name.replace(/[^\w]+/g,'_')+'.nhsave');msg.textContent='saved backup ('+Math.max(1,Math.round(b.size/1024))+' KB)'},function(){msg.textContent='backup failed'});
+  }
+  var c3=d.createElement('div');c3.hidden=true;
+  c3.innerHTML='<div class="s" style="margin:8px 0 10px">Settings for this game only. Default uses your home settings. Resolution, fps cap and render size apply right now. GPU and antialiasing need a reload. Render size works on any game but looks softer.</div><div class="r"><span class="s">resolution scale</span><select data-p="s" style="margin-left:auto"><option value="">default</option><option value="1">100%</option><option value="0.9">90%</option><option value="0.75">75%</option><option value="0.5">50%</option></select></div><div class="r"><span class="s">fps cap</span><select data-p="f" style="margin-left:auto"><option value="">default</option><option value="0">off</option><option value="60">60</option><option value="30">30</option></select></div><div class="r"><span class="s">render size (any game)</span><select data-p="t" style="margin-left:auto"><option value="">default</option><option value="1">100%</option><option value="0.75">75%</option><option value="0.5">50%</option></select></div><div class="r"><span class="s">high-performance GPU</span><select data-p="g" style="margin-left:auto"><option value="">default</option><option value="1">on</option><option value="0">off</option></select></div><div class="r"><span class="s">turn off antialiasing</span><select data-p="a" style="margin-left:auto"><option value="">default</option><option value="1">yes</option><option value="0">no</option></select></div><div class="r"><button class="b" data-d="rl">reload game</button></div><div class="s" id="pm" style="margin-top:8px"></div>';
+  p.appendChild(c3);
+  function applyScale(sv){
+    var f=d.getElementById('g');if(!f)return;sv=+sv||1;
+    if(sv>=1){f.style.width='';f.style.height='';f.style.transform='';f.style.transformOrigin=''}
+    else{f.style.width=(sv*100)+'%';f.style.height=(sv*100)+'%';f.style.transform='scale('+(1/sv)+')';f.style.transformOrigin='0 0'}
+  }
+  applyScale(S.perf(name).t);
+  (function(){var o=S.pgGet(name);[].forEach.call(c3.querySelectorAll('[data-p]'),function(x){var v=o[x.dataset.p];x.value=v==null?'':String(v)})})();
+  p.onchange=function(e){
+    if(e.target.id==='idf'){var fl=e.target.files[0];e.target.value='';if(fl)doImport(fl);return}
+    var k=e.target.dataset&&e.target.dataset.p;if(!k)return;
+    S.setPerf(k,e.target.value,name);var P=S.perf(name),m=d.getElementById('pm');
+    if(k==='t'){applyScale(P.t);m.textContent='applied';return}
+    try{var w=d.getElementById('g').contentWindow;if(w.__nhp){w.__nhp.s=P.s;w.__nhp.f=P.f;w.__nhp.h=P.h;w.__nhp.g=P.g;w.__nhp.a=P.a;w.dispatchEvent(new w.Event('resize'));m.textContent=(k==='g'||k==='a')?'saved. reload the game to apply':'applied'}else m.textContent='this game does not support this'}catch(x){m.textContent='this game does not support this'}
+  };
+  function doReset(mode){
+    var msg=d.getElementById('dm'),f=d.getElementById('g');if(!f)return;
+    if(!confirm(mode==='a'?'Delete saved data for ALL games on this site? Your login and settings are kept.':'Delete saved data for this game?'))return;
+    var sd=f.getAttribute('srcdoc'),sr=f.getAttribute('src'),own=sd==null&&sr;
+    msg.textContent='working...';
+    var blank=f.cloneNode(false);blank.removeAttribute('srcdoc');blank.removeAttribute('src');f.parentNode.replaceChild(blank,f);
+    var sp=d.getElementById('s');if(sp)sp.remove();
+    function reload(){var n=blank.cloneNode(false);if(sd!=null)n.setAttribute('srcdoc',sd);else if(sr)n.setAttribute('src',sr);blank.parentNode.replaceChild(n,blank);n.addEventListener('load',gfocus)}
+    if(own){msg.textContent='this game runs on its own site, its data cannot be reset from here. reloading...';setTimeout(reload,800);return}
+    setTimeout(function(){
+      S.wipe(mode==='a'?null:name).then(function(r){
+        msg.textContent=r.n?'cleared '+r.n+' items. reloading...':'nothing recorded for this game yet. use "reset all game data" in settings. reloading...';
+        setTimeout(reload,600);
+      },function(){msg.textContent='reset failed';setTimeout(reload,600)});
+    },300);
+  }
   var fr=S.friends(c1,{game:name,
-    reveal:function(){p.hidden=false;c1.hidden=false;c0.hidden=true;tabs[0].classList.add('on');tabs[1].classList.remove('on')},
-    onunread:function(n){b.textContent=n?'\u2261 '+n:'\u2261'}});
+    reveal:function(){p.hidden=false;b.classList.add('on');place();c1.hidden=false;c0.hidden=true;c2.hidden=true;c3.hidden=true;tabs[0].classList.add('on');tabs[1].classList.remove('on')},
+    onunread:function(n){var q=d.getElementById('mbd');if(q){q.textContent=n>99?'99+':n;q.hidden=!n}}});
   S.radar();
   function gfocus(){var g=d.getElementById('g');if(g){try{g.focus();g.contentWindow&&g.contentWindow.focus()}catch(e){}}}
-  b.onclick=function(){p.hidden=!p.hidden;if(!p.hidden&&!c1.hidden)fr.start();if(p.hidden)gfocus()};
+  b.onclick=function(){
+    if(moved){moved=0;return}
+    p.hidden=!p.hidden;b.classList.toggle('on',!p.hidden);
+    if(!p.hidden){place();if(!c1.hidden)fr.start()}else gfocus();
+  };
   /* if keyboard focus is stuck on this outer page (not the game), pass the keys into the game */
   function fwd(e){
     if(e.isTrusted===false)return;var t=e.target;if(t&&t!==d.body&&t!==d.documentElement)return;
@@ -1617,11 +1914,12 @@ function BOOT_GAME(S,name){
   }
   addEventListener('keydown',fwd,true);addEventListener('keyup',fwd,true);
   p.onclick=function(e){
+    var dd=e.target.dataset&&e.target.dataset.d;if(dd){if(dd==='b')doBackup();else if(dd==='i')d.getElementById('idf').click();else if(dd==='rl')rf();else doReset(dd);return}
     var t=e.target.dataset&&e.target.dataset.t;if(t==null)return;
     if(t==='r'){rf();return}
-    if(t==='2'){p.hidden=true;gfocus();return}
-    c1.hidden=t!=='0';c0.hidden=t!=='1';
-    for(var i=0;i<2;i++)tabs[i].classList.toggle('on',String(i)===t);
+    if(t==='2'){p.hidden=true;b.classList.remove('on');gfocus();return}
+    c1.hidden=t!=='0';c0.hidden=t!=='1';c2.hidden=t!=='d';c3.hidden=t!=='p';
+    for(var i=0;i<tabs.length;i++){var x=tabs[i].dataset.t;if(x==='0'||x==='1'||x==='d'||x==='p')tabs[i].classList.toggle('on',x===t)}
     if(t==='0')fr.start();
   };
   function ping(){S.ls.set('nh_playing',JSON.stringify({g:name,t:Date.now()}))}
@@ -1646,6 +1944,84 @@ const SHIM='<scr'+'ipt>(function(){try{var U=window.URL;'
   +';["pointerdown","mousedown","touchstart","click"].forEach(function(t){addEventListener(t,function(){try{window.focus()}catch(e){}},true)})'
   +';try{var D=Object.getOwnPropertyDescriptor(Document.prototype,\"URL\");if(D&&D.get)Object.defineProperty(document,\"URL\",{configurable:true,get:function(){var u=D.get.call(document);if(u.indexOf(\"//\")>-1)return u;var b=document.baseURI;return b&&b.indexOf(\"//\")>-1?b:\"https://localhost/\"}})}catch(e){}'
   +'}catch(e){}})();</scr'+'ipt>';
+/* injected into every game: remembers which localStorage keys / IndexedDB names each game writes, so its data can be reset on its own */
+function TRKF(G){try{
+  var K='nh_gk',seen={},raw=Storage.prototype.setItem,get=Storage.prototype.getItem;
+  var rec=function(t,n){var x=t+n;if(seen[x])return;seen[x]=1;try{var m=JSON.parse(get.call(localStorage,K)||'{}'),o=m[G]||(m[G]={l:[],d:[]});if(o[t].indexOf(n)<0){o[t].push(n);raw.call(localStorage,K,JSON.stringify(m))}}catch(e){}};
+  Storage.prototype.setItem=function(k){try{if(this===localStorage&&!/^(nh_|sb-)/.test(k))rec('l',String(k))}catch(e){}return raw.apply(this,arguments)};
+  if(window.IDBFactory){var io=IDBFactory.prototype.open;IDBFactory.prototype.open=function(n){try{if(n!=null)rec('d',String(n))}catch(e){}return io.apply(this,arguments)}}
+}catch(e){}}
+const TRK=n=>'<scr'+'ipt>('+TRKF.toString()+')('+JSON.stringify(String(n)).replace(/</g,'\\u003c')+');</scr'+'ipt>';
+/* injected into every game: resolution scale (devicePixelRatio) + fps cap (requestAnimationFrame). values live in window.__nhp so the game tab menu can change them live */
+function PERFF(P){try{
+  window.__nhp=P;
+  var d=Object.getOwnPropertyDescriptor(window,'devicePixelRatio');
+  var real=function(){try{return d&&d.get?d.get.call(window):1}catch(e){return 1}};
+  try{Object.defineProperty(window,'devicePixelRatio',{configurable:true,get:function(){var r=real(),s=+P.s||1;return s>=1?r:Math.max(.25,r*s)}})}catch(e){}
+  var ACs=[];
+  ['AudioContext','webkitAudioContext'].forEach(function(nm){var O=window[nm];if(!O)return;var W=function(){var c=Reflect.construct(O,arguments,new.target||W);ACs.push(c);return c};W.prototype=O.prototype;try{Object.setPrototypeOf(W,O)}catch(e){}window[nm]=W});
+  document.addEventListener('visibilitychange',function(){try{
+    var med=[].slice.call(document.querySelectorAll('audio,video'));
+    if(document.hidden){
+      if(!(+P.h))return;
+      ACs.forEach(function(c){if(c.state==='running'){c.__nh=1;c.suspend().catch(function(){})}});
+      med.forEach(function(m){if(!m.paused){m.__nh=1;m.pause()}});
+    }else{
+      ACs.forEach(function(c){if(c.__nh){c.__nh=0;c.resume().catch(function(){})}});
+      med.forEach(function(m){if(m.__nh){m.__nh=0;m.play().catch(function(){})}});
+    }}catch(e){}});
+  var raf=window.requestAnimationFrame.bind(window),caf=window.cancelAnimationFrame.bind(window),ids={},n=0,gt=-1,ok=true,nx=0;
+  var gate=function(t){if(t!==gt){gt=t;var f=+P.f||0;if(!f){ok=true;nx=0}else{ok=t>=nx-3;if(ok)nx=Math.max((nx||t)+1000/f,t+500/f)}}return ok};
+  window.requestAnimationFrame=function(cb){var my=++n;var go=function(){ids[my]=raf(function(t){if(!gate(t)){go();return}delete ids[my];cb(t)})};go();return my};
+  window.cancelAnimationFrame=function(i){if(ids[i]!=null){caf(ids[i]);delete ids[i]}else caf(i)};
+  var patch=function(C){if(!C||!C.prototype||!C.prototype.getContext)return;var gc=C.prototype.getContext;C.prototype.getContext=function(t,o){try{if(typeof t==='string'&&/^(webgl2?|experimental-webgl)$/.test(t)){o=Object.assign({},o||{});if(+P.g)o.powerPreference='high-performance';if(+P.a)o.antialias=false}}catch(e){}return gc.call(this,t,o)}};
+  patch(window.HTMLCanvasElement);patch(window.OffscreenCanvas);
+}catch(e){}}
+const PERF=p=>'<scr'+'ipt>('+PERFF.toString()+')('+JSON.stringify(p)+');</scr'+'ipt>';
+/* games saved on this device (Cache Storage): second launch is instant, no download */
+const GC={
+  idx(){try{return JSON.parse(ls.get('nh_gc')||'{}')}catch(e){return{}}},
+  has:u=>!!GC.idx()[u],
+  total(){const x=GC.idx();let n=0,z=0;for(const k in x){n++;z+=x[k].s}return{n,s:z}},
+  drop(u){const x=GC.idx();delete x[u];ls.set('nh_gc',JSON.stringify(x))},
+  async get(u){
+    if(!GC.has(u)||!window.caches)return null;
+    try{
+      const c=await caches.open('nh-games'),r=await c.match(u);
+      if(!r){GC.drop(u);return null}
+      const h=await r.text(),x=GC.idx();if(x[u]){x[u].t=Date.now();ls.set('nh_gc',JSON.stringify(x))}
+      return{h,base:r.headers.get('x-nh-base')||'',old:Date.now()-(+r.headers.get('x-nh-t')||0)>6048e5};
+    }catch(e){return null}
+  },
+  async put(u,h,base){
+    try{
+      if(!window.caches||h.length>150e6)return;
+      const c=await caches.open('nh-games');
+      await c.put(u,new Response(h,{headers:{'content-type':'text/html','x-nh-base':base,'x-nh-t':String(Date.now())}}));
+      const x=GC.idx();x[u]={s:h.length,t:Date.now()};
+      let tot=0;for(const k in x)tot+=x[k].s;
+      const ks=Object.keys(x).sort((a,b)=>x[a].t-x[b].t);
+      while(tot>4e8&&ks.length>1){const k=ks.shift();if(k===u)continue;tot-=x[k].s;delete x[k];await c.delete(k)}
+      ls.set('nh_gc',JSON.stringify(x));
+    }catch(e){}
+  },
+  async remove(u){try{const c=await caches.open('nh-games');await c.delete(u)}catch(e){}GC.drop(u)},
+  async clear(){try{await caches.delete('nh-games')}catch(e){}ls.set('nh_gc','{}')},
+  async refresh(u,us){
+    const ctl={ac:new AbortController(),paused:false};
+    for(let i=0;i<us.length;i++){try{const h=await grab(us[i],ctl,()=>{});GC.put(u,h,us[i].replace(/[?#].*$/,'').replace(/[^\/]*$/,''));return}catch(e){}}
+  }
+};
+/* started when a game page opens, so Launch is already warm */
+const PRE={n:'',p:null,ac:null,used:0};
+function preload(g){
+  if(!g.r||GC.has(g.u)||PRE.n===g.n)return;
+  if(PRE.ac)PRE.ac.abort();
+  const ac=new AbortController(),ctl={ac,paused:false},us=urls(g.u);
+  const at=i=>grab(us[i],ctl,()=>{}).then(h=>({h,base:us[i].replace(/[?#].*$/,'').replace(/[^\/]*$/,'')}),e=>{if(ac.signal.aborted||i+1>=us.length)throw e;return at(i+1)});
+  PRE.n=g.n;PRE.ac=ac;PRE.used=0;
+  PRE.p=at(0).then(r=>{GC.put(g.u,r.h,r.base);PRE.n='';PRE.p=null;PRE.used=0;return r},()=>{PRE.n='';PRE.p=null;PRE.used=0;return null});
+}
 const ALLOW=['fullscreen','autoplay','clipboard-read','clipboard-write','gamepad','microphone','camera','midi','accelerometer','gyroscope','magnetometer','encrypted-media',
   'geolocation','display-capture','screen-wake-lock','picture-in-picture','web-share','payment','usb','serial','hid','bluetooth','idle-detection',
   'local-fonts','keyboard-map','speaker-selection','storage-access','window-management','xr-spatial-tracking','compute-pressure','cross-origin-isolated',
@@ -1656,9 +2032,10 @@ function shell(name){
   const t=ls.get('nh_t')||'New Tab',i=ls.get('nh_i')||'data:,';
   return '<!doctype html><html><head><meta charset="utf-8"><title>'+E(t)+'</title><link rel="icon" href="'+E(i)+'"><style>'
     +'html,body{margin:0;height:100%;background:#000;overflow:hidden}#g{position:absolute;inset:0;width:100%;height:100%;border:0}'
+    +'#g:fullscreen{transform:none!important;width:100%!important;height:100%!important}'
     +'#s{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#8b90ad;font:14px system-ui,sans-serif;z-index:1;pointer-events:none}'
-    +'#m{position:fixed;top:6px;right:6px;z-index:9;opacity:.3;background:#14162e;color:#fff;border:1px solid #3a3f66;border-radius:4px;min-width:30px;height:28px;cursor:pointer}#m:hover{opacity:1}'
-    +'#p{position:fixed;top:0;right:0;bottom:0;width:380px;max-width:100%;background:#14162e;z-index:10;padding:12px;overflow:auto;--fh:calc(100vh - 70px);--a:'+E(ls.get('nh_ac')||'#7c6dfa')+'}#p[hidden]{display:none}[hidden]{display:none!important}'
+    +'#m{position:fixed;top:6px;left:0;z-index:9;opacity:.35;background:#14162e;border:1px solid #3a3f66;border-radius:6px;width:34px;height:34px;padding:0;cursor:grab;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none}#m:hover,#m.on{opacity:1}#m:active{cursor:grabbing}#mbd{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#e5484d;color:#fff;font:700 10px/16px Arial,sans-serif;text-align:center;font-style:normal;box-sizing:border-box}'
+    +'#p{position:fixed;left:0;top:0;width:460px;height:460px;max-width:calc(100vw - 8px);max-height:calc(100vh - 8px);box-sizing:border-box;background:#14162e;border:1px solid #3a3f66;border-radius:8px;box-shadow:0 12px 40px #000a;z-index:10;padding:12px;overflow:auto;--fh:370px;--a:'+E(ls.get('nh_ac')||'#7c6dfa')+'}#p[hidden]{display:none}[hidden]{display:none!important}'
     +'#tz{position:fixed;top:44px;right:8px;z-index:11;background:#14162e;color:#fff;border:1px solid #3a3f66;border-radius:10px;padding:8px 12px;max-width:260px;font:13px system-ui,sans-serif}#tz[hidden]{display:none}'
     +UI_CSS+FR_CSS+'</style></head><body><iframe id="g" allow="'+ALLOW+'"></iframe><div id="s">starting...</div>'
     +'<script>var S=('+SHARED.toString()+')();('+BOOT_GAME.toString()+')(S,'+JSON.stringify(name)+');<\/script></body></html>';
@@ -1713,7 +2090,8 @@ function openGame(g,hook){
       say('mirror '+(i+1)+' failed, trying '+(i+2)+'/'+us.length+'...');return at(i+1);
     });
   };
-  at(0).then(({h,base})=>{
+  const launch=({h,base})=>{
+    if(ctl.ac.signal.aborted)return;
     say('launching...');
     f.onload=()=>{try{s&&s.remove()}catch(e){}};
     /* if the game ships its own <base href>, keep it (first <base> wins, so ours would break its assets) */
@@ -1726,16 +2104,32 @@ function openGame(g,hook){
       out=/<head[^>]*>/i.test(h)?h.replace(/<head([^>]*)>/i,m=>m+b):b+h;
     }
     /* put the shim first, but after <!doctype> so standards mode is kept */
-    out=/^\s*<!doctype[^>]*>/i.test(out)?out.replace(/^(\s*<!doctype[^>]*>)/i,m=>m+SHIM):SHIM+out;
+    const SH=SHIM+TRK(g.n)+PERF(S.perf(g.n));
+    out=/^\s*<!doctype[^>]*>/i.test(out)?out.replace(/^(\s*<!doctype[^>]*>)/i,m=>m+SH):SH+out;
     f.srcdoc=out;
     H.done();
-  }).catch(e=>{
+  };
+  const fail=e=>{
     if(e&&e.name==='AbortError'&&ctl.ac.signal.aborted)return;
     say('could not load this game');if(H.fail)H.fail();
-  });
+  };
+  const fresh=()=>at(0).then(x=>{GC.put(g.u,x.h,x.base);launch(x)});
+  GC.get(g.u).then(hit=>{
+    if(hit){say('loading from device...');launch(hit);if(hit.old)GC.refresh(g.u,us);return}
+    if(PRE.n===g.n&&PRE.p){PRE.used=1;say('downloading...');return PRE.p.then(r=>r?launch(r):fresh())}
+    return fresh();
+  }).catch(fail);
   }
 }
 
+/* ---------- reset game data (hub side: works even if the game crashes on load) ---------- */
+function resetData(name){
+  const all=!name;
+  popup('warn',all?'reset all game data':'reset '+name,'<p>'+E(all?'Deletes saved settings, worlds and saves for every game on this site. Your login, friends, tab cloak and settings are kept.':'Deletes saved settings and worlds this game has stored. If it says nothing was recorded, use reset all game data in settings instead. Your login and settings are kept.')+'</p>',async()=>{
+    let r;try{r=await S.wipe(name)}catch(e){r=null}
+    popup('log','data reset','<p>'+E(!r?'reset failed':r.n?'cleared '+r.n+' items. launch the game again.':'nothing recorded for this game yet. use reset all game data in settings.')+'</p>');
+  },'cancel');
+}
 /* ---------- games: featured + grid + detail page ---------- */
 let cur=null,ftT=null,ftI=0,ftN=0,gsy=0;
 function feat(){
@@ -1768,10 +2162,15 @@ function detail(g){
   const p=S.pt()[g.n]||{},day=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
   d.innerHTML='<div class="bn"><img src="'+E(g.b||g.g)+'" alt=""><button class="bk" data-a="bk">&larr; back</button></div>'
     +'<div class="tr"><img class="ic" src="'+E(g.i||g.g)+'" alt=""><div><div class="tt">'+E(g.n)+'</div><div class="s">'+(p.s?S.fmt(p.s)+' played':'not played yet')+'</div></div><button class="lb" data-a="ln">Launch</button></div>'
-    +'<div class="sts"><div><small>total playtime</small><b>'+(p.s?S.fmt(p.s):'-')+'</b></div><div><small>last played</small><b>'+(p.l?day(p.l):'-')+'</b></div></div><div class="s" id="gs" style="margin:10px 18px"></div>';
+    +'<div class="sts"><div><small>total playtime</small><b>'+(p.s?S.fmt(p.s):'-')+'</b></div><div><small>last played</small><b>'+(p.l?day(p.l):'-')+'</b></div></div><div class="s" id="gs" style="margin:10px 18px"></div><div class="s" id="gcs" style="margin:2px 18px"></div>';
+  const gcs=()=>{const el=$('#gcs');if(!el||cur!==g||!g.r)return;el.textContent=GC.has(g.u)?'saved on this device - launches instantly':(PRE.n===g.n?'saving to this device...':'')};
+  const so='<option value="">default</option><option value="1">100%</option><option value="0.9">90%</option><option value="0.75">75%</option><option value="0.5">50%</option>',fo='<option value="">default</option><option value="0">off</option><option value="60">60</option><option value="30">30</option>',to='<option value="">default</option><option value="1">100%</option><option value="0.75">75%</option><option value="0.5">50%</option>',go='<option value="">default</option><option value="1">on</option><option value="0">off</option>',ao='<option value="">default</option><option value="1">yes</option><option value="0">no</option>';
+  d.insertAdjacentHTML('beforeend','<div class="gdp">'+(g.r?'<div class="gdr"><span class="gdl">performance</span><div class="gdc"><label>Resolution <select data-pg="s">'+so+'</select></label><label>FPS cap <select data-pg="f">'+fo+'</select></label></div></div>':'')+'<div class="gdr"><span class="gdl">graphics</span><div class="gdc"><label>Render size <select data-pg="t">'+to+'</select></label>'+(g.r?'<label>High-performance GPU <select data-pg="g">'+go+'</select></label><label>Turn off antialiasing <select data-pg="a">'+ao+'</select></label>':'')+'</div></div><div class="gdr"><span class="gdl">game data</span><button class="gdb" data-a="rb">Backup saves</button><button class="gdb dg" data-a="rg">Reset this game\'s data</button></div><div class="s" id="gms"></div></div>');
+  const pgo=S.pgGet(g.n);d.querySelectorAll('[data-pg]').forEach(x=>{const v=pgo[x.dataset.pg];x.value=v==null?'':String(v)});
+  gcs();preload(g);if(PRE.p&&PRE.n===g.n)PRE.p.then(gcs);
   scrollTo(0,0);
 }
-function back(){$('#gd').hidden=true;$('#gl').hidden=false;cur=null;ftDraw();ftStart();const y=gsy;scrollTo(0,y);requestAnimationFrame(()=>{scrollTo(0,y);setTimeout(()=>scrollTo(0,y),120)})}
+function back(){if(!PRE.used&&PRE.ac){PRE.ac.abort();PRE.n='';PRE.p=null}$('#gd').hidden=true;$('#gl').hidden=false;cur=null;ftDraw();ftStart();const y=gsy;scrollTo(0,y);requestAnimationFrame(()=>{scrollTo(0,y);setTimeout(()=>scrollTo(0,y),120)})}
 $('#gr').innerHTML=GAMES.map((g,i)=>'<div class="t" data-i="'+i+'"><div class="im"><img loading="lazy" decoding="async" src="'+E(g.g)+'" alt=""></div><div class="n">'+E(g.n)+'</div></div>').join('');
 $('#cnt').textContent=GAMES.length+' games';
 $('#gr').onclick=e=>{const t=e.target.closest('.t');if(t)detail(GAMES[t.dataset.i])};
@@ -1786,8 +2185,9 @@ $('#ft').onclick=e=>{
 };
 $('#gd').onclick=e=>{
   const a=e.target.closest('[data-a]');if(!a)return;
-  if(a.dataset.a==='bk')back();else if(a.dataset.a==='ln')play(cur,a,$('#gs'));
+  if(a.dataset.a==='bk')back();else if(a.dataset.a==='ln')play(cur,a,$('#gs'));else if(a.dataset.a==='rg')resetData(cur.n);else if(a.dataset.a==='ra')resetData();else if(a.dataset.a==='rb')backupGame(cur);
 };
+$('#gd').onchange=e=>{const k=e.target.dataset&&e.target.dataset.pg;if(k&&cur)S.setPerf(k,e.target.value,cur.n)};
 
 /* ---------- minecraft launcher ---------- */
 const MJ=MC.filter(g=>g.n!=='Minecraft Story Mode'&&g.n!=='Minecraft Pocket Edition'),MP=MC.filter(g=>g.n==='Minecraft Pocket Edition'),MS=MC.filter(g=>g.n==='Minecraft Story Mode');
@@ -1803,7 +2203,7 @@ function mcRender(){
   if(mc.s==='news')body='<div class="pg"><h4>Latest news</h4><div class="card"><b>Minecraft in your browser</b>Pick an edition on the left, choose a version and press PLAY. The game opens in a new tab.</div><div class="card"><b>Friends and tab cloak</b>Use the &#8801; button in the top-right of a game tab to open your friends and change the tab title and icon.</div></div>';
   else if(mc.s==='set')body='<div class="pg"><h4>Launcher settings</h4><div class="card"><b>Account</b>Playing as '+E(uname())+'</div><div class="card"><b>Launch behaviour</b>Games always start in a new about:blank tab. Download progress shows in the bar at the bottom.</div></div>';
   else if(e&&v){
-    if(mc.t==='play')body='<div class="hero"><img src="'+E(v.b||v.g)+'" alt=""></div><div class="pl"><div class="sv"><select id="mv">'+e.v.map(x=>'<option value="'+E(x.n)+'"'+(x.n===v.n?' selected':'')+'>'+E(vl(x.n))+'</option>').join('')+'</select></div><button class="play" data-a="play"'+(mc.run?' disabled':'')+'>PLAY</button><div class="un">'+E(uname())+'</div></div><div class="sub">'+e.b+' '+E(vl(v.n))+'</div><div class="card"><b>Ready to play</b>Minecraft '+E(vl(v.n))+' opens in a new tab. '+lp(v.n)+'.</div>';
+    if(mc.t==='play')body='<div class="hero"><img src="'+E(v.b||v.g)+'" alt=""></div><div class="pl"><div class="sv"><select id="mv">'+e.v.map(x=>'<option value="'+E(x.n)+'"'+(x.n===v.n?' selected':'')+'>'+E(vl(x.n))+'</option>').join('')+'</select></div><button class="play" data-a="play"'+(mc.run?' disabled':'')+'>PLAY</button><div class="un">'+E(uname())+'</div></div><div class="sub">'+e.b+' '+E(vl(v.n))+'</div><div class="card"><b>Ready to play</b>Minecraft '+E(vl(v.n))+' opens in a new tab. '+lp(v.n)+'.</div><div class="card"><b>Crashing or stuck on load?</b>Clear this version\'s saved data (settings, worlds). <button data-a="rg" style="margin-left:8px;background:#333;color:#fff;border:1px solid #555;padding:6px 12px;cursor:pointer">Reset this version</button></div>';
     else if(mc.t==='inst')body='<div class="pg"><h4>Installations</h4>'+e.v.map(x=>'<div class="ir"><img src="'+E(x.g)+'" alt=""><div><b>'+E(x.n)+'</b><br><small>'+lp(x.n)+'</small></div><button data-a="ip" data-v="'+E(x.n)+'">Play</button></div>').join('')+'</div>';
     else if(mc.t==='faq')body='<div class="pg"><h4>FAQ</h4><details><summary>Does anything get installed?</summary><p>No. The game loads in your browser and opens in a new tab.</p></details><details><summary>Where is my progress saved?</summary><p>In your browser\'s storage for this site. Clearing site data removes it.</p></details><details><summary>The tab did not open</summary><p>Allow popups for this site, then press PLAY again.</p></details><details><summary>Can I switch versions?</summary><p>Yes. Use the version menu next to PLAY, or the Installation tab.</p></details></div>';
     else body='<div class="pg"><h4>Patch Notes</h4>'+e.v.map(x=>'<div class="card"><b>'+E(x.n)+'</b>Web build. Launches in a new tab from this launcher.</div>').join('')+'</div>';
@@ -1829,6 +2229,8 @@ $('#mc').onclick=e=>{
     if(k==='play')mcPlay(mc.v[mc.s]);
     else if(k==='ip'){mc.v[mc.s]=a.dataset.v;mcPlay(a.dataset.v)}
     else if(k==='pz'&&mc.run){mc.run.paused=!mc.run.paused;mc.pz=mc.run.paused?1:0;mcSay(mc.pz?'Paused':'Resuming...');a.innerHTML=mc.pz?'&#9654;':'&#10074;&#10074;'}
+    else if(k==='rg')resetData(mc.v[mc.s]);
+    else if(k==='ra')resetData();
     else if(k==='cx'&&mc.run){mc.run.cancel();mc.run=null;mc.pz=0;mc.st='Idle';mcRender()}
   }
 };
@@ -1910,7 +2312,67 @@ function wpInit(){
     $('#wp').innerHTML=Object.keys(SC).map(k=>'<div class="wt" data-k="'+k+'" style="background-image:url(&quot;'+scene(k)+'&quot;)"><span>'+k+'</span></div>').join('')
       +Object.keys(BG).map(k=>'<div class="wt" data-k="'+k+'" style="background:'+BG[k]+'"><span>'+k+'</span></div>').join('');
   }
-  sync();
+  sync();pfSync();
+}
+const sz=n=>n<1048576?Math.max(1,Math.round(n/1024))+' KB':n<1073741824?(n/1048576).toFixed(1)+' MB':(n/1073741824).toFixed(2)+' GB';
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'};
+const dstr=()=>new Date().toISOString().slice(0,10);
+async function stSync(){
+  const t=$('#stt'),l=$('#stl');if(!t||!l)return;
+  let est='';try{const e=await navigator.storage.estimate();est='used '+sz(e.usage||0)+' of '+sz(e.quota||0)+' on this site. '}catch(e){}
+  const gx=GC.idx(),all=GAMES.concat(MC);
+  const rows=Object.keys(gx).map(u=>{const g=all.find(x=>x.u===u);return{u,n:g?g.n:'game',s:gx[u].s}}).sort((a,b)=>b.s-a.s);
+  let h='';
+  if(rows.length)h+='<div class="s" style="margin:6px 0 2px">saved games</div>'+rows.map(r=>'<div class="r"><span class="s">'+E(r.n)+'</span><span class="s" style="margin-left:auto">'+sz(r.s)+'</span><button class="b" data-gc="'+E(r.u)+'">remove</button></div>').join('');
+  let ms=null;try{ms=JSON.parse(ls.get('nh_ms')||'null')}catch(e){}
+  if(ms&&ms.rows&&ms.rows.length)h+='<div class="s" style="margin:8px 0 2px">game data (measured '+ago(ms.t)+')</div>'+ms.rows.map((r,i)=>'<div class="r"><span class="s">'+E(r.g||'other / older data')+'</span><span class="s" style="margin-left:auto">'+sz(r.b)+'</span><button class="b" data-sr="'+i+'">delete</button></div>').join('');
+  t.textContent=est+'saved games: '+sz(rows.reduce((a,r)=>a+r.s,0));
+  l.innerHTML=h;
+}
+function pfSync(){
+  const p=S.perf(),t=GC.total();
+  $('#pfs').value=String(p.s);$('#pff').value=String(p.f);$('#pfc').checked=!!p.c;$('#pfh').checked=!!p.h;$('#pft').value=String(p.t);$('#pfg').checked=!!p.g;$('#pfa').checked=!!p.a;
+  $('#gct').textContent='saved games: '+t.n+(t.n?' ('+mb(t.s)+')':'');
+  stSync();
+}
+$('#pfs').onchange=e=>S.setPerf('s',+e.target.value);
+$('#pff').onchange=e=>S.setPerf('f',+e.target.value);
+$('#pfc').onchange=e=>S.setPerf('c',e.target.checked?1:0);
+$('#gcc').onclick=async()=>{await GC.clear();pfSync()};
+$('#pfh').onchange=e=>S.setPerf('h',e.target.checked?1:0);
+$('#pft').onchange=e=>S.setPerf('t',+e.target.value);
+$('#pfg').onchange=e=>S.setPerf('g',e.target.checked?1:0);
+$('#pfa').onchange=e=>S.setPerf('a',e.target.checked?1:0);
+$('#stl').onclick=async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.gc){await GC.remove(b.dataset.gc)}
+  else if(b.dataset.sr!=null){
+    let m=null;try{m=JSON.parse(ls.get('nh_ms'))}catch(x){}
+    const r=m&&m.rows[+b.dataset.sr];if(!r)return;
+    if(!confirm('Delete saved data for '+(r.g||'other / older data')+'? This removes its worlds and settings.'))return;
+    await S.wipeSet(r.lk,r.db,r.g);m.rows.splice(+b.dataset.sr,1);ls.set('nh_ms',JSON.stringify(m));
+  }
+  pfSync();
+};
+$('#rsa').onclick=()=>resetData();
+$('#stm').onclick=async()=>{const b=$('#stm');b.disabled=true;try{await S.measure(t=>{$('#stt').textContent=t})}catch(e){}b.disabled=false;stSync()};
+$('#bke').onclick=async()=>{
+  const st=$('#bks');st.textContent='working...';
+  try{const b=await S.backup(null,t=>{st.textContent=t});S.dl(b,'game-saves-all-'+dstr()+'.nhsave');st.textContent='exported '+sz(b.size)}
+  catch(e){st.textContent='export failed: '+(e&&e.message||e)}
+};
+$('#bki').onclick=()=>$('#bkf').click();
+$('#bkf').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  if(!confirm('Importing replaces saves that have the same name. Close any open game tabs first. Continue?'))return;
+  const st=$('#bks');st.textContent='working...';
+  try{const r=await S.restore(f,t=>{st.textContent=t});st.textContent='restored '+r.ls+' settings and '+r.db+' game databases';stSync()}
+  catch(e){st.textContent='import failed: '+(e&&e.message||e)}
+};
+async function backupGame(g){
+  const el=$('#gms');if(el)el.textContent='backing up...';
+  try{const b=await S.backup(g.n);S.dl(b,'game-saves-'+g.n.replace(/[^\w]+/g,'_')+'.nhsave');if(el)el.textContent='backup saved ('+sz(b.size)+')'}
+  catch(e){if(el)el.textContent='backup failed'}
 }
 $('#wp').onclick=e=>{const t=e.target.closest('.wt');if(!t)return;ls.set('nh_bg',t.dataset.k);ls.set('nh_bu','');look();sync()};
 SL.forEach(x=>{$('#'+x[0]).oninput=e=>{ls.set('nh_'+x[0],e.target.value);e.target.nextElementSibling.textContent=e.target.value;look()}});
