@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-us">
 <head>
-<base href="https://cdn.jsdelivr.net/gh/slqntdevss/SubnauticaPort@main/">
+<base href="https://fastly.jsdelivr.net/gh/slqntdevss/SubnauticaPort@main/">
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>Unity Web Player | Subnautica</title>
@@ -27,7 +27,7 @@ function createUnityInstance(e,t,n){function r(e,n){if(!r.aborted&&t.showBanner)
 <script>
 var canvas=document.querySelector("#unity-canvas");
 function unityShowBanner(e,t){var n=document.querySelector("#unity-warning");function a(){n.style.display=n.children.length?"block":"none"}var i=document.createElement("div");i.innerHTML=e,n.appendChild(i),"error"==t?i.style="background: red; padding: 10px;":("warning"==t&&(i.style="background: yellow; padding: 10px;"),setTimeout(function(){n.removeChild(i),a()},5e3)),a()}
-var root="https://cdn.jsdelivr.net/gh/slqntdevss/SubnauticaPort@main/";
+var root="https://fastly.jsdelivr.net/gh/slqntdevss/SubnauticaPort@main/";
 var buildUrl=root+"Build";
 var config={arguments:[],dataUrl:buildUrl+"/SubnauticaPort.data",frameworkUrl:buildUrl+"/SubnauticaPort.framework.js",codeUrl:buildUrl+"/SubnauticaPort.wasm",streamingAssetsUrl:root+"StreamingAssets",companyName:"Unknown Worlds",productName:"Subnautica",productVersion:"1.22.83031",showBanner:unityShowBanner};
 if(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)){var meta=document.createElement("meta");meta.name="viewport",meta.content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes",document.getElementsByTagName("head")[0].appendChild(meta),document.querySelector("#unity-container").className="unity-mobile",canvas.className="unity-mobile"}else document.querySelector("#unity-container").className="unity-mobile unity-fill",canvas.className="unity-mobile unity-fill";
