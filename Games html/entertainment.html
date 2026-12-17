@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Martini's Movies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg: #0b0b0b;
+            --card: #121212;
+            --gold: #d4af37;
+            --gold-soft: rgba(212, 175, 55, .15);
+            --text: #f5f5f5;
+            --muted: #aaa;
+            --border: #222;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: Inter, sans-serif
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(1200px 600px at top, var(--gold-soft), transparent 60%), var(--bg);
+            color: var(--text)
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(10px);
+            background: rgba(0, 0, 0, .6);
+            border-bottom: 1px solid var(--border)
+        }
+
+        .nav {
+            max-width: 1400px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--gold);
+            letter-spacing: .5px
+        }
+
+        .search {
+            position: relative;
+            width: 360px;
+            max-width: 60vw
+        }
+
+        .search input {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text)
+        }
+
+        main {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 20px
+        }
+
+        .card {
+            background: linear-gradient(180deg, var(--card), #0e0e0e);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: .25s;
+            display: flex;
+            flex-direction: column
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, .25);
+            border-color: var(--gold)
+        }
+
+        .card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover
+        }
+
+        .card .info {
+            padding: 10px;
+            text-align: center
+        }
+
+        .card .title {
+            font-size: .9rem;
+            font-weight: 600;
+            line-height: 1.3
+        }
+
+        .card .meta {
+            font-size: .75rem;
+            color: var(--gold)
+        }
+
+        .load-more {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 240px;
+            background: var(--gold-soft);
+            color: var(--gold);
+            font-weight: 600;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: .2s
+        }
+
+        .load-more:hover {
+            background: var(--gold);
+            color: #000
+        }
+
+        .status {
+            margin: 40px 0;
+            text-align: center;
+            color: var(--muted)
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100
+        }
+
+        .modal.open {
+            display: flex
+        }
+
+        .modal-box {
+            width: 90%;
+            max-width: 1000px;
+            background: #000;
+            border: 1px solid var(--gold);
+            border-radius: 14px;
+            overflow: hidden
+        }
+
+        .modal-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            background: linear-gradient(135deg, var(--gold), #b8962e);
+            color: #000;
+            gap: 10px
+        }
+
+        .modal-title {
+            font-weight: 700;
+            font-size: 1rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        .tv-controls {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 10px 14px;
+            background: #141414;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .tv-controls.show {
+            display: flex
+        }
+
+        .tv-select-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .tv-controls label {
+            font-size: 0.85rem;
+            color: var(--gold);
+            font-weight: 600
+        }
+
+        .tv-controls select {
+            background: #000;
+            color: var(--text);
+            border: 1px solid var(--gold);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            max-width: 240px
+        }
+
+        .ep-nav {
+            display: flex;
+            gap: 8px
+        }
+
+        .ep-nav button {
+            background: #000;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s
+        }
+
+        .ep-nav button:hover:not(:disabled) {
+            background: var(--gold);
+            color: #000
+        }
+
+        .ep-nav button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed
+        }
+
+        .modal iframe {
+            width: 100%;
+            height: 560px;
+            border: none;
+            background: #000
+        }
+
+        .close {
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 0 6px
+        }
+
+        .active-btn {
+            background: var(--gold);
+            color: #000;
+            border: 1px solid var(--gold);
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            cursor: pointer
+        }
+
+        .inactive-btn {
+            background: #000;
+            color: var(--gold);
+            border: 1px solid var(--border);
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            cursor: pointer
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="nav">
+            <div class="logo">Martini's Movies</div>
+            <div style="display:flex;gap:10px">
+                <button id="moviesBtn" class="active-btn">Movies</button>
+                <button id="tvBtn" class="inactive-btn">TV Shows</button>
+            </div>
+            <div class="search"><input id="search" placeholder="Search movies or TV shows..." /></div>
+        </div>
+    </header>
+    <main>
+        <div class="grid" id="grid"></div>
+        <div class="status" id="status">Loading…</div>
+    </main>
+    <div class="modal" id="modal">
+        <div class="modal-box">
+            <div class="modal-top">
+                <div class="modal-title" id="modalTitle"></div>
+                <div class="close" onclick="closeModal()">✕</div>
+            </div>
+            <div class="tv-controls" id="tvControls">
+                <div class="tv-select-group">
+                    <label for="seasonSelect">Season:</label>
+                    <select id="seasonSelect"></select>
+                    <label for="episodeSelect">Episode:</label>
+                    <select id="episodeSelect"></select>
+                </div>
+                <div class="ep-nav">
+                    <button id="prevEpBtn">← Prev</button>
+                    <button id="nextEpBtn">Next →</button>
+                </div>
+            </div>
+            <iframe id="player" allowfullscreen></iframe>
+        </div>
+    </div>
+    <script>
+        const API_KEY = "2713804610e1e236b1cf44bfac3a7776";
+        const IMG = "https://image.tmdb.org/t/p/w500";
+        const grid = document.getElementById('grid');
+        const modal = document.getElementById('modal');
+        const modalTitle = document.getElementById('modalTitle');
+        const player = document.getElementById('player');
+        const statusEl = document.getElementById('status');
+        const searchInput = document.getElementById('search');
+        const tvControls = document.getElementById('tvControls');
+        const seasonSelect = document.getElementById('seasonSelect');
+        const episodeSelect = document.getElementById('episodeSelect');
+        const prevEpBtn = document.getElementById('prevEpBtn');
+        const nextEpBtn = document.getElementById('nextEpBtn');
+
+        const VIDFAST = {
+            movie: 'https://vidfast.to/embed/movie/{id}',
+            tv: 'https://vidfast.to/embed/tv/{id}/{s}/{e}'
+        };
+
+        let currentMovie = null;
+        let currentSeasons = [];
+        let currentSeason = 1;
+        let currentEpisode = 1;
+        let mode = 'movie';
+        let currentPage = 1;
+        let currentList = [];
+
+        const FALLBACK_MOVIES = [{
+                id: 157336,
+                title: 'Interstellar',
+                poster_path: '/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg',
+                vote_average: 8.4
+            },
+            {
+                id: 155,
+                title: 'The Dark Knight',
+                poster_path: '/qJ2tW6WMUDux911r6m7haRef0WH.jpg',
+                vote_average: 8.5
+            },
+            {
+                id: 27205,
+                title: 'Inception',
+                poster_path: '/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg',
+                vote_average: 8.3
+            }
+        ];
+
+        function renderMovies(list) {
+            grid.innerHTML = '';
+            statusEl.textContent = list.length ? '' : 'No results found';
+            list.forEach(m => {
+                const d = document.createElement('div');
+                d.className = 'card';
+                const title = m.title || m.name;
+                d.innerHTML = `<img src="${IMG + m.poster_path}"><div class="info"><div class="title">${title}</div><div class="meta">${m.vote_average || 'N/A'}/10</div></div>`;
+                d.onclick = () => openMovie(m);
+                grid.appendChild(d);
+            });
+            const loadMore = document.createElement('div');
+            loadMore.className = 'load-more';
+            loadMore.textContent = 'Load More';
+            loadMore.onclick = () => loadPopular(true);
+            grid.appendChild(loadMore);
+        }
+
+        async function loadPopular(loadMore = false) {
+            if (!loadMore) {
+                currentPage = 1;
+                currentList = [];
+            }
+            const endpoint = `https://api.themoviedb.org/3/${mode === 'movie' ? 'movie' : 'tv'}/popular?api_key=${API_KEY}&page=${currentPage}`;
+            try {
+                const res = await fetch(endpoint);
+                if (!res.ok) throw new Error('HTTP error');
+                const data = await res.json();
+                currentList = currentList.concat(data.results.filter(m => m.poster_path));
+                renderMovies(currentList);
+                currentPage++;
+            } catch (e) {
+                console.warn('TMDB fetch failed, using fallback data', e);
+                statusEl.textContent = 'Live data unavailable — showing featured movies';
+                renderMovies(FALLBACK_MOVIES);
+            }
+        }
+
+        async function loadTvDetails(tvId) {
+            seasonSelect.innerHTML = '<option value="1">Season 1</option>';
+            episodeSelect.innerHTML = '<option value="1">Episode 1</option>';
+            currentSeasons = [{
+                season_number: 1,
+                episode_count: 10
+            }];
+            currentSeason = 1;
+            currentEpisode = 1;
+
+            try {
+                const res = await fetch(`https://api.themoviedb.org/3/tv/${tvId}?api_key=${API_KEY}`);
+                if (!res.ok) throw new Error('Failed to fetch TV details');
+                const data = await res.json();
+                const regularSeasons = (data.seasons || []).filter(s => s.season_number > 0 && s.episode_count > 0);
+                currentSeasons = regularSeasons.length ? regularSeasons : (data.seasons || []).filter(s => s.episode_count > 0);
+
+                if (!currentSeasons.length) {
+                    currentSeasons = [{
+                        season_number: 1,
+                        episode_count: 1
+                    }];
+                }
+
+                seasonSelect.innerHTML = '';
+                currentSeasons.forEach(s => {
+                    const opt = document.createElement('option');
+                    opt.value = s.season_number;
+                    opt.textContent = `Season ${s.season_number} (${s.episode_count} eps)`;
+                    seasonSelect.appendChild(opt);
+                });
+
+                currentSeason = currentSeasons[0].season_number;
+                populateEpisodes(currentSeason, 1);
+            } catch (e) {
+                console.warn('TV details fetch failed, using default Season 1 / 10 eps', e);
+                populateEpisodes(1, 1);
+            }
+        }
+
+        function populateEpisodes(seasonNum, defaultEp = 1) {
+            const seasonObj = currentSeasons.find(s => Number(s.season_number) === Number(seasonNum)) || currentSeasons[0];
+            const epCount = seasonObj ? seasonObj.episode_count : 1;
+
+            episodeSelect.innerHTML = '';
+            for (let i = 1; i <= epCount; i++) {
+                const opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = `Episode ${i}`;
+                episodeSelect.appendChild(opt);
+            }
+
+            currentEpisode = Math.min(Math.max(1, defaultEp), epCount);
+            episodeSelect.value = currentEpisode;
+            updateEpNavButtons();
+        }
+
+        function updateEpNavButtons() {
+            const seasonIdx = currentSeasons.findIndex(s => Number(s.season_number) === Number(currentSeason));
+            const seasonObj = currentSeasons[seasonIdx];
+            const epCount = seasonObj ? seasonObj.episode_count : 1;
+
+            const isFirst = seasonIdx <= 0 && currentEpisode <= 1;
+            const isLast = seasonIdx >= currentSeasons.length - 1 && currentEpisode >= epCount;
+
+            prevEpBtn.disabled = isFirst;
+            nextEpBtn.disabled = isLast;
+        }
+
+        seasonSelect.addEventListener('change', () => {
+            currentSeason = Number(seasonSelect.value);
+            populateEpisodes(currentSeason, 1);
+            loadVideo();
+        });
+
+        episodeSelect.addEventListener('change', () => {
+            currentEpisode = Number(episodeSelect.value);
+            updateEpNavButtons();
+            loadVideo();
+        });
+
+        prevEpBtn.addEventListener('click', () => {
+            if (currentEpisode > 1) {
+                currentEpisode--;
+                episodeSelect.value = currentEpisode;
+            } else {
+                const seasonIdx = currentSeasons.findIndex(s => Number(s.season_number) === Number(currentSeason));
+                if (seasonIdx > 0) {
+                    const prevSeason = currentSeasons[seasonIdx - 1];
+                    currentSeason = prevSeason.season_number;
+                    seasonSelect.value = currentSeason;
+                    populateEpisodes(currentSeason, prevSeason.episode_count);
+                }
+            }
+            updateEpNavButtons();
+            loadVideo();
+        });
+
+        nextEpBtn.addEventListener('click', () => {
+            const seasonIdx = currentSeasons.findIndex(s => Number(s.season_number) === Number(currentSeason));
+            const seasonObj = currentSeasons[seasonIdx];
+            const epCount = seasonObj ? seasonObj.episode_count : 1;
+
+            if (currentEpisode < epCount) {
+                currentEpisode++;
+                episodeSelect.value = currentEpisode;
+            } else if (seasonIdx < currentSeasons.length - 1) {
+                const nextSeason = currentSeasons[seasonIdx + 1];
+                currentSeason = nextSeason.season_number;
+                seasonSelect.value = currentSeason;
+                populateEpisodes(currentSeason, 1);
+            }
+            updateEpNavButtons();
+            loadVideo();
+        });
+
+        async function openMovie(movie) {
+            currentMovie = movie;
+            modalTitle.textContent = movie.title || movie.name || '';
+            modal.classList.add('open');
+
+            if (mode === 'tv') {
+                tvControls.classList.add('show');
+                await loadTvDetails(movie.id);
+            } else {
+                tvControls.classList.remove('show');
+            }
+
+            loadVideo();
+        }
+
+        function closeModal() {
+            modal.classList.remove('open');
+            player.src = '';
+        }
+
+        function loadVideo() {
+            if (!currentMovie) return;
+            if (mode === 'movie') {
+                player.src = VIDFAST.movie.replace('{id}', currentMovie.id);
+            } else {
+                player.src = VIDFAST.tv
+                    .replace('{id}', currentMovie.id)
+                    .replace('{s}', currentSeason)
+                    .replace('{e}', currentEpisode);
+            }
+        }
+
+        const moviesBtn = document.getElementById('moviesBtn');
+        const tvBtn = document.getElementById('tvBtn');
+
+        function updateButtons() {
+            if (mode === 'movie') {
+                moviesBtn.classList.add('active-btn');
+                moviesBtn.classList.remove('inactive-btn');
+                tvBtn.classList.add('inactive-btn');
+                tvBtn.classList.remove('active-btn');
+            } else {
+                tvBtn.classList.add('active-btn');
+                tvBtn.classList.remove('inactive-btn');
+                moviesBtn.classList.add('inactive-btn');
+                moviesBtn.classList.remove('active-btn');
+            }
+        }
+
+        moviesBtn.addEventListener('click', () => {
+            mode = 'movie';
+            updateButtons();
+            loadPopular();
+        });
+        tvBtn.addEventListener('click', () => {
+            mode = 'tv';
+            updateButtons();
+            loadPopular();
+        });
+
+        searchInput.addEventListener('input', async () => {
+            const query = searchInput.value.trim();
+            if (query.length < 2) {
+                loadPopular();
+                return;
+            }
+            const endpoint = `https://api.themoviedb.org/3/search/${mode}?api_key=${API_KEY}&query=${encodeURIComponent(query)}`;
+            try {
+                const res = await fetch(endpoint);
+                if (!res.ok) throw new Error('HTTP error');
+                const data = await res.json();
+                currentList = data.results.filter(m => m.poster_path);
+                renderMovies(currentList);
+            } catch (e) {
+                console.warn('Search failed', e);
+                statusEl.textContent = 'Search failed';
+            }
+        });
+
+        updateButtons();
+        loadPopular();
+    </script>
+</body>
+
+</html>

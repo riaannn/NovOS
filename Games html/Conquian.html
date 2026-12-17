@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conquian</title>
+<style>
+:root{
+  --gold:#d9b765;
+  --gold-soft:rgba(217,183,101,.55);
+  --text:#eef3ee;
+  --muted:#a9c2b2;
+  --bar:#052418;
+  --panel:#072a1b;
+  --cw:clamp(54px,6.2vw,88px);
+  --mw:calc(var(--cw)*.62);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:#05261a;
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:14px;
+  min-height:100vh;
+}
+button,input{font-family:inherit}
+
+/* Header */
+.topbar{
+  height:56px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 22px;background:var(--bar);border-bottom:1px solid rgba(217,183,101,.3);
+}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:22px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.mode-label{color:var(--muted);font-size:13px;letter-spacing:.04em}
+.top-actions{display:flex;gap:10px}
+
+/* Buttons */
+.btn{
+  background:#0c3b26;color:#f1ecd6;border:1px solid var(--gold-soft);
+  padding:9px 16px;border-radius:4px;font-size:13px;font-weight:600;letter-spacing:.03em;cursor:pointer;
+}
+.btn:hover:not(:disabled){background:#12503420;background:#145a3a}
+.btn.primary{background:var(--gold);color:#1a2a1f;border-color:var(--gold)}
+.btn.primary:hover:not(:disabled){background:#e6c97c}
+.btn.ghost{background:transparent}
+.btn.big{padding:13px 22px;font-size:15px;width:100%}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+
+/* Layout */
+.layout{display:flex;min-height:calc(100vh - 56px)}
+.felt{
+  --cw:clamp(54px,6.2vw,88px);
+  flex:1;min-width:0;
+  display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+  padding:18px 26px 20px;
+  background:radial-gradient(ellipse at 50% 42%,#17724a 0%,#0f5a38 48%,#093d26 100%);
+  box-shadow:inset 0 0 140px rgba(0,0,0,.35);
+}
+.side{
+  width:290px;flex:none;background:var(--panel);border-left:1px solid rgba(255,255,255,.08);
+  padding:18px;display:flex;flex-direction:column;gap:16px;
+}
+.side h3{margin:0 0 8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.score-row{display:flex;justify-content:space-between;padding:4px 0;font-size:14px}
+.score-row b{font-variant-numeric:tabular-nums}
+.facts{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:13px;color:var(--muted)}
+.facts span:nth-child(even){color:var(--text);text-align:right}
+.log{max-height:38vh;overflow:auto;font-size:12.5px;line-height:1.55;color:#d3e2d8;padding-right:4px}
+.log div{padding:2px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.log .sys{color:var(--muted);font-style:italic}
+
+/* Zones */
+.zone{display:flex;flex-direction:column;gap:10px}
+.zone.opp{align-items:center}
+.zone.me{align-items:center}
+.zone-head{display:flex;align-items:center;gap:12px}
+.pname{font-family:Georgia,serif;font-size:16px;font-weight:700;letter-spacing:.04em}
+.meta{color:var(--muted);font-size:12.5px}
+.tag{
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
+  background:var(--gold);color:#1a2a1f;padding:3px 8px;border-radius:3px;
+}
+.opp-hand{display:flex;min-height:calc(var(--cw)*.5*1.4)}
+.opp-hand .card{width:calc(var(--cw)*.5)}
+.opp-hand .card+.card{margin-left:calc(var(--cw)*-.26)}
+.melds{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:calc(var(--mw)*1.4 + 12px)}
+.no-melds{color:rgba(255,255,255,.35);font-size:12.5px;align-self:center;letter-spacing:.06em}
+.meld{
+  display:flex;padding:5px;background:rgba(0,0,0,.22);
+  border:1px solid rgba(255,255,255,.12);border-radius:6px;
+}
+.meld .card{width:var(--mw)}
+.meld .card+.card{margin-left:calc(var(--mw)*-.5)}
+.meld.clickable{cursor:pointer}
+.meld.can-extend{border-color:var(--gold);background:rgba(217,183,101,.16)}
+
+/* Cards */
+.card{
+  width:var(--cw);flex:none;position:relative;line-height:0;background:#fff;
+  border-radius:calc(var(--cw)*.07);box-shadow:0 1px 3px rgba(0,0,0,.45);
+}
+.card svg{display:block;width:100%;height:auto}
+.hand{display:flex;justify-content:center;padding-top:16px}
+.hand .card+.card{margin-left:calc(var(--cw)*-.28)}
+.hand .card.clickable{cursor:pointer}
+.hand .card.clickable:hover{transform:translateY(-6px)}
+.hand .card.sel,.card.sel{transform:translateY(-14px);box-shadow:0 0 0 2px var(--gold),0 4px 8px rgba(0,0,0,.5);z-index:3}
+.card.actionable{cursor:pointer;box-shadow:0 0 0 2px var(--gold),0 2px 6px rgba(0,0,0,.5)}
+
+/* Center */
+.center{display:flex;flex-direction:column;align-items:center;gap:12px}
+.piles{display:flex;gap:34px;align-items:flex-end;justify-content:center}
+.slot{display:flex;flex-direction:column;align-items:center;gap:7px}
+.slot-label{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.empty{
+  width:var(--cw);aspect-ratio:100/140;border:1.5px dashed rgba(255,255,255,.25);
+  border-radius:calc(var(--cw)*.07);
+}
+.stock-pile .card{box-shadow:2px 2px 0 #cfd4d0,4px 4px 0 #aeb5b0,5px 7px 7px rgba(0,0,0,.4)}
+.stock-pile .card.actionable{box-shadow:0 0 0 2px var(--gold),2px 2px 0 #cfd4d0,4px 4px 0 #aeb5b0}
+.status{
+  background:rgba(0,0,0,.3);padding:9px 18px;border-radius:4px;font-size:14px;
+  max-width:680px;text-align:center;line-height:1.45;border:1px solid rgba(255,255,255,.08);
+}
+.status.win{border-color:var(--gold);color:#f5e6b8}
+
+/* Actions */
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;min-height:38px}
+.hint{color:var(--muted);font-size:13px}
+
+/* Menu */
+.menu{
+  min-height:calc(100vh - 56px);display:flex;align-items:center;justify-content:center;padding:24px;
+  background:radial-gradient(ellipse at 50% 42%,#17724a 0%,#0f5a38 48%,#093d26 100%);
+  box-shadow:inset 0 0 140px rgba(0,0,0,.35);
+}
+.panel{
+  width:100%;max-width:470px;background:rgba(5,36,24,.94);border:1px solid var(--gold-soft);
+  border-radius:6px;padding:34px 34px 30px;box-shadow:0 10px 40px rgba(0,0,0,.45);
+}
+.panel h1{
+  margin:0;font-family:Georgia,"Times New Roman",serif;font-size:34px;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--gold);text-align:center;font-weight:700;
+}
+.suits{display:flex;justify-content:center;gap:16px;margin:12px 0 6px}
+.suits svg{width:18px;height:18px}
+.panel .sub{text-align:center;color:var(--muted);margin:6px 0 24px;line-height:1.5;font-size:13px}
+.panel h2{margin:26px 0 10px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.conn{font-size:12.5px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.namefield{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:13px;color:var(--muted)}
+.namefield input{
+  flex:1;background:#041a11;border:1px solid rgba(255,255,255,.18);color:var(--text);
+  padding:8px 10px;border-radius:4px;font-size:14px;
+}
+.friend{
+  display:flex;align-items:center;justify-content:space-between;padding:10px 12px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:4px;margin-bottom:8px;
+}
+.friend .fname{font-weight:600}
+.friend .fstat{font-size:12px;color:var(--muted);margin-left:10px}
+.friend .btn{padding:6px 14px}
+.none{color:rgba(255,255,255,.4);font-size:13px;padding:6px 0}
+.loading{padding:60px;text-align:center;color:var(--muted);flex:1}
+
+/* Modal + toast */
+.modal-back{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal{
+  background:#07301f;border:1px solid var(--gold-soft);border-radius:6px;width:100%;max-width:440px;
+  padding:26px;max-height:88vh;overflow:auto;
+}
+.modal.wide{max-width:600px}
+.modal h2{margin:0 0 12px;font-family:Georgia,serif;font-size:20px;color:var(--gold);letter-spacing:.06em}
+.modal-body{line-height:1.6;color:#dbe8df;font-size:14px}
+.modal-body ul{margin:8px 0;padding-left:20px}
+.modal-body li{margin:5px 0}
+.modal-body p{margin:8px 0}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+#toast{
+  position:fixed;top:68px;left:50%;transform:translateX(-50%);background:#2a0f0f;color:#f6dcdc;
+  border:1px solid #8a3a3a;padding:9px 18px;border-radius:4px;font-size:13px;z-index:60;display:none;max-width:90vw;
+}
+
+@media (max-width:900px){
+  .layout{flex-direction:column}
+  .side{width:auto;border-left:0;border-top:1px solid rgba(255,255,255,.08)}
+  .felt{padding:14px 12px}
+  .piles{gap:18px}
+  .mode-label{display:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="su-0" viewBox="0 0 100 100"><path d="M50 3C50 3 6 36 6 60C6 75 17 83 30 83C37 83 43 80 47 75C46 85 42 92 33 97L67 97C58 92 54 85 53 75C57 80 63 83 70 83C83 83 94 75 94 60C94 36 50 3 50 3Z"/></symbol>
+    <symbol id="su-1" viewBox="0 0 100 100"><path d="M50 92C20 68 4 50 4 30C4 15 15 5 28 5C38 5 46 11 50 20C54 11 62 5 72 5C85 5 96 15 96 30C96 50 80 68 50 92Z"/></symbol>
+    <symbol id="su-2" viewBox="0 0 100 100"><path d="M50 3L89 50L50 97L11 50Z"/></symbol>
+    <symbol id="su-3" viewBox="0 0 100 100"><circle cx="50" cy="28" r="23"/><circle cx="26" cy="63" r="23"/><circle cx="74" cy="63" r="23"/><circle cx="50" cy="58" r="14"/><path d="M50 50C50 74 46 88 34 98L66 98C54 88 50 74 50 50Z"/></symbol>
+    <pattern id="backpat" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#1c4f9a"/>
+      <polygon points="0,0 16,0 8,8" fill="#2f7cc4"/>
+      <polygon points="0,16 16,16 8,8" fill="#16406f"/>
+      <polygon points="0,0 8,8 0,16" fill="#3a9bd0"/>
+      <polygon points="16,0 16,16 8,8" fill="#1a5f8e"/>
+    </pattern>
+    <clipPath id="faceclip" clipPathUnits="userSpaceOnUse"><polygon points="24,22 76,22 76,64 24,76"/></clipPath>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="brand">Conquian</div>
+  <div class="mode-label" id="modeLabel"></div>
+  <div class="top-actions">
+    <button class="btn ghost" id="btnRules">Rules</button>
+    <button class="btn ghost" id="btnMenu" style="display:none">Main Menu</button>
+  </div>
+</header>
+
+<div id="screen"></div>
+<div id="modal-root"></div>
+<div id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ======================================================================
+   Home integration (Supabase)
+   ----------------------------------------------------------------------
+   This page reuses the login that Home already stores in localStorage
+   (key sb-<project>-auth-token) and the same Supabase project.
+   - Friends   : friendships + profile_info() + presence (same as Messages)
+   - Messaging : table public.game_events (see conquian_setup.sql), read by
+                 short polling. Rows are deleted once they are received.
+   - Invites   : also sent as a normal chat message so the friend gets a
+                 notification inside Home.
+   Not signed in (or opened outside Home): local test mode, where other tabs
+   of this page in the same browser appear as friends.
+   ====================================================================== */
+const SB_URL = 'https://ddmrdppilcasaerflyyl.supabase.co';
+const SB_KEY = 'sb_publishable_dYw7QdJAjglCfKkMI-0Oxw_4JYhhur8';
+const SB_STORE = 'sb-ddmrdppilcasaerflyyl-auth-token';
+
+/* ------------------------------ Cards ------------------------------ */
+const RANKS = ['A','2','3','4','5','6','7','J','Q','K'];
+const RANK_NAMES = ['Ace','Two','Three','Four','Five','Six','Seven','Jack','Queen','King'];
+const RANK_PLURAL = ['Aces','Twos','Threes','Fours','Fives','Sixes','Sevens','Jacks','Queens','Kings'];
+const SUIT_NAMES = ['Spades','Hearts','Diamonds','Clubs'];
+const rankOf = id => id % 10;
+const suitOf = id => Math.floor(id / 10);
+const isRed = s => s === 1 || s === 2;
+const cardName = id => RANK_NAMES[rankOf(id)] + ' of ' + SUIT_NAMES[suitOf(id)];
+
+function combos(arr, k){
+  const out = [];
+  (function rec(start, cur){
+    if (cur.length === k){ out.push(cur.slice()); return; }
+    for (let i = start; i < arr.length; i++){ cur.push(arr[i]); rec(i + 1, cur); cur.pop(); }
+  })(0, []);
+  return out;
+}
+
+/* Returns 'set', 'run' or null */
+function validMeld(ids){
+  const n = ids.length;
+  if (n < 3) return null;
+  if (new Set(ids).size !== n) return null;
+  const rs = ids.map(rankOf), ss = ids.map(suitOf);
+  if (rs.every(r => r === rs[0])){
+    return (n <= 4 && new Set(ss).size === n) ? 'set' : null;
+  }
+  if (ss.every(s => s === ss[0])){
+    const sorted = rs.slice().sort((a, b) => a - b);
+    for (let i = 1; i < n; i++) if (sorted[i] !== sorted[0] + i) return null;
+    return 'run';
+  }
+  return null;
+}
+function sortMeld(ids){
+  const t = validMeld(ids);
+  const c = ids.slice();
+  if (t === 'run') c.sort((a, b) => rankOf(a) - rankOf(b));
+  else c.sort((a, b) => suitOf(a) - suitOf(b));
+  return c;
+}
+function enumMelds(ids){
+  const out = [];
+  const byRank = {};
+  ids.forEach(id => { (byRank[rankOf(id)] = byRank[rankOf(id)] || []).push(id); });
+  Object.keys(byRank).forEach(r => {
+    const g = byRank[r];
+    if (g.length >= 3){
+      combos(g, 3).forEach(c => out.push(c));
+      if (g.length >= 4) out.push(g.slice());
+    }
+  });
+  const bySuit = [[], [], [], []];
+  ids.forEach(id => bySuit[suitOf(id)].push(id));
+  bySuit.forEach(arr => {
+    arr.sort((a, b) => rankOf(a) - rankOf(b));
+    let i = 0;
+    while (i < arr.length){
+      let j = i;
+      while (j + 1 < arr.length && rankOf(arr[j + 1]) === rankOf(arr[j]) + 1) j++;
+      for (let a = i; a <= j; a++) for (let b = a + 2; b <= j; b++) out.push(arr.slice(a, b + 1));
+      i = j + 1;
+    }
+  });
+  return out;
+}
+function usable(hand, melds, c){
+  for (const m of melds) if (validMeld(m.concat([c]))) return true;
+  return enumMelds(hand.concat([c])).some(m => m.includes(c));
+}
+function describeMeld(ids, type){
+  const s = sortMeld(ids);
+  if (type === 'set') return 'a set of ' + RANK_PLURAL[rankOf(s[0])];
+  return 'a run in ' + SUIT_NAMES[suitOf(s[0])] + ', ' + RANK_NAMES[rankOf(s[0])] + ' to ' + RANK_NAMES[rankOf(s[s.length - 1])];
+}
+
+/* ------------------------------ Engine ------------------------------ */
+function newGame(names, starter, scores, round){
+  const deck = [];
+  for (let i = 0; i < 40; i++) deck.push(i);
+  for (let i = deck.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = deck[i]; deck[i] = deck[j]; deck[j] = t;
+  }
+  const g = {
+    names: names.slice(),
+    players: [{hand: deck.splice(0, 9), melds: []}, {hand: deck.splice(0, 9), melds: []}],
+    stock: deck, discard: [], turn: starter, starter: starter, phase: 'draw',
+    pending: null, winner: null, scores: scores.slice(), round: round, log: []
+  };
+  log(g, -1, 'Hand ' + round + ' begins.');
+  return g;
+}
+function log(g, seat, msg){ g.log.push({seat: seat, msg: msg}); if (g.log.length > 80) g.log.shift(); }
+function canTake(g, seat){
+  if (g.winner !== null || g.phase !== 'draw' || g.turn !== seat || !g.discard.length) return false;
+  const p = g.players[seat];
+  return usable(p.hand, p.melds, g.discard[g.discard.length - 1]);
+}
+function endTurn(g){
+  g.turn = 1 - g.turn;
+  g.phase = 'draw';
+  if (!g.stock.length && !canTake(g, g.turn)){
+    g.winner = 'draw';
+    log(g, -1, 'The stock is exhausted and no discard can be used. The hand is a draw.');
+  }
+}
+function apply(g, seat, a){
+  const E = m => ({ok: false, error: m});
+  if (!a || typeof a.type !== 'string') return E('Invalid action.');
+  if (g.winner !== null) return E('This hand is over.');
+  if (g.turn !== seat) return E('It is not your turn.');
+  const p = g.players[seat];
+  const pend = g.pending;
+
+  const checkIds = ids => {
+    if (!Array.isArray(ids) || !ids.length || !ids.every(Number.isInteger)) return 'Invalid selection.';
+    if (new Set(ids).size !== ids.length) return 'Invalid selection.';
+    for (const id of ids){
+      if (!(p.hand.includes(id) || (pend && pend.card === id))) return 'Those cards are not available.';
+    }
+    if (pend && !ids.includes(pend.card)){
+      return pend.source === 'discard'
+        ? 'You must use the card you took in a meld, or return it to the discard pile.'
+        : 'Use the drawn card in a meld first, or discard it.';
+    }
+    return null;
+  };
+  const useCards = ids => {
+    ids.forEach(id => {
+      const i = p.hand.indexOf(id);
+      if (i >= 0) p.hand.splice(i, 1);
+      else if (pend && pend.card === id) g.pending = null;
+    });
+  };
+  const finish = () => {
+    if (!g.pending && p.hand.length === 0){
+      g.winner = seat;
+      g.scores[seat]++;
+      log(g, seat, 'melded all ten cards and wins the hand');
+    }
+    return {ok: true};
+  };
+
+  switch (a.type){
+    case 'drawStock': {
+      if (g.phase !== 'draw') return E('You have already drawn.');
+      if (!g.stock.length) return E('The stock is empty.');
+      const c = g.stock.pop();
+      g.pending = {card: c, source: 'stock'};
+      g.phase = 'play';
+      log(g, seat, 'drew the ' + cardName(c) + ' from the stock');
+      return {ok: true};
+    }
+    case 'takeDiscard': {
+      if (g.phase !== 'draw') return E('You have already drawn.');
+      if (!g.discard.length) return E('The discard pile is empty.');
+      const top = g.discard[g.discard.length - 1];
+      if (!usable(p.hand, p.melds, top)) return E('The discard cannot be used in a meld.');
+      g.discard.pop();
+      g.pending = {card: top, source: 'discard'};
+      g.phase = 'play';
+      log(g, seat, 'took the ' + cardName(top) + ' from the discard pile');
+      return {ok: true};
+    }
+    case 'meld': {
+      if (g.phase !== 'play') return E('Draw a card first.');
+      const err = checkIds(a.cards);
+      if (err) return E(err);
+      const t = validMeld(a.cards);
+      if (!t) return E('Those cards do not form a valid meld.');
+      useCards(a.cards);
+      p.melds.push(sortMeld(a.cards));
+      log(g, seat, 'melded ' + describeMeld(a.cards, t));
+      return finish();
+    }
+    case 'extend': {
+      if (g.phase !== 'play') return E('Draw a card first.');
+      const m = p.melds[a.meld];
+      if (!m) return E('Invalid meld.');
+      const err = checkIds(a.cards);
+      if (err) return E(err);
+      const combined = m.concat(a.cards);
+      const t = validMeld(combined);
+      if (!t) return E('Those cards cannot be added to that meld.');
+      useCards(a.cards);
+      p.melds[a.meld] = sortMeld(combined);
+      log(g, seat, 'added ' + a.cards.map(id => 'the ' + cardName(id)).join(' and ') + ' to a ' + t);
+      return finish();
+    }
+    case 'discardPending': {
+      if (!pend) return E('There is no drawn card.');
+      if (pend.source !== 'stock') return E('You must use the card you took, or return it to the discard pile.');
+      g.discard.push(pend.card);
+      g.pending = null;
+      log(g, seat, 'discarded the ' + cardName(pend.card));
+      endTurn(g);
+      return {ok: true};
+    }
+    case 'cancelTake': {
+      if (!pend || pend.source !== 'discard') return E('Nothing to return.');
+      g.discard.push(pend.card);
+      g.pending = null;
+      g.phase = 'draw';
+      log(g, seat, 'returned the ' + cardName(pend.card) + ' to the discard pile');
+      return {ok: true};
+    }
+    case 'discard': {
+      if (g.phase !== 'play') return E('Draw a card first.');
+      if (pend) return E('Meld or discard the drawn card first.');
+      const i = p.hand.indexOf(a.card);
+      if (i < 0) return E('That card is not in your hand.');
+      p.hand.splice(i, 1);
+      g.discard.push(a.card);
+      log(g, seat, 'discarded the ' + cardName(a.card));
+      endTurn(g);
+      return {ok: true};
+    }
+  }
+  return E('Unknown action.');
+}
+function makeView(g, seat){
+  const me = g.players[seat], op = g.players[1 - seat];
+  const over = g.winner !== null;
+  return {
+    seat: seat, names: g.names.slice(), turn: g.turn, phase: g.phase, winner: g.winner,
+    round: g.round, scores: g.scores.slice(), starter: g.starter,
+    stock: g.stock.length,
+    discardTop: g.discard.length ? g.discard[g.discard.length - 1] : null,
+    discardCount: g.discard.length,
+    pending: g.pending ? {card: g.pending.card, source: g.pending.source} : null,
+    canTake: canTake(g, seat),
+    me: {hand: me.hand.slice(), melds: me.melds.map(m => m.slice())},
+    opp: {handCount: op.hand.length, melds: op.melds.map(m => m.slice()), hand: over ? op.hand.slice() : null},
+    log: g.log.slice(-40)
+  };
+}
+
+/* ------------------------------ Computer player ------------------------------ */
+function planBest(hand, melds, pending){
+  const memo = new Map();
+  const key = (h, ms, p) =>
+    h.slice().sort((a, b) => a - b).join(',') + '|' +
+    ms.map(m => m.slice().sort((a, b) => a - b).join('.')).sort().join(';') + '|' + (p === null ? '-' : p);
+  function dfs(h, ms, p){
+    const k = key(h, ms, p);
+    if (memo.has(k)) return memo.get(k);
+    let best = {val: p === null ? h.length : Infinity, acts: []};
+    const avail = p === null ? h : h.concat([p]);
+    for (const m of enumMelds(avail)){
+      if (p !== null && !m.includes(p)) continue;
+      const nh = h.filter(x => !m.includes(x));
+      const np = (p !== null && m.includes(p)) ? null : p;
+      const r = dfs(nh, ms.concat([sortMeld(m)]), np);
+      if (r.val < best.val) best = {val: r.val, acts: [{type: 'meld', cards: m}].concat(r.acts)};
+    }
+    for (const c of avail){
+      if (p !== null && c !== p) continue;
+      for (const m of ms){
+        const nm = m.concat([c]);
+        if (!validMeld(nm)) continue;
+        const nh = h.filter(x => x !== c);
+        const np = (c === p) ? null : p;
+        const nms = ms.map(x => x === m ? sortMeld(nm) : x);
+        const r = dfs(nh, nms, np);
+        if (r.val < best.val) best = {val: r.val, acts: [{type: 'extend', anchor: m[0], cards: [c]}].concat(r.acts)};
+      }
+    }
+    memo.set(k, best);
+    return best;
+  }
+  return dfs(hand.slice(), melds.map(m => m.slice()), pending);
+}
+function aiChooseDiscard(g, seat){
+  const p = g.players[seat], op = g.players[1 - seat];
+  const hand = p.hand;
+  const seen = new Set([].concat(hand, g.discard, ...p.melds, ...op.melds));
+  let best = hand[0], bestScore = Infinity;
+  for (const c of hand){
+    let sc = 0;
+    const r = rankOf(c), s = suitOf(c);
+    const mates = hand.filter(x => x !== c && rankOf(x) === r).length;
+    const unseenRank = [0, 1, 2, 3].filter(q => !seen.has(q * 10 + r)).length;
+    if (mates >= 1 && unseenRank > 0) sc += 3 * mates + unseenRank;
+    else if (mates === 0) sc += unseenRank * 0.4;
+    for (const d of [-2, -1, 1, 2]){
+      const nr = r + d;
+      if (nr < 0 || nr > 9) continue;
+      const nid = s * 10 + nr;
+      if (hand.includes(nid)) sc += Math.abs(d) === 1 ? 3 : 1.5;
+    }
+    if (op.melds.some(m => validMeld(m.concat([c])))) sc -= 8;
+    if (sc < bestScore){ bestScore = sc; best = c; }
+  }
+  return best;
+}
+
+/* ------------------------------ Card rendering ------------------------------ */
+const FONT = "Georgia,'Times New Roman',serif";
+const RED = '#d4352a', BLK = '#1d1d20';
+const svgCache = {};
+let backCache = null;
+
+function figure(r, col){
+  const sk = '#f2caa3', ol = '#2a2a2a', gold = '#e3b24a';
+  let s = '';
+  if (r === 8) s += '<path d="M39 42Q38 26 50 26Q62 26 61 42L64 60L36 60Z" fill="#7a4a22" stroke="' + ol + '" stroke-width=".7"/>';
+  s += '<polygon points="21,84 24,63 40,54 60,54 76,63 79,84" fill="' + col + '" stroke="' + ol + '" stroke-width=".8"/>';
+  s += '<path d="M42 54L50 65L58 54Z" fill="#fff" stroke="' + ol + '" stroke-width=".6"/>';
+  s += '<polygon points="50,64 57,72 50,80 43,72" fill="' + gold + '" stroke="' + ol + '" stroke-width=".6"/>';
+  s += '<rect x="46" y="48" width="8" height="8" fill="' + sk + '" stroke="' + ol + '" stroke-width=".6"/>';
+  if (r === 9) s += '<path d="M42 44Q42 57 50 58Q58 57 58 44Q54 50 50 50Q46 50 42 44Z" fill="#dcdcdc" stroke="' + ol + '" stroke-width=".6"/>';
+  s += '<ellipse cx="50" cy="41" rx="8.5" ry="10" fill="' + sk + '" stroke="' + ol + '" stroke-width=".7"/>';
+  s += '<circle cx="46.5" cy="40" r=".9" fill="' + ol + '"/><circle cx="53.5" cy="40" r=".9" fill="' + ol + '"/>';
+  s += '<path d="M47.5 46Q50 47.6 52.5 46" fill="none" stroke="' + ol + '" stroke-width=".7"/>';
+  if (r === 9){
+    s += '<polygon points="41,34 40,25 45.5,29.5 50,23 54.5,29.5 60,25 59,34" fill="' + gold + '" stroke="' + ol + '" stroke-width=".7"/>';
+  } else if (r === 8){
+    s += '<polygon points="42,33 42,27 46,30 50,25 54,30 58,27 58,33" fill="' + gold + '" stroke="' + ol + '" stroke-width=".7"/>';
+  } else {
+    s += '<path d="M41.5 40Q41 31 50 31Q59 31 58.5 40Q54 35.5 50 35.5Q46 35.5 41.5 40Z" fill="#5a3a1a"/>';
+    s += '<path d="M40 35Q40 24 52 24Q62 24 62 32L59 35Q50 30 41 37Z" fill="' + col + '" stroke="' + ol + '" stroke-width=".7"/>';
+    s += '<path d="M58 27Q67 22 70 29" fill="none" stroke="' + gold + '" stroke-width="2"/>';
+  }
+  return s;
+}
+
+function cardSVG(id){
+  if (svgCache[id]) return svgCache[id];
+  const r = rankOf(id), s = suitOf(id), col = isRed(s) ? RED : BLK, label = RANKS[r];
+  const corner =
+    '<text x="11" y="21" text-anchor="middle" font-family="' + FONT + '" font-weight="700" font-size="21" fill="' + col + '">' + label + '</text>' +
+    '<use href="#su-' + s + '" x="5" y="25" width="12" height="12" fill="' + col + '"/>';
+  let inner = '';
+  if (r >= 7){
+    const fig = figure(r, col);
+    inner =
+      '<rect x="24" y="22" width="52" height="96" fill="#fff" stroke="' + col + '" stroke-width=".9"/>' +
+      '<g clip-path="url(#faceclip)">' + fig + '</g>' +
+      '<g transform="rotate(180 50 70)"><g clip-path="url(#faceclip)">' + fig + '</g></g>' +
+      '<line x1="24" y1="76" x2="76" y2="64" stroke="#fff" stroke-width="2"/>';
+  } else {
+    const L = 34, C = 50, R = 66, T = 30, M = 70, B = 110;
+    const lay = [
+      [[C, M, 0, 44]],
+      [[C, T], [C, B, 1]],
+      [[C, T], [C, M], [C, B, 1]],
+      [[L, T], [R, T], [L, B, 1], [R, B, 1]],
+      [[L, T], [R, T], [C, M], [L, B, 1], [R, B, 1]],
+      [[L, T], [R, T], [L, M], [R, M], [L, B, 1], [R, B, 1]],
+      [[L, T], [R, T], [C, 50], [L, M], [R, M], [L, B, 1], [R, B, 1]]
+    ][r];
+    lay.forEach(pp => {
+      const size = pp[3] || 20, cx = pp[0], cy = pp[1];
+      const u = '<use href="#su-' + s + '" x="' + (cx - size / 2) + '" y="' + (cy - size / 2) + '" width="' + size + '" height="' + size + '" fill="' + col + '"/>';
+      inner += pp[2] ? '<g transform="rotate(180 ' + cx + ' ' + cy + ')">' + u + '</g>' : u;
+    });
+  }
+  const out =
+    '<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + cardName(id) + '">' +
+    '<rect x=".75" y=".75" width="98.5" height="138.5" rx="7" fill="#fff" stroke="#b7bcb8" stroke-width="1.5"/>' +
+    corner + '<g transform="rotate(180 50 70)">' + corner + '</g>' + inner + '</svg>';
+  svgCache[id] = out;
+  return out;
+}
+function backSVG(){
+  if (backCache) return backCache;
+  backCache =
+    '<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Card back">' +
+    '<rect x=".75" y=".75" width="98.5" height="138.5" rx="7" fill="#fff" stroke="#b7bcb8" stroke-width="1.5"/>' +
+    '<rect x="6" y="6" width="88" height="128" rx="3" fill="url(#backpat)"/></svg>';
+  return backCache;
+}
+const cardEl = (id, cls, attrs) => '<div class="card ' + (cls || '') + '" title="' + cardName(id) + '" ' + (attrs || '') + '>' + cardSVG(id) + '</div>';
+const backEl = (cls, attrs) => '<div class="card ' + (cls || '') + '" ' + (attrs || '') + '>' + backSVG() + '</div>';
+
+/* ------------------------------ Utilities ------------------------------ */
+const $ = sel => document.querySelector(sel);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function showModal(o){
+  const el = document.createElement('div');
+  el.className = 'modal-back';
+  el.innerHTML = '<div class="modal' + (o.wide ? ' wide' : '') + '" role="dialog" aria-modal="true"><h2>' + o.title + '</h2><div class="modal-body">' + o.body + '</div><div class="modal-actions"></div></div>';
+  const acts = el.querySelector('.modal-actions');
+  const api = {el: el, close: function(){ if (el.parentNode) el.parentNode.removeChild(el); }};
+  (o.buttons || [{label: 'Close'}]).forEach(b => {
+    const btn = document.createElement('button');
+    btn.className = 'btn' + (b.primary ? ' primary' : '');
+    btn.textContent = b.label;
+    btn.onclick = () => { api.close(); if (b.onClick) b.onClick(); };
+    acts.appendChild(btn);
+  });
+  $('#modal-root').appendChild(el);
+  return api;
+}
+let toastTimer = null;
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2800);
+}
+
+/* ------------------------------ Transport ------------------------------ */
+const Net = {mode: 'none', self: {id: '', name: ''}, friends: [], bc: null, timer: null, peers: new Map(),
+  off: 0, last: 0, bad: false, q: Promise.resolve(), pollT: null, friendT: null, gen: 0};
+
+function sbAuth(){
+  try {
+    const raw = localStorage.getItem(SB_STORE);
+    if (!raw) return null;
+    const j = JSON.parse(raw);
+    const s = (j && j.currentSession) ? j.currentSession : j;
+    return (s && s.access_token && s.user && s.user.id) ? {token: s.access_token, user: s.user} : null;
+  } catch (e) { return null; }
+}
+async function sbFetch(path, opt){
+  opt = opt || {};
+  const a = sbAuth();
+  if (!a) throw new Error('not signed in');
+  const r = await fetch(SB_URL + '/rest/v1/' + path, {
+    method: opt.method || 'GET',
+    keepalive: !!opt.keepalive,
+    headers: Object.assign({apikey: SB_KEY, Authorization: 'Bearer ' + a.token, 'Content-Type': 'application/json'}, opt.headers || {}),
+    body: opt.body !== undefined ? JSON.stringify(opt.body) : undefined
+  });
+  if (r.status === 401 || r.status === 403){ if (!Net.bad){ Net.bad = true; if (S.mode === 'menu') showMenu(); } }
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  Net.bad = false;
+  const t = await r.text();
+  return t ? JSON.parse(t) : null;
+}
+function netSend(to, payload, keepalive){
+  if (Net.mode === 'home'){
+    const body = {to_id: to, payload: payload};
+    if (keepalive){
+      sbFetch('game_events', {method: 'POST', body: body, headers: {Prefer: 'return=minimal'}, keepalive: true}).catch(() => {});
+      return;
+    }
+    Net.q = Net.q
+      .then(() => sbFetch('game_events', {method: 'POST', body: body, headers: {Prefer: 'return=minimal'}}))
+      .catch(() => { if (payload.kind === 'invite' || payload.kind === 'action') toast('Message could not be sent. Check your connection.'); });
+  } else if (Net.mode === 'local' && Net.bc){
+    Net.bc.postMessage({t: 'msg', to: to, from: Net.self.id, payload: payload});
+  }
+}
+function friendName(id){
+  const f = Net.friends.find(x => x.id === id);
+  return f ? f.name : 'A friend';
+}
+function setFriends(list){
+  Net.friends = list;
+  if (S.mode === 'menu') refreshFriends();
+}
+const serverNow = () => Date.now() + Net.off;
+
+/* ---- Home / Supabase mode ---- */
+async function loadFriends(){
+  if (Net.mode !== 'home') return;
+  try {
+    const me = Net.self.id;
+    const f = await sbFetch('friendships?select=id,requester,addressee,status&status=eq.accepted&or=(requester.eq.' + me + ',addressee.eq.' + me + ')') || [];
+    const fids = [...new Set(f.map(x => x.requester === me ? x.addressee : x.requester))];
+    const ids = [me].concat(fids);
+    let prof = [];
+    try { prof = await sbFetch('rpc/profile_info', {method: 'POST', body: {ids: ids}}) || []; }
+    catch (e) { prof = await sbFetch('profiles?select=id,username&id=in.(' + ids.join(',') + ')') || []; }
+    const pm = {};
+    prof.forEach(p => { pm[p.id] = p; });
+    let pres = [];
+    try { pres = await sbFetch('presence?select=user_id,last_seen&user_id=in.(' + ids.join(',') + ')') || []; } catch (e) {}
+    const pr = {};
+    pres.forEach(p => { pr[p.user_id] = p; });
+    const nm = id => { const p = pm[id] || {}; return String(p.display_name || p.username || 'Friend'); };
+    const myName = nm(me);
+    const list = fids.map(id => {
+      const p = pr[id];
+      const on = !!(p && p.last_seen && serverNow() - Date.parse(p.last_seen) < 120000);
+      return {id: id, name: nm(id), online: on};
+    }).sort((a, b) => (b.online - a.online) || a.name.localeCompare(b.name));
+    const nameChanged = myName !== Net.self.name && pm[me];
+    if (nameChanged) Net.self.name = myName;
+    Net.friends = list;
+    if (S.mode === 'menu'){ if (nameChanged) showMenu(); else refreshFriends(); }
+  } catch (e) {}
+}
+async function pollInit(){
+  const me = Net.self.id;
+  const rows = await sbFetch('game_events?select=id,from_id,payload,created_at&to_id=eq.' + me + '&order=id.asc&limit=200') || [];
+  if (!rows.length){ Net.last = 0; return; }
+  Net.last = rows[rows.length - 1].id;
+  rows.filter(r => serverNow() - Date.parse(r.created_at) < 60000).forEach(r => { try { onNet(r.from_id, r.payload); } catch (e) { console.error(e); } });
+  sbFetch('game_events?to_id=eq.' + me + '&id=lte.' + Net.last, {method: 'DELETE'}).catch(() => {});
+}
+async function pollOnce(){
+  const me = Net.self.id;
+  const rows = await sbFetch('game_events?select=id,from_id,payload&to_id=eq.' + me + '&id=gt.' + Net.last + '&order=id.asc&limit=100');
+  if (!rows || !rows.length) return;
+  Net.last = rows[rows.length - 1].id;
+  rows.forEach(r => { try { onNet(r.from_id, r.payload); } catch (e) { console.error(e); } });
+  sbFetch('game_events?to_id=eq.' + me + '&id=lte.' + Net.last, {method: 'DELETE'}).catch(() => {});
+}
+function schedulePoll(gen){
+  if (gen !== Net.gen) return;
+  const busy = S.mode !== 'menu' || S.invite || S.pendingJoin || S.incoming;
+  Net.pollT = setTimeout(async () => {
+    if (gen !== Net.gen) return;
+    try { await pollOnce(); } catch (e) {}
+    schedulePoll(gen);
+  }, busy ? 700 : 2500);
+}
+async function startHome(a){
+  stopLocal();
+  Net.mode = 'home';
+  const gen = ++Net.gen;
+  Net.bad = false;
+  Net.self = {id: String(a.user.id), name: 'Player'};
+  try {
+    const t0 = Date.now();
+    const r = await sbFetch('rpc/server_now', {method: 'POST', body: {}});
+    if (r) Net.off = Date.parse(r) - (t0 + Date.now()) / 2;
+  } catch (e) {}
+  sbFetch('rpc/cleanup_game_events', {method: 'POST', body: {}}).catch(() => {});
+  try { await pollInit(); } catch (e) {}
+  await loadFriends();
+  if (gen !== Net.gen) return;
+  if (S.mode === 'menu') showMenu();
+  schedulePoll(gen);
+  clearInterval(Net.friendT);
+  Net.friendT = setInterval(loadFriends, 15000);
+}
+
+/* ---- local test mode (same browser, other tabs) ---- */
+function stopLocal(){
+  if (Net.timer){ clearInterval(Net.timer); Net.timer = null; }
+  if (Net.bc){ try { Net.bc.close(); } catch (e) {} Net.bc = null; }
+}
+function announce(){
+  if (Net.mode === 'local' && Net.bc) Net.bc.postMessage({t: 'presence', id: Net.self.id, name: Net.self.name});
+}
+function startLocal(){
+  if (Net.mode !== 'none') return;
+  Net.mode = 'local';
+  let nm = '';
+  try { nm = sessionStorage.getItem('cq_name') || ''; } catch (e) {}
+  Net.self = {id: 'p' + Math.random().toString(16).slice(2, 10), name: nm || ('Player ' + (1000 + Math.floor(Math.random() * 9000)))};
+  if (typeof BroadcastChannel !== 'undefined'){
+    Net.bc = new BroadcastChannel('home-conquian');
+    Net.bc.onmessage = e => {
+      const d = e.data;
+      if (!d) return;
+      if (d.t === 'presence' && d.id !== Net.self.id){
+        const known = Net.peers.has(d.id);
+        Net.peers.set(d.id, {id: d.id, name: d.name, seen: Date.now()});
+        if (!known) announce();
+        recomputeLocal();
+      } else if (d.t === 'bye'){
+        Net.peers.delete(d.id);
+        recomputeLocal();
+      } else if (d.t === 'msg' && d.to === Net.self.id){
+        onNet(d.from, d.payload);
+      }
+    };
+    announce();
+  }
+  Net.timer = setInterval(() => {
+    const a = sbAuth();
+    if (a){ startHome(a); return; }
+    announce(); recomputeLocal();
+  }, 2000);
+  if (S.mode === 'menu') showMenu();
+}
+function recomputeLocal(){
+  const now = Date.now();
+  const list = [];
+  Net.peers.forEach(p => { if (now - p.seen < 6500) list.push({id: p.id, name: p.name, online: true}); });
+  list.sort((a, b) => a.name.localeCompare(b.name));
+  if (JSON.stringify(list) !== JSON.stringify(Net.friends)) setFriends(list);
+}
+function startTransport(){
+  const a = sbAuth();
+  if (a) startHome(a); else startLocal();
+  window.addEventListener('pagehide', () => {
+    if (S.session) netSend(S.session.peerId, {app: 'conquian', kind: 'leave', gameId: S.session.gameId}, true);
+    if (Net.mode === 'local' && Net.bc) Net.bc.postMessage({t: 'bye', id: Net.self.id});
+  });
+}
+
+/* ------------------------------ App state ------------------------------ */
+const S = {
+  mode: 'menu',          // menu | ai | host | guest
+  game: null, view: null, session: null,
+  sel: new Set(), sort: 'suit', aiToken: 0,
+  netSeq: 0, lastSeq: -1, invite: null, incoming: null, pendingJoin: null,
+  lastPeer: 0, stale: false
+};
+
+function broadcast(){
+  if (S.mode !== 'host' || !S.session) return;
+  netSend(S.session.peerId, {app: 'conquian', kind: 'state', gameId: S.session.gameId, seq: ++S.netSeq, view: makeView(S.game, 1)});
+}
+
+function onNet(from, p){
+  if (!p || p.app !== 'conquian') return;
+  const inSession = S.session && S.session.peerId === from && S.session.gameId === p.gameId;
+  if (inSession) S.lastPeer = Date.now();
+  switch (p.kind){
+    case 'invite': return onInvite(from, p);
+    case 'cancel':
+      if (S.incoming && S.incoming.gameId === p.gameId && S.incoming.peerId === from){
+        S.incoming.modal.close(); S.incoming = null;
+      }
+      return;
+    case 'accept':
+      if (S.invite && S.invite.gameId === p.gameId && S.invite.peerId === from){
+        clearTimeout(S.invite.timer); S.invite.modal.close();
+        const inv = S.invite; S.invite = null;
+        startHosted(inv);
+      }
+      return;
+    case 'decline':
+    case 'busy':
+      if (S.invite && S.invite.gameId === p.gameId && S.invite.peerId === from){
+        clearTimeout(S.invite.timer); S.invite.modal.close();
+        const nm = S.invite.peerName; S.invite = null;
+        showModal({title: 'Invitation Not Accepted', body: '<p>' + esc(nm) + (p.kind === 'busy' ? ' is currently unavailable.' : ' declined the invitation.') + '</p>', buttons: [{label: 'OK'}]});
+      }
+      return;
+    case 'state':
+      if (S.pendingJoin && S.pendingJoin.gameId === p.gameId && S.pendingJoin.peerId === from){
+        clearTimeout(S.pendingJoin.timer);
+        S.mode = 'guest';
+        S.session = {gameId: p.gameId, peerId: from, peerName: S.pendingJoin.peerName};
+        S.pendingJoin = null; S.lastSeq = -1; S.lastPeer = Date.now(); S.stale = false; S.sel.clear();
+      }
+      if (S.mode === 'guest' && S.session && S.session.peerId === from && S.session.gameId === p.gameId){
+        if (p.seq <= S.lastSeq) return;
+        S.lastSeq = p.seq;
+        S.view = p.view;
+        render();
+      }
+      return;
+    case 'action':
+      if (S.mode === 'host' && inSession){
+        const r = apply(S.game, 1, p.action);
+        if (!r.ok) netSend(from, {app: 'conquian', kind: 'error', gameId: p.gameId, error: r.error});
+        render(); broadcast();
+      }
+      return;
+    case 'error':
+      if (S.mode === 'guest' && inSession) toast(p.error);
+      return;
+    case 'leave':
+      if (inSession){
+        const nm = S.session.peerName;
+        leaveGame(false);
+        showModal({title: 'Game Ended', body: '<p>' + esc(nm) + ' left the game.</p>', buttons: [{label: 'OK'}]});
+      }
+      return;
+    case 'ping': return;
+  }
+}
+function onInvite(from, p){
+  if (S.mode !== 'menu' || S.incoming || S.invite || S.pendingJoin){
+    netSend(from, {app: 'conquian', kind: 'busy', gameId: p.gameId});
+    return;
+  }
+  const name = (p.name && String(p.name).slice(0, 24)) || friendName(from);
+  const inc = {gameId: p.gameId, peerId: from, peerName: name};
+  S.incoming = inc;
+  inc.modal = showModal({
+    title: 'Game Invitation',
+    body: '<p>' + esc(name) + ' has invited you to play Conquian.</p>',
+    buttons: [
+      {label: 'Decline', onClick: () => { S.incoming = null; netSend(from, {app: 'conquian', kind: 'decline', gameId: inc.gameId}); }},
+      {label: 'Accept', primary: true, onClick: () => {
+        S.incoming = null;
+        const pj = {gameId: inc.gameId, peerId: from, peerName: name};
+        pj.timer = setTimeout(() => {
+          if (S.pendingJoin === pj){
+            S.pendingJoin = null;
+            showModal({title: 'Could Not Join', body: '<p>The game did not start. The host may have cancelled.</p>', buttons: [{label: 'OK'}]});
+          }
+        }, 12000);
+        S.pendingJoin = pj;
+        netSend(from, {app: 'conquian', kind: 'accept', gameId: inc.gameId});
+      }}
+    ]
+  });
+}
+function invite(fid){
+  if (S.invite || S.incoming || S.pendingJoin) return;
+  const f = Net.friends.find(x => x.id === fid);
+  if (!f) return;
+  const gameId = 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const inv = {gameId: gameId, peerId: fid, peerName: f.name};
+  S.invite = inv;
+  inv.modal = showModal({
+    title: 'Invitation Sent',
+    body: '<p>Waiting for ' + esc(f.name) + ' to respond...</p>',
+    buttons: [{label: 'Cancel', onClick: () => {
+      clearTimeout(inv.timer);
+      if (S.invite === inv){ S.invite = null; netSend(fid, {app: 'conquian', kind: 'cancel', gameId: gameId}); }
+    }}]
+  });
+  inv.timer = setTimeout(() => {
+    if (S.invite === inv){
+      inv.modal.close(); S.invite = null;
+      netSend(fid, {app: 'conquian', kind: 'cancel', gameId: gameId});
+      showModal({title: 'No Response', body: '<p>' + esc(f.name) + ' did not respond to the invitation.</p>', buttons: [{label: 'OK'}]});
+    }
+  }, 60000);
+  netSend(fid, {app: 'conquian', kind: 'invite', gameId: gameId, name: Net.self.name});
+  if (Net.mode === 'home'){
+    sbFetch('messages', {method: 'POST', body: {from_id: Net.self.id, to_id: fid, body: 'Conquian invite: open Conquian from the Games tab to play.'}, headers: {Prefer: 'return=minimal'}}).catch(() => {});
+  }
+}
+function startHosted(inv){
+  S.mode = 'host';
+  S.session = {gameId: inv.gameId, peerId: inv.peerId, peerName: inv.peerName};
+  S.game = newGame([Net.self.name, inv.peerName], 0, [0, 0], 1);
+  S.netSeq = 0; S.lastPeer = Date.now(); S.stale = false; S.sel.clear();
+  render(); broadcast();
+}
+function startAI(){
+  S.mode = 'ai'; S.session = null;
+  S.game = newGame(['You', 'Computer'], 0, [0, 0], 1);
+  S.sel.clear(); S.aiToken++;
+  render();
+}
+function leaveGame(notify){
+  if (notify && S.session) netSend(S.session.peerId, {app: 'conquian', kind: 'leave', gameId: S.session.gameId});
+  S.aiToken++;
+  S.mode = 'menu'; S.game = null; S.view = null; S.session = null; S.sel.clear(); S.stale = false;
+  showMenu();
+}
+function dealNext(){
+  if (S.mode === 'guest' || !S.game || S.game.winner === null) return;
+  const g = S.game;
+  S.game = newGame(g.names, 1 - g.starter, g.scores, g.round + 1);
+  S.sel.clear();
+  render(); broadcast();
+  if (S.mode === 'ai') aiLoop();
+}
+
+/* ------------------------------ Actions ------------------------------ */
+function act(a){
+  if (S.mode === 'guest'){
+    netSend(S.session.peerId, {app: 'conquian', kind: 'action', gameId: S.session.gameId, action: a});
+    return;
+  }
+  const r = apply(S.game, 0, a);
+  if (!r.ok){ toast(r.error); return; }
+  render(); broadcast();
+  if (S.mode === 'ai') aiLoop();
+}
+function aiLoop(){
+  if (S.mode !== 'ai' || !S.game || S.game.winner !== null || S.game.turn !== 1) return;
+  runAI(++S.aiToken);
+}
+async function runAI(token){
+  const g = S.game, seat = 1, p = g.players[1];
+  const ok = () => S.aiToken === token && S.game === g && S.mode === 'ai' && g.winner === null && g.turn === seat;
+  await sleep(750); if (!ok()) return;
+  if (g.phase === 'draw'){
+    const top = g.discard[g.discard.length - 1];
+    const r = (top !== undefined && usable(p.hand, p.melds, top))
+      ? apply(g, seat, {type: 'takeDiscard'})
+      : apply(g, seat, {type: 'drawStock'});
+    render();
+    if (!r.ok){ console.error(r.error); return; }
+    await sleep(950); if (!ok()) return;
+  }
+  if (g.phase === 'play' && g.pending){
+    const plan = planBest(p.hand, p.melds, g.pending.card);
+    if (plan.val === Infinity){
+      const r = apply(g, seat, {type: 'discardPending'});
+      render();
+      if (!r.ok) console.error(r.error);
+      return;
+    }
+    for (const a of plan.acts){
+      let action;
+      if (a.type === 'meld') action = {type: 'meld', cards: a.cards};
+      else action = {type: 'extend', meld: p.melds.findIndex(m => m.includes(a.anchor)), cards: a.cards};
+      const r = apply(g, seat, action);
+      render();
+      if (!r.ok){ console.error(r.error); return; }
+      if (g.winner !== null) return;
+      await sleep(900); if (!ok()) return;
+    }
+  }
+  if (!ok()) return;
+  const c = aiChooseDiscard(g, seat);
+  const r = apply(g, seat, {type: 'discard', card: c});
+  render();
+  if (!r.ok) console.error(r.error);
+}
+
+/* ------------------------------ Rendering ------------------------------ */
+function sortHand(ids){
+  const a = ids.slice();
+  if (S.sort === 'suit') a.sort((x, y) => suitOf(x) - suitOf(y) || rankOf(x) - rankOf(y));
+  else a.sort((x, y) => rankOf(x) - rankOf(y) || suitOf(x) - suitOf(y));
+  return a;
+}
+function updateHeader(){
+  let t = '';
+  if (S.mode === 'ai') t = 'Single player';
+  else if ((S.mode === 'host' || S.mode === 'guest') && S.session) t = 'Online with ' + S.session.peerName + (S.stale ? ' (connection lost)' : '');
+  $('#modeLabel').textContent = t;
+  $('#btnMenu').style.display = S.mode === 'menu' ? 'none' : '';
+}
+function render(){
+  updateHeader();
+  if (S.mode === 'menu'){ return; }
+  renderTable();
+}
+function statusText(v){
+  const opp = v.names[1 - v.seat];
+  if (v.winner === 'draw') return {t: 'The stock is exhausted and no discard can be used. This hand is a draw.', win: false};
+  if (v.winner !== null){
+    return v.winner === v.seat
+      ? {t: 'You went out with all ten cards melded. You win this hand.', win: true}
+      : {t: opp + ' went out with all ten cards melded and wins this hand.', win: true};
+  }
+  if (v.turn !== v.seat){
+    if (v.pending) return {t: opp + ' is playing the ' + cardName(v.pending.card) + '.'};
+    return {t: opp + ' is playing.'};
+  }
+  if (v.phase === 'draw'){
+    return {t: 'Your turn. Draw from the stock, or take the discard if it completes a meld.'};
+  }
+  if (v.pending){
+    return v.pending.source === 'discard'
+      ? {t: 'Select cards and press Meld Selected to use the card you took, or click one of your melds to add it. You may return it to the discard pile.'}
+      : {t: 'Meld the drawn card with cards from your hand, add it to one of your melds, or discard it.'};
+  }
+  return {t: 'Make further melds if you wish, then select one card and discard it to end your turn.'};
+}
+function meldsHTML(melds, mine, interactive){
+  if (!melds.length) return '<div class="no-melds">No melds</div>';
+  const sel = [...S.sel];
+  return melds.map((m, i) => {
+    const can = mine && interactive && sel.length > 0 && validMeld(m.concat(sel)) !== null;
+    return '<div class="meld' + (mine && interactive ? ' clickable' : '') + (can ? ' can-extend' : '') + '"' + (mine ? ' data-meld="' + i + '"' : '') + '>' +
+      m.map(id => cardEl(id)).join('') + '</div>';
+  }).join('');
+}
+function renderTable(){
+  const root = $('#screen');
+  let v;
+  if (S.mode === 'guest') v = S.view; else v = S.game ? makeView(S.game, 0) : null;
+  S.view = v;
+  if (!v){ root.innerHTML = '<div class="loading">Waiting for the game to start...</div>'; return; }
+
+  const myPend = (v.pending && v.turn === v.seat) ? v.pending.card : null;
+  const owned = new Set(v.me.hand);
+  if (myPend !== null) owned.add(myPend);
+  [...S.sel].forEach(id => { if (!owned.has(id)) S.sel.delete(id); });
+
+  const over = v.winner !== null;
+  const myTurn = !over && v.turn === v.seat;
+  const playing = myTurn && v.phase === 'play';
+  const drawing = myTurn && v.phase === 'draw';
+  const oppName = v.names[1 - v.seat];
+  const myName = v.names[v.seat] === 'You' ? 'You' : v.names[v.seat] + ' (You)';
+  const st = statusText(v);
+
+  /* opponent */
+  let oppHand = '';
+  if (v.opp.hand) oppHand = v.opp.hand.slice().sort((a, b) => suitOf(a) - suitOf(b) || rankOf(a) - rankOf(b)).map(id => cardEl(id)).join('');
+  else for (let i = 0; i < v.opp.handCount; i++) oppHand += backEl();
+
+  /* center */
+  const stockHTML = v.stock > 0
+    ? '<div class="stock-pile">' + backEl(drawing ? 'actionable' : '', drawing ? 'data-act="draw"' : '') + '</div>'
+    : '<div class="empty"></div>';
+  const discHTML = v.discardTop !== null
+    ? cardEl(v.discardTop, (drawing && v.canTake) ? 'actionable' : '', (drawing && v.canTake) ? 'data-act="take"' : '')
+    : '<div class="empty"></div>';
+  let playHTML;
+  if (v.pending){
+    const mineP = v.turn === v.seat;
+    playHTML = '<div class="slot"><div class="slot-label">' + (mineP ? 'Card in play' : esc(oppName)) + '</div>' +
+      cardEl(v.pending.card, mineP ? (S.sel.has(v.pending.card) ? 'sel actionable' : 'actionable') : '', mineP ? 'data-pending="1"' : '') + '</div>';
+  } else {
+    playHTML = '<div class="slot"><div class="slot-label">Card in play</div><div class="empty"></div></div>';
+  }
+
+  /* hand */
+  const hand = sortHand(v.me.hand);
+  const handHTML = hand.map(id => cardEl(id, (S.sel.has(id) ? 'sel ' : '') + (playing ? 'clickable' : ''), 'data-card="' + id + '"')).join('');
+
+  /* buttons */
+  let btns = '';
+  const sel = [...S.sel];
+  if (over){
+    btns += S.mode !== 'guest'
+      ? '<button class="btn primary" data-btn="deal">Deal Next Hand</button>'
+      : '<span class="hint">Waiting for the host to deal the next hand.</span>';
+  } else if (drawing){
+    btns += '<button class="btn primary" data-btn="draw"' + (v.stock > 0 ? '' : ' disabled') + '>Draw from Stock</button>';
+    btns += '<button class="btn" data-btn="take"' + (v.canTake ? '' : ' disabled') + '>Take Discard</button>';
+  } else if (playing){
+    const canMeld = validMeld(sel) !== null;
+    const handSel = sel.filter(id => v.me.hand.includes(id));
+    const canDiscard = !v.pending && sel.length === 1 && handSel.length === 1;
+    btns += '<button class="btn primary" data-btn="meld"' + (canMeld ? '' : ' disabled') + '>Meld Selected</button>';
+    if (v.pending && v.pending.source === 'stock') btns += '<button class="btn" data-btn="discardPending">Discard Drawn Card</button>';
+    if (v.pending && v.pending.source === 'discard') btns += '<button class="btn" data-btn="cancel">Return Card to Discard</button>';
+    btns += '<button class="btn" data-btn="discard"' + (canDiscard ? '' : ' disabled') + '>Discard Selected</button>';
+    btns += '<button class="btn ghost" data-btn="clear"' + (sel.length ? '' : ' disabled') + '>Clear Selection</button>';
+  }
+  btns += '<button class="btn ghost" data-btn="sort">Sort: ' + (S.sort === 'suit' ? 'By Suit' : 'By Rank') + '</button>';
+
+  /* sidebar */
+  const logHTML = v.log.map(e => {
+    if (e.seat < 0) return '<div class="sys">' + esc(e.msg) + '</div>';
+    return '<div>' + esc(e.seat === v.seat ? 'You' : v.names[e.seat]) + ' ' + esc(e.msg) + '.</div>';
+  }).join('');
+  const myScore = v.scores[v.seat], oppScore = v.scores[1 - v.seat];
+
+  root.innerHTML =
+    '<div class="layout">' +
+      '<section class="felt">' +
+        '<div class="zone opp">' +
+          '<div class="zone-head"><span class="pname">' + esc(oppName) + '</span><span class="meta">' + (v.opp.hand ? 'Hand revealed' : v.opp.handCount + ' cards in hand') + '</span>' +
+            (!over && !myTurn ? '<span class="tag">To play</span>' : '') + '</div>' +
+          '<div class="opp-hand">' + oppHand + '</div>' +
+          '<div class="melds">' + meldsHTML(v.opp.melds, false, false) + '</div>' +
+        '</div>' +
+        '<div class="center">' +
+          '<div class="piles">' +
+            '<div class="slot"><div class="slot-label">Stock (' + v.stock + ')</div>' + stockHTML + '</div>' +
+            playHTML +
+            '<div class="slot"><div class="slot-label">Discard</div>' + discHTML + '</div>' +
+          '</div>' +
+          '<div class="status' + (st.win ? ' win' : '') + '">' + esc(st.t) + '</div>' +
+        '</div>' +
+        '<div class="zone me">' +
+          '<div class="melds">' + meldsHTML(v.me.melds, true, playing) + '</div>' +
+          '<div class="zone-head"><span class="pname">' + esc(myName) + '</span><span class="meta">' + v.me.hand.length + ' cards in hand</span>' +
+            (myTurn ? '<span class="tag">Your turn</span>' : '') + '</div>' +
+          '<div class="hand">' + handHTML + '</div>' +
+          '<div class="actions">' + btns + '</div>' +
+        '</div>' +
+      '</section>' +
+      '<aside class="side">' +
+        '<div><h3>Score</h3>' +
+          '<div class="score-row"><span>' + esc(v.names[v.seat] === 'You' ? 'You' : v.names[v.seat]) + '</span><b>' + myScore + '</b></div>' +
+          '<div class="score-row"><span>' + esc(oppName) + '</span><b>' + oppScore + '</b></div></div>' +
+        '<div><h3>Hand ' + v.round + '</h3><div class="facts">' +
+          '<span>Cards in stock</span><span>' + v.stock + '</span>' +
+          '<span>Discards</span><span>' + v.discardCount + '</span>' +
+          '<span>Melds</span><span>' + v.me.melds.length + ' / ' + v.opp.melds.length + '</span></div></div>' +
+        '<div style="flex:1;min-height:0"><h3>Game Log</h3><div class="log">' + logHTML + '</div></div>' +
+      '</aside>' +
+    '</div>';
+  const lg = root.querySelector('.log');
+  if (lg) lg.scrollTop = lg.scrollHeight;
+}
+
+/* ------------------------------ Menu ------------------------------ */
+function friendsHTML(){
+  if (Net.mode === 'none') return '<div class="none">Connecting...</div>';
+  if (!Net.friends.length){
+    return Net.mode === 'home'
+      ? '<div class="none">No friends yet. Add friends in Messages.</div>'
+      : '<div class="none">No other players found. Open this page in another tab to test.</div>';
+  }
+  return Net.friends.map(f =>
+    '<div class="friend"><div><span class="fname">' + esc(f.name) + '</span><span class="fstat">' + (f.online ? 'Online' : 'Offline') + '</span></div>' +
+    '<button class="btn" data-invite="' + esc(f.id) + '"' + (f.online ? '' : ' disabled') + '>Invite</button></div>'
+  ).join('');
+}
+function refreshFriends(){
+  const el = $('#friends');
+  if (el) el.innerHTML = friendsHTML();
+}
+function showMenu(){
+  updateHeader();
+  let conn;
+  if (Net.mode === 'home') conn = Net.bad
+    ? 'Your Home session expired. Reopen Home and sign in again.'
+    : 'Signed in to Home as <b>' + esc(Net.self.name) + '</b>. Your friends are listed below. A message is also sent to them in Home.';
+  else if (Net.mode === 'local') conn = 'Not signed in to Home. Local test mode: other tabs of this page in this browser appear below. To play friends, sign in to Home and launch Conquian from the Games tab.';
+  else conn = 'Connecting to Home...';
+  const nameField = Net.mode === 'local'
+    ? '<label class="namefield">Display name <input id="nameInput" maxlength="20" value="' + esc(Net.self.name) + '"></label>' : '';
+  const suits = [0, 1, 2, 3].map(s => '<svg viewBox="0 0 100 100" fill="' + (isRed(s) ? '#e0654f' : '#eef3ee') + '"><use href="#su-' + s + '"/></svg>').join('');
+  $('#screen').innerHTML =
+    '<div class="menu"><div class="panel">' +
+      '<h1>Conquian</h1>' +
+      '<div class="suits">' + suits + '</div>' +
+      '<p class="sub">Two-player Mexican rummy played with a 40-card deck.<br>Form sets and runs to meld all ten cards.</p>' +
+      '<button class="btn primary big" data-btn="play-ai">Play Against Computer</button>' +
+      '<h2>Play a Friend</h2>' +
+      '<div class="conn">' + conn + '</div>' +
+      nameField +
+      '<div id="friends">' + friendsHTML() + '</div>' +
+    '</div></div>';
+}
+
+/* ------------------------------ Rules ------------------------------ */
+function showRules(){
+  showModal({
+    title: 'How to Play Conquian',
+    wide: true,
+    body:
+      '<p><b>Deck.</b> 40 cards: Ace through Seven, plus Jack, Queen and King in each suit. Rank order is A, 2, 3, 4, 5, 6, 7, J, Q, K. The Jack follows the Seven. The Ace is low only.</p>' +
+      '<p><b>Deal.</b> Each player receives nine cards. The remaining 22 form the stock. The players alternate who plays first each hand.</p>' +
+      '<p><b>Melds.</b></p><ul>' +
+      '<li>A set is three or four cards of the same rank in different suits.</li>' +
+      '<li>A run is three or more consecutive cards of the same suit.</li>' +
+      '<li>You may add cards to your own melds at any time during your turn once you have drawn.</li></ul>' +
+      '<p><b>Turn.</b></p><ul>' +
+      '<li>Take the opponent\'s last discard, but only if you can use it in a meld right away, or draw the top card of the stock.</li>' +
+      '<li>A card taken from the discard pile must be melded. A card drawn from the stock must be melded or discarded.</li>' +
+      '<li>After the drawn card is used you may make further melds from your hand.</li>' +
+      '<li>Finish by discarding one unmelded card from your hand.</li></ul>' +
+      '<p><b>Winning.</b> The first player to have all ten cards in melds (nine held plus the card played) wins the hand. If the stock runs out and the last discard cannot be used, the hand is a draw.</p>' +
+      '<p><b>Controls.</b> Click cards to select them. Press Meld Selected to form a new meld, or click one of your melds to add the selected cards to it.</p>',
+    buttons: [{label: 'Close', primary: true}]
+  });
+}
+
+/* ------------------------------ Events ------------------------------ */
+function toggleSel(id){
+  if (S.sel.has(id)) S.sel.delete(id); else S.sel.add(id);
+  renderTable();
+}
+function onBtn(name){
+  const v = S.view;
+  switch (name){
+    case 'play-ai': return startAI();
+    case 'draw': return act({type: 'drawStock'});
+    case 'take': return act({type: 'takeDiscard'});
+    case 'meld': {
+      const ids = [...S.sel];
+      if (validMeld(ids) === null){ toast('The selected cards do not form a valid meld.'); return; }
+      return act({type: 'meld', cards: ids});
+    }
+    case 'discardPending': return act({type: 'discardPending'});
+    case 'cancel': return act({type: 'cancelTake'});
+    case 'discard': {
+      const ids = [...S.sel];
+      if (ids.length !== 1){ toast('Select exactly one card from your hand to discard.'); return; }
+      return act({type: 'discard', card: ids[0]});
+    }
+    case 'clear': S.sel.clear(); return renderTable();
+    case 'sort': S.sort = S.sort === 'suit' ? 'rank' : 'suit'; return renderTable();
+    case 'deal': return dealNext();
+  }
+}
+$('#screen').addEventListener('click', e => {
+  const t = e.target.closest('[data-card],[data-pending],[data-meld],[data-act],[data-btn],[data-invite]');
+  if (!t || t.disabled) return;
+  if (t.dataset.btn !== undefined) return onBtn(t.dataset.btn);
+  if (t.dataset.invite !== undefined) return invite(t.dataset.invite);
+  const v = S.view;
+  if (S.mode === 'menu' || !v || v.winner !== null || v.turn !== v.seat) return;
+  if (t.dataset.act === 'draw' && v.phase === 'draw') return act({type: 'drawStock'});
+  if (t.dataset.act === 'take' && v.phase === 'draw') return act({type: 'takeDiscard'});
+  if (v.phase !== 'play') return;
+  if (t.dataset.card !== undefined) return toggleSel(Number(t.dataset.card));
+  if (t.dataset.pending !== undefined && v.pending) return toggleSel(v.pending.card);
+  if (t.dataset.meld !== undefined){
+    const i = Number(t.dataset.meld), sel = [...S.sel];
+    if (!sel.length){ toast('Select the cards to add, then click the meld.'); return; }
+    if (validMeld(v.me.melds[i].concat(sel)) === null){ toast('Those cards cannot be added to that meld.'); return; }
+    return act({type: 'extend', meld: i, cards: sel});
+  }
+});
+document.addEventListener('input', e => {
+  if (e.target && e.target.id === 'nameInput'){
+    Net.self.name = e.target.value.trim().slice(0, 20) || 'Player';
+    try { sessionStorage.setItem('cq_name', Net.self.name); } catch (err) {}
+    announce();
+  }
+});
+$('#btnRules').addEventListener('click', showRules);
+$('#btnMenu').addEventListener('click', () => {
+  const multi = S.mode === 'host' || S.mode === 'guest';
+  showModal({
+    title: 'Leave Game',
+    body: '<p>' + (multi ? 'Leaving ends the game for both players.' : 'The current hand will be abandoned.') + ' Return to the main menu?</p>',
+    buttons: [{label: 'Stay'}, {label: 'Leave', primary: true, onClick: () => leaveGame(true)}]
+  });
+});
+setInterval(() => {
+  if (S.session && (S.mode === 'host' || S.mode === 'guest')){
+    netSend(S.session.peerId, {app: 'conquian', kind: 'ping', gameId: S.session.gameId});
+    const st = Date.now() - S.lastPeer > 30000;
+    if (st !== S.stale){ S.stale = st; updateHeader(); }
+  }
+}, 8000);
+
+/* Exposed for integration and testing */
+window.Conquian = {newGame: newGame, apply: apply, makeView: makeView, validMeld: validMeld, usable: usable,
+  planBest: planBest, aiChooseDiscard: aiChooseDiscard, canTake: canTake, state: S, net: Net};
+
+showMenu();
+startTransport();
+})();
+</script>
+</body>
+</html>
