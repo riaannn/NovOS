@@ -93,7 +93,7 @@ label{display:block;margin:12px 0 4px;color:#8b90ad;font-size:12px}
 @media(max-width:700px){#mc .sb{width:64px}#mc .si span{display:none}#mc .play{width:200px}#mc .sv{position:static;margin-right:8px}}
 </style></head>
 <body><div id="bg"></div><div id="dim"></div><div id="w">
-<div id="nu" hidden>New changes available<a data-k="i">ignore</a><a data-k="r">relaunch</a></div><nav id="n"><a data-s="home">home</a><a data-s="games">games</a><a data-s="mc">minecraft</a><a id="px">proxy</a><a data-s="friends" id="fl">friends</a><a data-s="chg">changelog</a><a data-s="settings">settings</a></nav>
+<div id="nu" hidden>New changes available<a data-k="i">ignore</a><a data-k="r">relaunch</a></div><nav id="n"><a data-s="home">home</a><a data-s="games">games</a><a data-s="mc">minecraft</a><a id="px">proxy</a><a id="en">entertainment</a><a data-s="friends" id="fl">friends</a><a data-s="chg">changelog</a><a data-s="settings">settings</a></nav>
 <section id="home"><h2 class="ht">home</h2><div class="hl" id="hl"></div><div class="hf"><a data-h="sg">suggestions</a><a data-h="rp">report broken game</a></div></section>
 <section id="games"><div id="gl"><h2>games</h2><div id="ft"></div><div class="bar nh"><input type="text" id="q" class="i" placeholder="search"><span class="s" id="cnt"></span></div><div class="gr" id="gr"></div></div><div id="gd" hidden></div></section>
 <section id="mc" hidden></section>
@@ -114,11 +114,15 @@ label{display:block;margin:12px 0 4px;color:#8b90ad;font-size:12px}
 <div class="r"><label class="s"><input type="checkbox" id="pfa" style="width:auto"> turn off antialiasing</label></div>
 <div class="r"><label class="s"><input type="checkbox" id="pfc" style="width:auto"> calm mode (less background work while gaming)</label></div>
 <div class="r"><label class="s"><input type="checkbox" id="pfh" style="width:auto"> pause sound when tabbed out</label></div>
+<div class="r"><label class="s"><input type="checkbox" id="pfk" style="width:auto"> smooth out lag spikes from goguardian / screen-capture extensions</label></div>
 <div class="r"><span class="s" id="gct">saved games: 0</span><button class="b" id="gcc" style="margin-left:auto">clear saved games</button></div>
 <div class="s" style="margin-bottom:8px">Applies to games you launch next. You can also change it live in the game tab menu. Some games ignore resolution scale and fps cap. Render size works on any game but looks softer. GPU and antialiasing apply when a game loads.</div>
 <h3>backup</h3>
 <div class="r"><button class="b" id="bke">export game saves</button><button class="b" id="bki">import game saves</button><input type="file" id="bkf" accept=".nhsave,.ndjson,.json,text/plain" hidden></div>
 <div class="s" id="bks" style="margin-bottom:8px">Saves your worlds and game settings to a file. Close open game tabs before importing.</div>
+<h3>cloud saves</h3>
+<div class="r"><label class="s"><input type="checkbox" id="csc" style="width:auto"> keep game progress on my account</label><button class="b" id="csn" style="margin-left:auto">sync all now</button></div>
+<div class="s" id="css" style="margin-bottom:8px"></div>
 <h3>storage</h3>
 <div class="s" id="stt">checking...</div><div id="stl"></div>
 <div class="r"><button class="b" id="stm">measure game data</button><button class="b" id="rsa" style="margin-left:8px;color:#ff8a8a">reset all game data</button></div>
@@ -787,6 +791,26 @@ const GAMES=[
 
 ].map(GM);
 
+/* ================= SECRET GAMES (template) =================
+   Hidden from the grid and the game count. A secret game only shows up when
+   the games search box contains exactly its "word" (lowercase, nothing else).
+   Same fields as the normal list, plus:
+     word = the secret search word
+   Leave grid / banner / icon empty to use a plain placeholder image.
+   Leave url empty and the Launch button just says no url is set yet. */
+const PH=n=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><rect width="200" height="300" fill="#1b1f4a"/><text x="100" y="155" fill="#9cc4ff" font-family="Arial,sans-serif" font-size="20" text-anchor="middle">'+String(n).replace(/[&<>]/g,'')+'</text></svg>');
+const SECRET=[
+  {
+    word:   "jenny",
+    name:   "jenny mod",
+    grid:   "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIDCDBNtcAbqOkyWNdb3fbQaB78_oxmVM2sYCdtFGAdqmjVLOuVKPt11s&s=10",
+    banner: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIDCDBNtcAbqOkyWNdb3fbQaB78_oxmVM2sYCdtFGAdqmjVLOuVKPt11s&s=10",
+    icon:   "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIDCDBNtcAbqOkyWNdb3fbQaB78_oxmVM2sYCdtFGAdqmjVLOuVKPt11s&s=10",
+    url:    "https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/Games%20html/jenny.html",
+    fetch:  true
+  }
+].map(o=>{const g=GM(o),p=PH(o.name);g.g=g.g||p;g.b=g.b||p;g.i=g.i||p;g.w=String(o.word).trim().toLowerCase();return g});
+
 /* ================= MINECRAFT VERSIONS (same format) ================= */
 const MC=[
   {
@@ -839,6 +863,7 @@ const MC=[
   }
 ].map(GM);
 const PROXY='https://tinyurl.com/opiumdotbest';
+const ENT={n:'Entertainment',u:RAW+'entertainment.html',r:1};
 const UI_CSS='.nh,.nh *{box-sizing:border-box}.nh{font:14px system-ui,sans-serif;color:#e6e8f5}'
 +'.nh .i,.nh input[type=text],.nh input[type=password],.nh textarea{background:#0b0c14;border:1px solid #333650;color:#fff;padding:7px 9px;border-radius:6px;font:inherit;width:100%}'
 +'.nh .b{background:#262a45;border:1px solid #3a3f66;color:#fff;padding:7px 12px;border-radius:6px;cursor:pointer;font:inherit}.nh .b:hover{background:var(--a,#7c6dfa)}.nh .b.pr{background:var(--a,#7c6dfa);border-color:var(--a,#7c6dfa)}.nh .b.dg{color:#f87171}'
@@ -944,18 +969,19 @@ function SHARED(){
     };
   }
   /* playtime + activity: touch() on launch, log() when a game tab closes */
+  function secret(n){try{return JSON.parse(ls.get('nh_sec')||'[]').indexOf(n)>=0}catch(e){return false}}
   function pt(){try{return JSON.parse(ls.get('nh_pt')||'{}')}catch(e){return{}}}
   function touch(n){const p=pt(),o=p[n]||(p[n]={s:0,l:0});o.l=Date.now();ls.set('nh_pt',JSON.stringify(p))}
   function log(n,sec){
     const p=pt(),o=p[n]||(p[n]={s:0,l:0});o.s+=sec;o.l=Date.now();ls.set('nh_pt',JSON.stringify(p));
-    if(sec<10||ls.get('nh_share')==='0')return;
+    if(sec<10||ls.get('nh_share')==='0'||secret(n))return;
     try{const s=JSON.parse(ls.get('sb-ddmrdppilcasaerflyyl-auth-token'));
       fetch(U+'/rest/v1/activity',{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+s.access_token,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({user_id:s.user.id,game:n,seconds:sec})});
     }catch(e){}
   }
   /* performance settings: global defaults (nh_perf) + optional per-game overrides (nh_pg) */
   function pgAll(){try{return JSON.parse(ls.get('nh_pg')||'{}')||{}}catch(e){return{}}}
-  function perf(g){const p={s:1,f:0,c:1,h:1,t:1,g:0,a:0};try{Object.assign(p,JSON.parse(ls.get('nh_perf')||'{}'))}catch(e){}if(g)Object.assign(p,pgAll()[g]||{});return p}
+  function perf(g){const p={s:1,f:0,c:1,h:1,t:1,g:0,a:0,k:1};try{Object.assign(p,JSON.parse(ls.get('nh_perf')||'{}'))}catch(e){}if(g)Object.assign(p,pgAll()[g]||{});return p}
   function setPerf(k,v,g){
     if(g){const a=pgAll(),o=a[g]||(a[g]={});if(v===''||v==null)delete o[k];else o[k]=+v;if(!Object.keys(o).length)delete a[g];ls.set('nh_pg',JSON.stringify(a));return}
     let p={};try{p=JSON.parse(ls.get('nh_perf')||'{}')||{}}catch(e){}p[k]=v;ls.set('nh_perf',JSON.stringify(p));
@@ -1078,7 +1104,7 @@ function SHARED(){
     }
     return new Blob(parts,{type:'application/x-ndjson'});
   }
-  async function restore(file,prog,chk){
+  async function restore(file,prog,chk,trk){
     const rd=file.stream().getReader(),dc=new TextDecoder();
     let buf='',db=null,cur='',batch=[],hdr=0;const st={ls:0,db:0,rec:0};
     const flush=async()=>{
@@ -1093,8 +1119,8 @@ function SHARED(){
       if(!l.trim())return;const o=JSON.parse(l);
       if(o.t==='hdr'){if(o.app!=='novhub')throw new Error('not a valid backup file');if(chk&&!chk(o))throw new Error('cancelled');hdr=1}
       else if(!hdr)throw new Error('not a valid backup file');
-      else if(o.t==='ls'){if(!hubKey(o.k)){try{localStorage.setItem(o.k,o.v);st.ls++}catch(e){}}}
-      else if(o.t==='db'){await flush();if(db){db.close();db=null}if(prog)prog('restoring '+o.n+'...');await delDb(o.n);db=await mkDb(o);cur=o.n;st.db++}
+      else if(o.t==='ls'){if(!hubKey(o.k)){try{localStorage.setItem(o.k,o.v);st.ls++;if(trk)trk('l',o.k)}catch(e){}}}
+      else if(o.t==='db'){await flush();if(db){db.close();db=null}if(prog)prog('restoring '+o.n+'...');await delDb(o.n);db=await mkDb(o);cur=o.n;st.db++;if(trk)trk('d',o.n)}
       else if(o.t==='rec'&&db&&o.d===cur){batch.push({s:o.s,k:dec(o.k),v:dec(o.v)});st.rec++;if(batch.length>=50)await flush()}
     };
     for(;;){
@@ -1127,6 +1153,90 @@ function SHARED(){
     ls.set('nh_gk',JSON.stringify(m));
     return{n:lk.length+db.length};
   }
+  /* ---- cloud saves: one backup per game per account (supabase storage bucket "saves", folder = user id) ---- */
+  const cloud=(()=>{
+    const AK='sb-ddmrdppilcasaerflyyl-auth-token';
+    const slug=g=>String(g).replace(/[^\w-]+/g,'_').slice(0,80)||'game';
+    const raw=()=>{try{const s=JSON.parse(ls.get(AK));return s&&s.access_token&&s.user&&s.user.id?s:null}catch(e){return null}};
+    const fresh=s=>!!s&&(!s.expires_at||s.expires_at*1000>Date.now()+20000);
+    const signed=()=>!!raw();
+    const enabled=()=>ls.get('nh_cloud')!=='0';
+    /* session from localStorage; refreshes it if the hour is up (game tabs do not run the friends client) */
+    async function auth(){
+      const s=raw();if(!s)return null;if(fresh(s))return s;
+      const go=async()=>{
+        const c=raw();if(fresh(c))return c;if(!c||!c.refresh_token)return null;
+        const r=await fetch(U+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:K,'content-type':'application/json'},body:JSON.stringify({refresh_token:c.refresh_token})});
+        if(!r.ok)return null;const n=await r.json();if(!n||!n.access_token)return null;
+        if(!n.expires_at&&n.expires_in)n.expires_at=Math.floor(Date.now()/1000)+n.expires_in;
+        ls.set(AK,JSON.stringify(n));return n;
+      };
+      try{return navigator.locks?await navigator.locks.request('nh_cloud_auth',go):await go()}catch(e){return null}
+    }
+    const recs=()=>{try{return JSON.parse(ls.get('nh_cs')||'{}')||{}}catch(e){return{}}};
+    const setRec=(g,u,t)=>{const m=recs();m[g]={u,t};ls.set('nh_cs',JSON.stringify(m))};
+    const has=g=>{const o=gkAll()[g];return !!(o&&((o.l&&o.l.length)||(o.d&&o.d.length)))};
+    const hd=s=>({apikey:K,Authorization:'Bearer '+s.access_token});
+    const P=(s,g,x)=>'saves/'+s.user.id+'/'+slug(g)+x;
+    const GET=(s,p)=>fetch(U+'/storage/v1/object/authenticated/'+p,{headers:hd(s),cache:'no-store'});
+    async function meta(s,g){
+      const r=await GET(s,P(s,g,'.json'));
+      if(r.ok)return r.json();
+      if(r.status===404||r.status===400){const t=await r.text().catch(()=>'');if(/not.?found/i.test(t))return null}
+      throw new Error('cloud '+r.status);
+    }
+    async function put(s,p,body,type){
+      const r=await fetch(U+'/storage/v1/object/'+p,{method:'POST',headers:Object.assign({'x-upsert':'true','content-type':type},hd(s)),body});
+      if(!r.ok)throw new Error('cloud upload '+r.status);
+    }
+    /* upload this game's saves. returns false when there is nothing to upload */
+    async function push(g,say){
+      if(!enabled()||!has(g))return false;
+      const s=await auth();if(!s)return false;
+      ls.set('nh_gd_'+g,'0');
+      try{
+        if(say)say('saving to cloud...');
+        let b=await backup(g),z=0;
+        if(window.CompressionStream){try{b=await new Response(b.stream().pipeThrough(new CompressionStream('gzip'))).blob();z=1}catch(e){}}
+        if(b.size>49e6)throw new Error('save too big for cloud ('+Math.round(b.size/1048576)+' MB)');
+        const t=Date.now();
+        await put(s,P(s,g,'.nhz'),b,'application/octet-stream');
+        await put(s,P(s,g,'.json'),JSON.stringify({v:1,t,z,s:b.size}),'application/json');
+        setRec(g,s.user.id,t);return true;
+      }catch(e){ls.set('nh_gd_'+g,'1');throw e}
+    }
+    /* download this game's cloud save if it is newer than what this device last synced. ask(msg) -> true/false when both sides changed */
+    async function pull(g,say,ask){
+      if(!enabled())return 0;
+      const s=await auth();if(!s)return 0;
+      const m=await meta(s,g);if(!m)return 0;
+      const rc=recs()[g],mine=!!rc&&rc.u===s.user.id;
+      if(mine&&rc.t>=m.t)return 0;
+      if(has(g)&&(!mine||ls.get('nh_gd_'+g)==='1')&&ask){
+        const ok=ask('Your account has a cloud save for "'+g+'" from '+new Date(m.t).toLocaleString()+'.\n\nOK = load the cloud save (replaces the save on this device)\nCancel = keep this device\'s save (it will replace the cloud one)');
+        if(!ok){ls.set('nh_gd_'+g,'1');return 0}
+      }
+      if(say)say('loading cloud save...');
+      const r=await GET(s,P(s,g,'.nhz'));
+      if(!r.ok||!r.body)throw new Error('cloud '+r.status);
+      let st=r.body;if(m.z)st=st.pipeThrough(new DecompressionStream('gzip'));
+      const o=gkAll(),x=o[g]||(o[g]={l:[],d:[]});
+      await restore({stream:()=>st},t=>{if(say)say(t)},null,(k,n)=>{if(x[k].indexOf(n)<0)x[k].push(n)});
+      ls.set('nh_gk',JSON.stringify(o));
+      setRec(g,s.user.id,m.t);ls.set('nh_gd_'+g,'0');return 1;
+    }
+    async function pushAll(say){
+      if(!enabled())throw new Error('turn cloud saves on first');
+      if(!signed())throw new Error('sign in on the friends tab first');
+      const gs=Object.keys(gkAll()).filter(has);let n=0,f=0;
+      for(let i=0;i<gs.length;i++){
+        if(say)say('saving '+gs[i]+' ('+(i+1)+'/'+gs.length+')...');
+        try{if(await push(gs[i]))n++;else f++}catch(e){f++}
+      }
+      return{n,f};
+    }
+    return{signed,enabled,push,pull,pushAll,has,dirty:g=>ls.get('nh_gd_'+g)==='1'};
+  })();
   function fmt(s){s=Math.round(s);if(s<60)return s+'s';const m=Math.round(s/60);return m<60?m+'m':Math.floor(m/60)+'h '+(m%60)+'m'}
 
   /* ---- radar: pinned messages floating on screen, synced across every tab (site + game tabs) via localStorage ---- */
@@ -1232,7 +1342,8 @@ function SHARED(){
     const url=p=>sb.storage.from('chat').getPublicUrl(p).data.publicUrl;
     const unreadAll=()=>{let n=0;for(const k in un)if(!(cp.m&&cp.m[k]))n+=un[k]||0;if(o.onunread)o.onunread(n)};
     const live=()=>root.offsetParent!==null&&!document.hidden&&document.hasFocus();
-    function game(){if(ls.get('nh_share')==='0')return null;if(o.game)return o.game;try{const p=JSON.parse(ls.get('nh_playing'));return p&&Date.now()-p.t<60000?p.g:null}catch(e){return null}}
+    function game(){const g=game0();return g&&secret(g)?null:g}
+    function game0(){if(ls.get('nh_share')==='0')return null;if(o.game)return o.game;try{const p=JSON.parse(ls.get('nh_playing'));return p&&Date.now()-p.t<60000?p.g:null}catch(e){return null}}
     function sdk(){return new Promise(res=>{
       if(sb)return res(1);
       const mk=()=>{try{sb=window.supabase.createClient(U,K,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});res(1)}catch(e){res(0)}};
@@ -1959,8 +2070,8 @@ function SHARED(){
         +(p.bio?'<h4>about</h4><div>'+E(p.bio)+'</div>':'')+'<h4>member since</h4><div>'+(p.created_at?new Date(p.created_at).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'-')+'</div><h4>recent activity</h4><div class="act s">loading...</div>'
         +'<div class="r" style="margin-top:14px;flex-wrap:wrap">'+(self?'<button class="b pr" data-a="ep">edit profile</button>':(f?'<button class="b pr" data-a="open" data-id="'+id+'">message</button><button class="b" data-a="nn" data-id="'+id+'">'+(nk[id]?'change':'set')+' nickname</button>':''))+'<button class="b" data-a="x">close</button></div>'
         +(f?cpRow(id)+'<div class="r"><button class="b dg" data-a="rm" data-id="'+id+'">remove friend</button></div>':''));
-      const r=await sb.from('activity').select('game,seconds,ended_at').eq('user_id',id).order('ended_at',{ascending:false}).limit(10),el=$('.act');
-      if(!el)return;const d=r.data||[];
+      const r=await sb.from('activity').select('game,seconds,ended_at').eq('user_id',id).order('ended_at',{ascending:false}).limit(40),el=$('.act');
+      if(!el)return;const d=(r.data||[]).filter(x=>!secret(x.game)).slice(0,10);
       el.innerHTML=r.error||!d.length?'no recent activity':d.map(x=>'<div class="ar"><b>'+E(x.game)+'</b><span>'+fmt(x.seconds)+'</span><span>'+ago(x.ended_at)+'</span></div>').join('');
     }
     function editProfile(){
@@ -2240,7 +2351,7 @@ function SHARED(){
     RD.onopen=(k,mid)=>{if(o.reveal)o.reveal();jump(k,mid)};
     return{start:begin,jump};
   }
-  return{ls,E,cloak,friends,saved,setTab,touch,log,pt,fmt,radar,wipe,perf,setPerf,pgGet,wipeSet,measure,backup,restore,dl};
+  return{ls,E,cloak,friends,saved,setTab,touch,log,pt,fmt,radar,wipe,perf,setPerf,pgGet,wipeSet,measure,backup,restore,dl,cloud};
 }
 
 /* Runs inside every game tab: floating menu with friends + tab cloak */
@@ -2269,7 +2380,7 @@ function BOOT_GAME(S,name){
   var c0=d.getElementById('c0'),c1=d.getElementById('c1'),tabs=p.querySelectorAll('[data-t]');
   S.cloak(c0,'New Tab');
   var c2=d.createElement('div');c2.hidden=true;
-  c2.innerHTML='<div class="s" style="margin:8px 0 10px">Game stuck or crashing? Reset its saved data (this deletes worlds and saves). Backup saves your data to a file and import brings it back. Your login and home settings are kept.</div><div class="r" style="flex-wrap:wrap"><button class="b" data-d="g">reset this game</button><button class="b" data-d="b">backup this game</button><button class="b" data-d="i">import data</button><input type="file" id="idf" accept=".nhsave,.ndjson,.json,text/plain" hidden></div><div class="s" id="dm" style="margin-top:8px"></div>';
+  c2.innerHTML='<div class="s" style="margin:8px 0 10px">Game stuck or crashing? Reset its saved data (this deletes worlds and saves). Backup saves your data to a file and import brings it back. When you are signed in, saves also sync to your account on their own. Your login and home settings are kept.</div><div class="r" style="flex-wrap:wrap"><button class="b" data-d="g">reset this game</button><button class="b" data-d="b">backup this game</button><button class="b" data-d="i">import data</button><button class="b" data-d="c">sync to cloud</button><input type="file" id="idf" accept=".nhsave,.ndjson,.json,text/plain" hidden></div><div class="s" id="dm" style="margin-top:8px"></div>';
   p.appendChild(c2);
   function doImport(file){
     var msg=d.getElementById('dm'),f=d.getElementById('g');if(!f)return;
@@ -2342,7 +2453,7 @@ function BOOT_GAME(S,name){
   }
   addEventListener('keydown',fwd,true);addEventListener('keyup',fwd,true);
   p.onclick=function(e){
-    var dd=e.target.dataset&&e.target.dataset.d;if(dd){if(dd==='b')doBackup();else if(dd==='i')d.getElementById('idf').click();else if(dd==='rl')rf();else doReset(dd);return}
+    var dd=e.target.dataset&&e.target.dataset.d;if(dd){if(dd==='b')doBackup();else if(dd==='i')d.getElementById('idf').click();else if(dd==='rl')rf();else if(dd==='c')cloudNow();else doReset(dd);return}
     var t=e.target.dataset&&e.target.dataset.t;if(t==null)return;
     if(t==='r'){rf();return}
     if(t==='2'){p.hidden=true;b.classList.remove('on');gfocus();return}
@@ -2350,6 +2461,23 @@ function BOOT_GAME(S,name){
     for(var i=0;i<tabs.length;i++){var x=tabs[i].dataset.t;if(x==='0'||x==='1'||x==='d'||x==='p')tabs[i].classList.toggle('on',x===t)}
     if(t==='0')fr.start();
   };
+  var cbz=0;
+  function csave(force,say){
+    if(cbz||!S.cloud.signed()||!S.cloud.enabled())return Promise.resolve(false);
+    var w0=null;try{w0=d.getElementById('g').contentWindow}catch(e){}
+    if(!force&&!S.cloud.dirty(name)&&!(w0&&w0.__nhd))return Promise.resolve(false);
+    cbz=1;try{if(w0)w0.__nhd=0}catch(e){}
+    return S.cloud.push(name,say).then(function(ok){cbz=0;return ok},function(e){cbz=0;try{if(w0)w0.__nhd=1}catch(x){}if(say)say('cloud save failed: '+(e&&e.message||e));return false});
+  }
+  function cloudNow(){
+    var msg=d.getElementById('dm');
+    if(!S.cloud.signed()){msg.textContent='sign in on the friends tab first';return}
+    if(!S.cloud.enabled()){msg.textContent='cloud saves are off in home settings';return}
+    msg.textContent='working...';
+    csave(true,function(t){msg.textContent=t}).then(function(ok){if(ok)msg.textContent='saved to cloud';else if(!/failed/.test(msg.textContent))msg.textContent='nothing to save yet, play a bit first'});
+  }
+  d.addEventListener('visibilitychange',function(){if(d.hidden)csave()});
+  setInterval(function(){if(!d.hidden)csave()},300000);
   function ping(){S.ls.set('nh_playing',JSON.stringify({g:name,t:Date.now()}))}
   ping();setInterval(ping,20000);
   function rf(){var f=d.getElementById('g');if(!f||(!f.getAttribute('srcdoc')&&!f.getAttribute('src')))return;var s=d.getElementById('s');if(s)s.remove();var n=f.cloneNode(false);f.parentNode.replaceChild(n,f);n.addEventListener('load',gfocus)}
@@ -2357,11 +2485,12 @@ function BOOT_GAME(S,name){
   function tg(){var t=S.ls.get('nh_t')||'New Tab';if(d.title!==t)tl()}
   addEventListener('beforeunload',function(e){e.preventDefault();e.returnValue='';if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;setTimeout(function(){rf();tl()},0);[60,200,500,1200,2500].forEach(function(ms){setTimeout(tg,ms)})});
   setInterval(tg,500);addEventListener('focus',tg);
-  addEventListener('pagehide',function(){S.ls.set('nh_playing','');S.log(name,Math.round((Date.now()-t0)/1000))});
+  addEventListener('pagehide',function(){csave();S.ls.set('nh_playing','');S.log(name,Math.round((Date.now()-t0)/1000))});
   if(S.ls.get('nh_fr')==='1')fr.start();
 }
 
 const S=SHARED(),$=s=>document.querySelector(s),ls=S.ls,E=S.E;
+ls.set('nh_sec',JSON.stringify(SECRET.map(g=>g.n)));
 {const st=document.createElement('style');st.textContent=UI_CSS+FR_CSS;document.head.appendChild(st)}
 /* runs first inside every game: srcdoc pages have document.URL = "about:srcdoc", which breaks new URL(rel, document.URL) (Unity loaders etc.) */
 const SHIM='<scr'+'ipt>(function(){try{var U=window.URL;'
@@ -2374,10 +2503,10 @@ const SHIM='<scr'+'ipt>(function(){try{var U=window.URL;'
   +'}catch(e){}})();</scr'+'ipt>';
 /* injected into every game: remembers which localStorage keys / IndexedDB names each game writes, so its data can be reset on its own */
 function TRKF(G){try{
-  var K='nh_gk',seen={},raw=Storage.prototype.setItem,get=Storage.prototype.getItem;
+  var K='nh_gk',seen={},raw=Storage.prototype.setItem,get=Storage.prototype.getItem;var dirty=function(){if(window.__nhd)return;window.__nhd=1;try{raw.call(localStorage,'nh_gd_'+G,'1')}catch(e){}};
   var rec=function(t,n){var x=t+n;if(seen[x])return;seen[x]=1;try{var m=JSON.parse(get.call(localStorage,K)||'{}'),o=m[G]||(m[G]={l:[],d:[]});if(o[t].indexOf(n)<0){o[t].push(n);raw.call(localStorage,K,JSON.stringify(m))}}catch(e){}};
-  Storage.prototype.setItem=function(k){try{if(this===localStorage&&!/^(nh_|sb-)/.test(k))rec('l',String(k))}catch(e){}return raw.apply(this,arguments)};
-  if(window.IDBFactory){var io=IDBFactory.prototype.open;IDBFactory.prototype.open=function(n){try{if(n!=null)rec('d',String(n))}catch(e){}return io.apply(this,arguments)}}
+  Storage.prototype.setItem=function(k){try{if(this===localStorage&&!/^(nh_|sb-)/.test(k)){rec('l',String(k));dirty()}}catch(e){}return raw.apply(this,arguments)};var rm=Storage.prototype.removeItem;Storage.prototype.removeItem=function(k){try{if(this===localStorage&&!/^(nh_|sb-)/.test(k))dirty()}catch(e){}return rm.apply(this,arguments)};
+  if(window.IDBFactory){var io=IDBFactory.prototype.open;IDBFactory.prototype.open=function(n){try{if(n!=null)rec('d',String(n))}catch(e){}return io.apply(this,arguments)}};try{['put','add','delete','clear'].forEach(function(m){var o=IDBObjectStore.prototype[m];if(o)IDBObjectStore.prototype[m]=function(){dirty();return o.apply(this,arguments)}});['update','delete'].forEach(function(m){var o=IDBCursor.prototype[m];if(o)IDBCursor.prototype[m]=function(){dirty();return o.apply(this,arguments)}})}catch(e){}
 }catch(e){}}
 const TRK=n=>'<scr'+'ipt>('+TRKF.toString()+')('+JSON.stringify(String(n)).replace(/</g,'\\u003c')+');</scr'+'ipt>';
 /* injected into every game: resolution scale (devicePixelRatio) + fps cap (requestAnimationFrame). values live in window.__nhp so the game tab menu can change them live */
@@ -2400,7 +2529,8 @@ function PERFF(P){try{
     }}catch(e){}});
   var raf=window.requestAnimationFrame.bind(window),caf=window.cancelAnimationFrame.bind(window),ids={},n=0,gt=-1,ok=true,nx=0;
   var gate=function(t){if(t!==gt){gt=t;var f=+P.f||0;if(!f){ok=true;nx=0}else{ok=t>=nx-3;if(ok)nx=Math.max((nx||t)+1000/f,t+500/f)}}return ok};
-  window.requestAnimationFrame=function(cb){var my=++n;var go=function(){ids[my]=raf(function(t){if(!gate(t)){go();return}delete ids[my];cb(t)})};go();return my};
+  var lt=0,off=0,adj=function(t){if(!(+P.k))return t;if(lt&&t-lt>120)off+=t-lt-40;lt=t;return t-off};
+  window.requestAnimationFrame=function(cb){var my=++n;var go=function(){ids[my]=raf(function(t){if(!gate(t)){go();return}delete ids[my];cb(adj(t))})};go();return my};
   window.cancelAnimationFrame=function(i){if(ids[i]!=null){caf(ids[i]);delete ids[i]}else caf(i)};
   var patch=function(C){if(!C||!C.prototype||!C.prototype.getContext)return;var gc=C.prototype.getContext;C.prototype.getContext=function(t,o){try{if(typeof t==='string'&&/^(webgl2?|experimental-webgl)$/.test(t)){o=Object.assign({},o||{});if(+P.g)o.powerPreference='high-performance';if(+P.a)o.antialias=false}}catch(e){}return gc.call(this,t,o)}};
   patch(window.HTMLCanvasElement);patch(window.OffscreenCanvas);
@@ -2443,7 +2573,7 @@ const GC={
 /* started when a game page opens, so Launch is already warm */
 const PRE={n:'',p:null,ac:null,used:0};
 function preload(g){
-  if(!g.r||GC.has(g.u)||PRE.n===g.n)return;
+  if(!g.r||!g.u||GC.has(g.u)||PRE.n===g.n)return;
   if(PRE.ac)PRE.ac.abort();
   const ac=new AbortController(),ctl={ac,paused:false},us=urls(g.u);
   const at=i=>grab(us[i],ctl,()=>{}).then(h=>({h,base:us[i].replace(/[?#].*$/,'').replace(/[^\/]*$/,'')}),e=>{if(ac.signal.aborted||i+1>=us.length)throw e;return at(i+1)});
@@ -2462,7 +2592,7 @@ function shell(name){
     +'html,body{margin:0;height:100%;background:#000;overflow:hidden}#g{position:absolute;inset:0;width:100%;height:100%;border:0}'
     +'#g:fullscreen{transform:none!important;width:100%!important;height:100%!important}'
     +'#s{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#8b90ad;font:14px system-ui,sans-serif;z-index:1;pointer-events:none}'
-    +'#m{position:fixed;top:6px;left:0;z-index:9;opacity:.35;background:#14162e;border:1px solid #3a3f66;border-radius:6px;width:34px;height:34px;padding:0;cursor:grab;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none}#m:hover,#m.on{opacity:1}#m:active{cursor:grabbing}#mbd{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#e5484d;color:#fff;font:700 10px/16px Arial,sans-serif;text-align:center;font-style:normal;box-sizing:border-box}'
+    +'#m{position:fixed;top:6px;left:0;z-index:9;background:#14162e59;border:1px solid #3a3f6659;border-radius:6px;width:34px;height:34px;padding:0;cursor:grab;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none}#m svg *{stroke:#fff8}#m:hover,#m.on{background:#14162e;border-color:#3a3f66}#m:hover svg *,#m.on svg *{stroke:#fff}#m:active{cursor:grabbing}#mbd{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#e5484d;color:#fff;font:700 10px/16px Arial,sans-serif;text-align:center;font-style:normal;box-sizing:border-box}'
     +'#p{position:fixed;left:0;top:0;width:460px;height:460px;max-width:calc(100vw - 8px);max-height:calc(100vh - 8px);box-sizing:border-box;background:#14162e;border:1px solid #3a3f66;border-radius:8px;box-shadow:0 12px 40px #000a;z-index:10;padding:12px;overflow:auto;--fh:370px;--a:'+E(ls.get('nh_ac')||'#7c6dfa')+'}#p[hidden]{display:none}[hidden]{display:none!important}'
     +'#tz{position:fixed;top:44px;right:8px;z-index:11;background:#14162e;color:#fff;border:1px solid #3a3f66;border-radius:10px;padding:8px 12px;max-width:260px;font:13px system-ui,sans-serif}#tz[hidden]{display:none}'
     +UI_CSS+FR_CSS+'</style></head><body><iframe id="g" allow="'+ALLOW+'"></iframe><div id="s">starting...</div>'
@@ -2511,6 +2641,7 @@ function openGame(g,hook){
   if(!g.r){f.src=g.u;if(s)s.remove();H.prog('');H.done();return}
   say('starting...');
   const us=urls(g.u);
+  const cp=S.cloud.signed()&&S.cloud.enabled()?S.cloud.pull(g.n,say,m=>{try{return w.confirm(m)}catch(e){return true}}).catch(()=>0):Promise.resolve(0);
   const at=i=>{
     const u=us[i],base=u.replace(/[?#].*$/,'').replace(/[^\/]*$/,'');
     return grab(u,ctl,(n,t)=>say(ctl.paused?'paused':'downloading '+(t&&n<=t?Math.round(n/t*100)+'%':mb(n)))).then(h=>({h,base}),e=>{
@@ -2518,7 +2649,8 @@ function openGame(g,hook){
       say('mirror '+(i+1)+' failed, trying '+(i+2)+'/'+us.length+'...');return at(i+1);
     });
   };
-  const launch=({h,base})=>{
+  const launch=x=>cp.then(()=>launch1(x));
+  const launch1=({h,base})=>{
     if(ctl.ac.signal.aborted)return;
     say('launching...');
     f.onload=()=>{try{s&&s.remove()}catch(e){}};
@@ -2579,6 +2711,7 @@ function ftStop(){clearInterval(ftT);ftT=null}
 function ftStart(){ftStop();if(ftN>1)ftT=setInterval(()=>{if(!document.hidden)ftGo((ftI+1)%ftN)},6000)}
 const byName=n=>GAMES.find(g=>g.n===n);
 function play(g,btn,out){
+  if(!g.u){const t='no url set yet';if(out)out.textContent=t;else if(btn){const l=btn.textContent;btn.textContent=t;setTimeout(()=>{btn.textContent=l},2000)}return}
   const lab=btn?btn.textContent:'';if(btn)btn.disabled=true;
   const end=()=>{if(btn){btn.disabled=false;btn.textContent=lab}if(out)out.textContent=''};
   const c=openGame(g,{prog:t=>{if(btn&&t)btn.textContent=t;if(out)out.textContent=t||''},done:()=>setTimeout(end,1500),fail:()=>setTimeout(end,2500)});
@@ -2600,11 +2733,15 @@ function detail(g){
 }
 function back(){if(!PRE.used&&PRE.ac){PRE.ac.abort();PRE.n='';PRE.p=null}$('#gd').hidden=true;$('#gl').hidden=false;cur=null;ftDraw();ftStart();const y=gsy;scrollTo(0,y);requestAnimationFrame(()=>{scrollTo(0,y);setTimeout(()=>scrollTo(0,y),120)})}
 $('#gr').innerHTML=GAMES.map((g,i)=>'<div class="t" data-i="'+i+'"><div class="im"><img loading="lazy" decoding="async" src="'+E(g.g)+'" alt=""></div><div class="n">'+E(g.n)+'</div></div>').join('');
+$('#gr').insertAdjacentHTML('beforeend',SECRET.map((g,i)=>'<div class="t" data-s="'+i+'" hidden><div class="im"><img loading="lazy" decoding="async" src="'+E(g.g)+'" alt=""></div><div class="n">'+E(g.n)+'</div></div>').join(''));
 $('#cnt').textContent=GAMES.length+' games';
-$('#gr').onclick=e=>{const t=e.target.closest('.t');if(t)detail(GAMES[t.dataset.i])};
+$('#gr').onclick=e=>{const t=e.target.closest('.t');if(!t)return;detail(t.dataset.s!=null?SECRET[+t.dataset.s]:GAMES[t.dataset.i])};
 $('#q').oninput=e=>{
-  const v=e.target.value.trim().toLowerCase(),t=$('#gr').children;
-  for(let i=0;i<t.length;i++)t[i].hidden=!!v&&GAMES[i].n.toLowerCase().indexOf(v)<0;
+  const v=e.target.value.trim().toLowerCase(),t=$('#gr').children,n=GAMES.length;
+  for(let i=0;i<t.length;i++){
+    if(i<n)t[i].hidden=!!v&&GAMES[i].n.toLowerCase().indexOf(v)<0;
+    else t[i].hidden=!SECRET[i-n]||v!==SECRET[i-n].w;
+  }
 };
 $('#ft').onclick=e=>{
   const dot=e.target.closest('.fd i');if(dot){ftGo(+dot.dataset.i);ftStart();return}
@@ -2684,6 +2821,7 @@ function show(s){
 }
 $('#n').onclick=e=>{
   const a=e.target.closest('a');if(!a)return;
+  if(a.id==='en'){play(ENT);return}
   if(a.id==='px'){if(ls.get('nh_pw')==='1')window.open(PROXY,'_blank','noopener');else popup('warn','proxy warning','<p>'+E('the proxy cannot run in about:blank, this means goguardian and other filtering extensions will be able to view it')+'</p>',()=>{ls.set('nh_pw','1');window.open(PROXY,'_blank','noopener')},'cancel')}else show(a.dataset.s);
 };
 
@@ -2759,15 +2897,19 @@ async function stSync(){
 }
 function pfSync(){
   const p=S.perf(),t=GC.total();
-  $('#pfs').value=String(p.s);$('#pff').value=String(p.f);$('#pfc').checked=!!p.c;$('#pfh').checked=!!p.h;$('#pft').value=String(p.t);$('#pfg').checked=!!p.g;$('#pfa').checked=!!p.a;
+  $('#pfs').value=String(p.s);$('#pff').value=String(p.f);$('#pfc').checked=!!p.c;$('#pfh').checked=!!p.h;$('#pfk').checked=!!p.k;$('#pft').value=String(p.t);$('#pfg').checked=!!p.g;$('#pfa').checked=!!p.a;
   $('#gct').textContent='saved games: '+t.n+(t.n?' ('+mb(t.s)+')':'');
-  stSync();
+  stSync();csSync();
 }
 $('#pfs').onchange=e=>S.setPerf('s',+e.target.value);
 $('#pff').onchange=e=>S.setPerf('f',+e.target.value);
 $('#pfc').onchange=e=>S.setPerf('c',e.target.checked?1:0);
 $('#gcc').onclick=async()=>{await GC.clear();pfSync()};
 $('#pfh').onchange=e=>S.setPerf('h',e.target.checked?1:0);
+$('#pfk').onchange=e=>S.setPerf('k',e.target.checked?1:0);
+function csSync(){const t=$('#css');if(!t)return;$('#csc').checked=S.cloud.enabled();t.textContent=S.cloud.signed()?'Signed in. Saves upload when you switch away from a game tab (and every 5 minutes while playing if something changed) and load when you launch on another device. Saves over about 49 MB will not upload.':'Sign in on the friends tab to use this.'}
+$('#csc').onchange=e=>{ls.set('nh_cloud',e.target.checked?'1':'0');csSync()};
+$('#csn').onclick=async()=>{const b=$('#csn'),t=$('#css');b.disabled=true;try{const r=await S.cloud.pushAll(x=>{t.textContent=x});t.textContent='synced '+r.n+' game'+(r.n===1?'':'s')+(r.f?', '+r.f+' skipped or failed':'')}catch(e){t.textContent='sync failed: '+(e&&e.message||e)}b.disabled=false};
 $('#pft').onchange=e=>S.setPerf('t',+e.target.value);
 $('#pfg').onchange=e=>S.setPerf('g',e.target.checked?1:0);
 $('#pfa').onchange=e=>S.setPerf('a',e.target.checked?1:0);
