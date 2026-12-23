@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Angry Birds Go!</title>
+<style>html,body{margin:0;height:100%;background:#111;color:#ddd;font:14px system-ui,sans-serif}body{display:flex;align-items:center;justify-content:center;text-align:center}</style></head>
+<body><div id="m">downloading...</div>
+<script>
+(async()=>{
+  /* folder holding the parts. change if yours differs */
+  const BASE='https://raw.githubusercontent.com/riaannn/NovOS/refs/heads/main/abgo/',PARTS=10,VER='abgo-v1';
+  const m=document.getElementById('m');
+  try{
+    const cache=await caches.open(VER).catch(()=>null);
+    let done=0;const show=()=>m.textContent='downloading... '+done+' / '+PARTS;show();
+    const parts=await Promise.all(Array.from({length:PARTS},async(_,i)=>{
+      const u=BASE+'abgo.part'+String(i).padStart(2,'0');
+      let r=cache&&await cache.match(u).catch(()=>null);
+      if(!r){r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status+' for '+u);if(cache)cache.put(u,r.clone()).catch(()=>{})}
+      const b=await r.blob();done++;show();return b;
+    }));
+    m.textContent='starting...';
+    const buf=await new Blob(parts).arrayBuffer();
+    /* game file is windows-1252: decoding as utf-8 would corrupt its embedded data */
+    const html=new TextDecoder('windows-1252').decode(buf);
+    document.open();document.write(html);document.close();
+  }catch(e){m.textContent='failed: '+e.message}
+})();
+</script></body></html>
