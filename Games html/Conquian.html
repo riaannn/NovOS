@@ -188,6 +188,21 @@ button,input{font-family:inherit}
   .piles{gap:18px}
   .mode-label{display:none}
 }
+
+.coach{max-width:680px;width:100%;background:rgba(5,36,24,.96);border:1px solid var(--gold);padding:12px 16px;text-align:left}
+.coach .cl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.coach .ct{font-family:Georgia,serif;font-size:17px;font-weight:700;margin-top:3px}
+.coach .cx{margin:6px 0 10px;line-height:1.6;font-size:14px;color:#e4efe8}
+.coach .cx ul{margin:6px 0 0;padding-left:20px}
+.coach .cb{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.coach .cp{height:3px;background:rgba(255,255,255,.12);margin-top:10px}
+.coach .cp i{display:block;height:100%;background:var(--gold)}
+.hl{outline:3px solid #f5c542;outline-offset:2px}
+.card.hl{z-index:2}
+.btn.hl{outline-offset:3px}
+.cc{display:inline-flex;align-items:center;gap:2px;background:#fff;color:#1d1d20;padding:0 5px;font-weight:700;font-family:Georgia,serif;border-radius:3px;line-height:1.5}
+.cc.r{color:#d4352a}
+.cc svg{width:11px;height:11px;display:block}
 </style>
 </head>
 <body>
@@ -979,7 +994,7 @@ function startAI(){
 }
 function leaveGame(notify){
   if (notify && S.session) netSend(S.session.peerId, {app: 'conquian', kind: 'leave', gameId: S.session.gameId});
-  S.aiToken++;
+  S.aiToken++; S.tut = null;
   S.mode = 'menu'; S.game = null; S.view = null; S.session = null; S.sel.clear(); S.stale = false;
   showMenu();
 }
@@ -994,6 +1009,7 @@ function dealNext(){
 
 /* ------------------------------ Actions ------------------------------ */
 function act(a){
+  if (S.mode === 'tutorial'){ tutAct(a); return; }
   if (S.mode === 'guest'){
     netSend(S.session.peerId, {app: 'conquian', kind: 'action', gameId: S.session.gameId, action: a});
     return;
@@ -1056,6 +1072,7 @@ function sortHand(ids){
 function updateHeader(){
   let t = '';
   if (S.mode === 'ai') t = 'Single player';
+  else if (S.mode === 'tutorial') t = 'Tutorial';
   else if ((S.mode === 'host' || S.mode === 'guest') && S.session) t = 'Online with ' + S.session.peerName + (S.stale ? ' (connection lost)' : '');
   $('#modeLabel').textContent = t;
   $('#btnMenu').style.display = S.mode === 'menu' ? 'none' : '';
@@ -1145,7 +1162,8 @@ function renderTable(){
   let btns = '';
   const sel = [...S.sel];
   if (over){
-    btns += S.mode !== 'guest'
+    btns += S.mode === 'tutorial' ? ''
+      : S.mode !== 'guest'
       ? '<button class="btn primary" data-btn="deal">Deal Next Hand</button>'
       : '<span class="hint">Waiting for the host to deal the next hand.</span>';
   } else if (drawing){
@@ -1185,7 +1203,7 @@ function renderTable(){
             playHTML +
             '<div class="slot"><div class="slot-label">Discard</div>' + discHTML + '</div>' +
           '</div>' +
-          '<div class="status' + (st.win ? ' win' : '') + '">' + esc(st.t) + '</div>' +
+          (S.mode === 'tutorial' ? coachHTML() : '<div class="status' + (st.win ? ' win' : '') + '">' + esc(st.t) + '</div>') +
         '</div>' +
         '<div class="zone me">' +
           '<div class="melds">' + meldsHTML(v.me.melds, true, playing) + '</div>' +
@@ -1208,6 +1226,7 @@ function renderTable(){
     '</div>';
   const lg = root.querySelector('.log');
   if (lg) lg.scrollTop = lg.scrollHeight;
+  if (S.mode === 'tutorial') tutHighlight();
 }
 
 /* ------------------------------ Menu ------------------------------ */
@@ -1227,6 +1246,7 @@ function refreshFriends(){
   const el = $('#friends');
   if (el) el.innerHTML = friendsHTML();
 }
+function tutDone(){ try { return localStorage.getItem('cq_tut_done') === '1'; } catch (e) { return false; } }
 function showMenu(){
   updateHeader();
   let conn;
@@ -1243,7 +1263,9 @@ function showMenu(){
       '<h1>Conquian</h1>' +
       '<div class="suits">' + suits + '</div>' +
       '<p class="sub">Two-player Mexican rummy played with a 40-card deck.<br>Form sets and runs to meld all ten cards.</p>' +
-      '<button class="btn primary big" data-btn="play-ai">Play Against Computer</button>' +
+      (tutDone() ? '' : '<p class="conn" style="text-align:center;margin:0 0 10px">New to Conquian? Start with the tutorial.</p>') +
+      '<button class="btn ' + (tutDone() ? '' : 'primary ') + 'big" data-btn="tutorial" style="margin-bottom:10px">Learn to Play (Tutorial)</button>' +
+      '<button class="btn ' + (tutDone() ? 'primary ' : '') + 'big" data-btn="play-ai">Play Against Computer</button>' +
       '<h2>Play a Friend</h2>' +
       '<div class="conn">' + conn + '</div>' +
       nameField +
@@ -1270,8 +1292,142 @@ function showRules(){
       '<li>Finish by discarding one unmelded card from your hand.</li></ul>' +
       '<p><b>Winning.</b> The first player to have all ten cards in melds (nine held plus the card played) wins the hand. If the stock runs out and the last discard cannot be used, the hand is a draw.</p>' +
       '<p><b>Controls.</b> Click cards to select them. Press Meld Selected to form a new meld, or click one of your melds to add the selected cards to it.</p>',
-    buttons: [{label: 'Close', primary: true}]
+    buttons: (S.mode === 'menu' ? [{label: 'Play Tutorial', onClick: startTutorial}] : []).concat([{label: 'Close', primary: true}])
   });
+}
+
+/* ------------------------------ Tutorial ------------------------------ */
+const cc = id => '<span class="cc' + (isRed(suitOf(id)) ? ' r' : '') + '">' + RANKS[rankOf(id)] +
+  '<svg viewBox="0 0 100 100" fill="currentColor"><use href="#su-' + suitOf(id) + '"/></svg></span>';
+const sameSet = (a, b) => Array.isArray(a) && a.length === b.length && b.every(x => a.includes(x));
+
+/* The tutorial plays one scripted hand through the real game engine. */
+function tutGame(){
+  const mine = [6, 36, 12, 13, 15, 29, 30, 31, 7];       // 7S 7C 3H 4H 6H KD AC 2C JS
+  const cpu = [0, 1, 2, 8, 9, 10, 17, 25, 38];
+  const top = [32, 22, 14, 16];                          // drawn from the end: 7H, 5H, 3D, 3C
+  const rest = [];
+  for (let i = 0; i < 40; i++) if (!mine.includes(i) && !cpu.includes(i) && !top.includes(i)) rest.push(i);
+  const g = {
+    names: ['You', 'Computer'],
+    players: [{hand: mine.slice(), melds: []}, {hand: cpu.slice(), melds: []}],
+    stock: rest.concat(top), discard: [], turn: 0, starter: 0, phase: 'draw',
+    pending: null, winner: null, scores: [0, 0], round: 1, log: []
+  };
+  log(g, -1, 'Tutorial hand begins.');
+  return g;
+}
+const TUT = [
+  {k: 'info', L: 1, title: 'The goal',
+   t: () => 'Conquian is a rummy game for two players. You hold 9 cards. You win by getting <b>all 10 cards</b> (your 9 plus the card you play) into <b>melds</b>. This lesson plays one real hand with you. Press Next.'},
+  {k: 'info', L: 1, title: 'What is a meld?', hl: {cards: [6, 36, 12, 13]},
+   t: () => '<ul><li>A <b>set</b> is 3 or 4 cards of the same rank in different suits, like three Sevens.</li>' +
+     '<li>A <b>run</b> is 3 or more cards in a row of the same suit, like 3, 4, 5 of Hearts. The order is A 2 3 4 5 6 7 J Q K, so the Jack comes right after the Seven.</li></ul>' +
+     '<p style="margin:8px 0 0">Look at your hand: you hold ' + cc(6) + ' ' + cc(36) + ' (a pair of Sevens) and ' + cc(12) + ' ' + cc(13) + ' (two Hearts in a row). Press Next.</p>'},
+  {k: 'act', L: 2, title: 'Draw a card', hl: {stock: 1, btn: 'draw'},
+   t: () => 'Every turn starts with a draw. Click the <b>Stock</b> pile (or the Draw from Stock button) to take the top card.',
+   exp: a => a.type === 'drawStock', hint: 'Click the highlighted Stock pile or the Draw from Stock button.'},
+  {k: 'act', L: 2, title: 'Make a set', hl: {pending: 1, cards: [6, 36], btn: 'meld'},
+   t: () => 'You drew the ' + cc(16) + '. You already hold ' + cc(6) + ' and ' + cc(36) + ', so together they make a set of three Sevens.<br><br>' +
+     '<b>Rule:</b> every meld must include the card you just drew (or took). Click the drawn card in the middle, then click ' + cc(6) + ' and ' + cc(36) + ' in your hand. They lift up. Then press <b>Meld Selected</b>.',
+   exp: a => a.type === 'meld' && sameSet(a.cards, [16, 6, 36]),
+   hint: 'Select the drawn Seven of Hearts, plus the Seven of Spades and Seven of Clubs from your hand, then press Meld Selected.'},
+  {k: 'act', L: 2, title: 'End your turn with a discard', hl: {cards: [29], btn: 'discard'},
+   t: () => 'Your set is on the table. Every turn ends by discarding one card you do not need. The ' + cc(29) + ' fits nothing. Click it to select it, then press <b>Discard Selected</b>.',
+   exp: a => a.type === 'discard' && a.card === 29, hint: 'For this lesson, discard the highlighted King of Diamonds.'},
+  {k: 'cpu', L: 3, title: "Computer's turn", t: () => 'The Computer is taking its turn...',
+   run: [{type: 'drawStock'}, {type: 'discardPending'}]},
+  {k: 'act', L: 3, title: 'Take the discard', hl: {take: 1, btn: 'take'},
+   t: () => 'The Computer drew a card it could not use and discarded the ' + cc(14) + '. You may take your opponent\'s last discard, but <b>only if you can use it in a meld right away</b>. You hold ' + cc(12) + ' and ' + cc(13) + ', so the ' + cc(14) + ' makes a run: 3, 4, 5 of Hearts.<br><br>' +
+     'Click the <b>Discard</b> pile (or Take Discard). If a discard does not help, you simply draw from the stock instead.',
+   exp: a => a.type === 'takeDiscard', hint: 'Click the highlighted Discard pile or the Take Discard button.'},
+  {k: 'act', L: 3, title: 'Make a run', hl: {pending: 1, cards: [12, 13], btn: 'meld'},
+   t: () => 'Select the ' + cc(14) + ' in the middle, then ' + cc(12) + ' and ' + cc(13) + ' from your hand. Press <b>Meld Selected</b>.',
+   exp: a => a.type === 'meld' && sameSet(a.cards, [14, 12, 13]), hint: 'Select the 5, 3 and 4 of Hearts, then press Meld Selected.'},
+  {k: 'act', L: 4, title: 'Add to a meld', hl: {cards: [15], meld: 1},
+   t: () => 'You can also add cards to melds you already have. Your ' + cc(15) + ' continues the run. Select it, then <b>click your run of Hearts</b> on the table.',
+   exp: a => a.type === 'extend' && a.meld === 1 && sameSet(a.cards, [15]), hint: 'Select the 6 of Hearts, then click your run of Hearts on the table.'},
+  {k: 'act', L: 4, title: 'Discard again', hl: {cards: [7], btn: 'discard'},
+   t: () => 'No more melds this turn, so discard. The ' + cc(7) + ' is no use to you. Select it and press <b>Discard Selected</b>.',
+   exp: a => a.type === 'discard' && a.card === 7, hint: 'Discard the highlighted Jack of Spades.'},
+  {k: 'cpu', L: 5, title: "Computer's turn", t: () => 'The Computer is taking its turn...',
+   run: [{type: 'drawStock'}, {type: 'discardPending'}]},
+  {k: 'act', L: 5, title: 'Going for the win', hl: {stock: 1, btn: 'draw'},
+   t: () => 'You have 7 cards melded and 2 in hand: ' + cc(30) + ' and ' + cc(31) + '. They need the ' + cc(32) + ' to make a run. Draw from the stock and see what you get.<br><br>' +
+     '<b>Tip:</b> if you ever draw a card you cannot use, press <b>Discard Drawn Card</b> to end your turn.',
+   exp: a => a.type === 'drawStock', hint: 'Draw from the stock.'},
+  {k: 'act', L: 5, title: 'Win the hand', hl: {pending: 1, cards: [30, 31], btn: 'meld'},
+   t: () => 'The ' + cc(32) + '! Select it, then ' + cc(30) + ' and ' + cc(31) + ', and press <b>Meld Selected</b>. That puts all 10 cards into melds.',
+   exp: a => a.type === 'meld' && sameSet(a.cards, [32, 30, 31]), hint: 'Select the 3 of Clubs, the Ace of Clubs and the 2 of Clubs, then press Meld Selected.'},
+  {k: 'end', L: 5, title: 'You won the hand!',
+   t: () => 'That is the whole game. To remember:<ul>' +
+     '<li>Draw from the stock, or take the opponent\'s discard if it makes a meld.</li>' +
+     '<li>Every meld must use the card you just drew or took.</li>' +
+     '<li>You can add cards to your own melds, and make extra melds from your hand once your drawn card is used.</li>' +
+     '<li>End every turn with a discard. Get all 10 cards melded to win.</li></ul>'}
+];
+const TUT_LESSONS = 5;
+function startTutorial(){
+  S.mode = 'tutorial'; S.session = null; S.aiToken++;
+  S.game = tutGame(); S.sel.clear(); S.tut = {step: 0, tok: 0};
+  render();
+}
+function coachHTML(){
+  const T = S.tut, st = TUT[T.step];
+  if (!st) return '';
+  let btns = '';
+  if (st.k === 'info') btns += '<button class="btn primary" data-btn="tut-next">Next</button>';
+  if (st.k === 'end'){
+    btns += '<button class="btn primary" data-btn="play-ai">Play Against Computer</button>' +
+            '<button class="btn" data-btn="tut-replay">Replay Tutorial</button>' +
+            '<button class="btn ghost" data-btn="tut-menu">Main Menu</button>';
+  } else {
+    btns += '<button class="btn ghost" data-btn="tut-menu">Skip Tutorial</button>';
+  }
+  return '<div class="coach"><div class="cl">Tutorial &middot; Lesson ' + st.L + ' of ' + TUT_LESSONS + '</div>' +
+    '<div class="ct">' + st.title + '</div><div class="cx">' + st.t() + '</div>' +
+    '<div class="cb">' + btns + '</div>' +
+    '<div class="cp"><i style="width:' + Math.round(100 * T.step / (TUT.length - 1)) + '%"></i></div></div>';
+}
+function tutHighlight(){
+  const T = S.tut, st = T && TUT[T.step];
+  if (!st || !st.hl) return;
+  const r = $('#screen'), hl = st.hl, mark = sel => { const e = r.querySelector(sel); if (e) e.classList.add('hl'); };
+  (hl.cards || []).forEach(id => mark('[data-card="' + id + '"]'));
+  if (hl.pending) mark('[data-pending]');
+  if (hl.stock) mark('[data-act="draw"]');
+  if (hl.take) mark('[data-act="take"]');
+  if (hl.btn) mark('[data-btn="' + hl.btn + '"]');
+  if (hl.meld !== undefined) mark('[data-meld="' + hl.meld + '"]');
+}
+function tutAct(a){
+  const st = TUT[S.tut.step];
+  if (!st || st.k !== 'act'){ toast(st && st.k === 'info' ? 'Press Next to continue.' : 'Please wait for the Computer.'); return; }
+  if (!st.exp(a)){ toast(st.hint || 'Follow the highlighted step.'); return; }
+  const r = apply(S.game, 0, a);
+  if (!r.ok){ toast(r.error); return; }
+  tutAdvance();
+}
+function tutAdvance(){
+  S.tut.step++;
+  S.sel.clear();
+  const st = TUT[S.tut.step];
+  if (st && st.k === 'end'){ try { localStorage.setItem('cq_tut_done', '1'); } catch (e) {} }
+  render();
+  if (st && st.k === 'cpu') tutCpu(st);
+}
+async function tutCpu(st){
+  const g = S.game, tok = ++S.tut.tok;
+  const ok = () => S.mode === 'tutorial' && S.game === g && S.tut.tok === tok;
+  await sleep(1000); if (!ok()) return;
+  for (const a of st.run){
+    const r = apply(g, 1, a);
+    render();
+    if (!r.ok){ console.error(r.error); return; }
+    await sleep(1200); if (!ok()) return;
+  }
+  S.tut.step++;
+  render();
 }
 
 /* ------------------------------ Events ------------------------------ */
@@ -1283,6 +1439,9 @@ function onBtn(name){
   const v = S.view;
   switch (name){
     case 'play-ai': return startAI();
+    case 'tutorial': case 'tut-replay': return startTutorial();
+    case 'tut-next': S.tut.step++; return render();
+    case 'tut-menu': return leaveGame(false);
     case 'draw': return act({type: 'drawStock'});
     case 'take': return act({type: 'takeDiscard'});
     case 'meld': {
