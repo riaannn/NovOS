@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>House of Hazards</title>
+<style>
+  html, body, #gameContainer {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #050505;
+    overflow: hidden;
+  }
+  canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    outline: none;
+  }
+  #status {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    z-index: 20;
+    max-width: 90vw;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(5, 5, 5, 0.88);
+    color: #eef3ff;
+    font: 600 13px/1.25 system-ui, -apple-system, sans-serif;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="gameContainer"></div>
+<div id="status">Loading… 0%</div>
+
+<script>
+(function () {
+  // Pinned to commit 56d5651 so jsDelivr bypasses stale @main cache entries.
+  var COMMIT = "56d5651";
+  var BASE = "https://fastly.jsdelivr.net/gh/riaannn/hazardhouse-test@" + COMMIT + "/Build/";
+  var RAW_BASE = "https://raw.githubusercontent.com/riaannn/hazardhouse-test/" + COMMIT + "/Build/";
+  var FRAMEWORK_NAME = "HouseOfHazardsTwoPlayerGames.wasm.framework.unityweb";
+  var FILES = [
+    "HouseOfHazardsTwoPlayerGames.json",
+    "HouseOfHazardsTwoPlayerGames.data.unityweb",
+    "HouseOfHazardsTwoPlayerGames.wasm.code.unityweb",
+    FRAMEWORK_NAME,
+    "UnityLoader.js"
+  ];
+
+  var statusEl = document.getElementById("status");
+  var decompressedFrameworkUrl = null;
+  var activeBase = BASE;
+
+  function setStatus(text) {
+    if (statusEl && statusEl.parentNode) statusEl.textContent = text;
+  }
+
+  function resolveBuildUrl(raw) {
+    if (typeof raw !== "string" || !raw) return raw;
+    var cleaned = raw.replace(/^blob:[^/]*\/(?:[0-9a-f-]+\/)*/i, "");
+    if (cleaned.indexOf(FRAMEWORK_NAME) !== -1 && decompressedFrameworkUrl) {
+      return decompressedFrameworkUrl;
+    }
+    for (var i = 0; i < FILES.length; i++) {
+      var name = FILES[i];
+      if (cleaned === name || cleaned.endsWith("/" + name) || cleaned.indexOf(name) !== -1) {
+        return activeBase + name;
+      }
+    }
+    return raw;
+  }
+
+  function looksLikeJs(bytes) {
+    if (!bytes || bytes.length === 0) return false;
+    var text = new TextDecoder("utf-8", { fatal: false }).decode(bytes.slice(0, 512));
+    return /UnityModule|Module|function\s*\(|var\s+Module|instantiateWasm/.test(text);
+  }
+
+  async function tryStreamDecompress(buffer, format) {
+    if (typeof DecompressionStream === "undefined") return null;
+    try {
+      var ds = new DecompressionStream(format);
+      var out = await new Response(new Blob([buffer]).stream().pipeThrough(ds)).arrayBuffer();
+      var bytes = new Uint8Array(out);
+      return looksLikeJs(bytes) ? bytes : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function tryBrotliWasmDecompress(bytes) {
+    try {
+      var mod = await import("https://fastly.jsdelivr.net/npm/brotli-wasm@3.0.1/index.web.js?module");
+      var brotli = await (mod.default || mod);
+      if (brotli && typeof brotli.decompress === "function") {
+        var out = brotli.decompress(bytes);
+        var outBytes = out instanceof Uint8Array ? out : new Uint8Array(out);
+        return looksLikeJs(outBytes) ? outBytes : null;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  async function fetchNonEmptyBytes(name) {
+    var urls = [BASE + name, RAW_BASE + name];
+    for (var i = 0; i < urls.length; i++) {
+      var res = await fetch(urls[i], { cache: "no-store" });
+      if (!res.ok) continue;
+      var bytes = new Uint8Array(await res.arrayBuffer());
+      if (bytes.length > 0) {
+        activeBase = i === 0 ? BASE : RAW_BASE;
+        return bytes;
+      }
+    }
+    return new Uint8Array(0);
+  }
+
+  async function prepareFrameworkBlob() {
+    setStatus("Fetching framework…");
+    var rawBytes = await fetchNonEmptyBytes(FRAMEWORK_NAME);
+    if (rawBytes.length === 0) {
+      throw new Error("Framework is 0 bytes on both jsDelivr and GitHub @" + COMMIT);
+    }
+
+    var jsBytes = looksLikeJs(rawBytes) ? rawBytes : null;
+    var formats = ["gzip", "deflate", "brotli"];
+    for (var i = 0; !jsBytes && i < formats.length; i++) {
+      jsBytes = await tryStreamDecompress(rawBytes, formats[i]);
+    }
+    if (!jsBytes) {
+      setStatus("Decoding Brotli framework…");
+      jsBytes = await tryBrotliWasmDecompress(rawBytes);
+    }
+    if (!jsBytes) {
+      throw new Error("Framework unpack failed (" + rawBytes.length + " bytes)");
+    }
+
+    var jsText = new TextDecoder("utf-8", { fatal: false }).decode(jsBytes);
+    if (!/window\.UnityModule\s*=/.test(jsText) && /(?:function|var|let|const)\s+UnityModule\b/.test(jsText)) {
+      jsText += "\nwindow.UnityModule = UnityModule;";
+    }
+
+    decompressedFrameworkUrl = URL.createObjectURL(
+      new Blob([jsText], { type: "application/javascript" })
+    );
+  }
+
+  var origOpen = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function (method, url) {
+    var args = Array.prototype.slice.call(arguments);
+    args[1] = resolveBuildUrl(url);
+    return origOpen.apply(this, args);
+  };
+
+  var origFetch = window.fetch;
+  if (typeof origFetch === "function") {
+    window.fetch = function (input, init) {
+      if (typeof input === "string") {
+        input = resolveBuildUrl(input);
+      } else if (input && typeof input.url === "string") {
+        input = new Request(resolveBuildUrl(input.url), input);
+      }
+      return origFetch.call(this, input, init);
+    };
+  }
+
+  var origCreateElement = document.createElement.bind(document);
+  document.createElement = function (tagName) {
+    var el = origCreateElement(tagName);
+    if (String(tagName).toLowerCase() === "script") {
+      var origSrcDesc = Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype, "src");
+      Object.defineProperty(el, "src", {
+        configurable: true,
+        get: function () { return origSrcDesc.get.call(this); },
+        set: function (val) { return origSrcDesc.set.call(this, resolveBuildUrl(val)); }
+      });
+    }
+    return el;
+  };
+
+  function resize() {
+    var inst = window.gameInstance;
+    if (!inst || !inst.Module || !inst.Module.canvas) return;
+    var c = inst.Module.canvas;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = Math.round(window.innerWidth * dpr);
+    var h = Math.round(window.innerHeight * dpr);
+    if (c.width !== w || c.height !== h) {
+      c.width = w;
+      c.height = h;
+    }
+  }
+  window.addEventListener("resize", resize);
+
+  window.addEventListener("error", function (e) {
+    if (e && e.message) setStatus("Error: " + e.message);
+  });
+
+  prepareFrameworkBlob()
+    .then(function () {
+      setStatus("Loading UnityLoader…");
+      var loaderScript = document.createElement("script");
+      loaderScript.src = activeBase + "UnityLoader.js";
+      loaderScript.onload = function () {
+        setStatus("Starting Unity… 0%");
+        window.gameInstance = UnityLoader.instantiate(
+          "gameContainer",
+          activeBase + "HouseOfHazardsTwoPlayerGames.json",
+          {
+            onProgress: function (instance, progress) {
+              var pct = Math.round(progress * 100);
+              setStatus("Loading… " + pct + "%");
+              if (progress >= 1) {
+                resize();
+                if (statusEl) statusEl.remove();
+              }
+            }
+          }
+        );
+        setTimeout(resize, 600);
+      };
+      loaderScript.onerror = function () {
+        setStatus("Failed to load UnityLoader.js");
+      };
+      document.body.appendChild(loaderScript);
+    })
+    .catch(function (err) {
+      console.error(err);
+      setStatus(err && err.message ? err.message : "Framework load failed");
+    });
+})();
+</script>
+</body>
+</html>
