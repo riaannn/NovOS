@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Google Docs</title>
+<link rel="icon" type="image/x-icon" href="https://ssl.gstatic.com/docs/documents/images/kix-favicon7.ico">
+<link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin>
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #0c0f1c;
+    overflow: hidden;
+    touch-action: none;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  /* !important: the game sets its own canvas size when a battle starts */
+  #c {
+    width: var(--w) !important;
+    height: var(--h) !important;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: block;
+    outline: none;
+  }
+
+  /* Full-screen loading overlay with custom background */
+  #load {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 24px 10vh;
+    overflow: hidden;
+    background: #0c0f1c;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+  }
+
+  /* Background artwork layer with subtle ambient blur/zoom */
+  #load::before {
+    content: "";
+    position: absolute;
+    inset: -18px;
+    background:
+      linear-gradient(to bottom, rgba(12, 15, 28, 0.08) 0%, rgba(12, 15, 28, 0.34) 55%, rgba(8, 10, 18, 0.78) 100%),
+      url('https://images.launchbox-app.com/7d48d193-0af1-472a-8074-51560afc14b6.jpg') center / cover no-repeat;
+    filter: blur(4px) saturate(1.12);
+    transform: scale(1.03);
+    z-index: -1;
+  }
+
+  #load.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* Liquid-glass progress card */
+  .load-card {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    padding: 18px 20px;
+    border-radius: 22px;
+    background:
+      radial-gradient(120% 90% at 15% 0%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.05) 55%, rgba(255, 255, 255, 0) 100%),
+      linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(18, 24, 46, 0.26) 100%);
+    backdrop-filter: blur(22px) saturate(1.65) contrast(1.06);
+    -webkit-backdrop-filter: blur(22px) saturate(1.65) contrast(1.06);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow:
+      0 18px 42px rgba(0, 0, 0, 0.42),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.12);
+    color: #f4f7ff;
+  }
+
+  .load-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+
+  #msg {
+    color: rgba(246, 249, 255, 0.96);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #pct {
+    color: #c2ff7a;
+    text-shadow: 0 0 10px rgba(166, 240, 86, 0.45);
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  #bar {
+    position: relative;
+    height: 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.11);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+    box-shadow:
+      inset 0 2px 5px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  #fill {
+    position: relative;
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(86, 184, 33, 0.85) 0%, rgba(145, 242, 69, 0.92) 55%, rgba(218, 255, 148, 0.98) 100%);
+    background-size: 200% 100%;
+    box-shadow:
+      0 0 14px rgba(139, 232, 62, 0.65),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.65);
+    transition: width 0.15s ease-out;
+    animation: shimmer 1.8s linear infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="720" height="1280" tabindex="-1"></canvas>
+
+<div id="load">
+  <div class="load-card">
+    <div class="load-header">
+      <span id="msg">Loading…</span>
+      <span id="pct">0%</span>
+    </div>
+    <div id="bar"><div id="fill"></div></div>
+  </div>
+</div>
+
+<script>
+// 9:16 portrait fit
+var c = document.getElementById('c');
+function fit() {
+  var h = innerHeight, w = Math.min(innerWidth, h * 9 / 16);
+  h = Math.min(h, w * 16 / 9);
+  var r = document.documentElement.style;
+  r.setProperty('--w', Math.round(w) + 'px');
+  r.setProperty('--h', Math.round(h) + 'px');
+}
+addEventListener('resize', fit);
+fit();
+
+// Flush IndexedDB saves on hide/close
+function flush() { if (window.unity) try { unity.SendMessage('PvzWebSave', 'Flush'); } catch (e) {} }
+document.addEventListener('visibilitychange', function () { if (document.hidden) flush(); });
+addEventListener('pagehide', flush);
+if (navigator.storage && navigator.storage.persist) {
+  navigator.storage.persisted().then(function (y) {
+    if (!y) addEventListener('pointerup', function () { navigator.storage.persist(); }, { once: true });
+  }).catch(function () {});
+}
+(function () {
+  function bad() {
+    var d = document.createElement('div');
+    d.textContent = 'This browser is blocking storage, so your progress will not be saved. Tap to hide.';
+    d.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:20;padding:10px;background:rgba(163,32,32,0.78);backdrop-filter:blur(12px);color:#fff;font:14px system-ui,sans-serif;text-align:center';
+    d.onclick = function () { d.remove(); };
+    document.body.appendChild(d);
+  }
+  try {
+    var q = indexedDB.open('pvzh-check');
+    q.onerror = bad;
+    q.onsuccess = function () { q.result.close(); indexedDB.deleteDatabase('pvzh-check'); };
+  } catch (e) { bad(); }
+})();
+
+// Single CDN base: fastly.jsdelivr.net only
+var BASE_URL = 'https://fastly.jsdelivr.net/gh/AlexBoops/pvz-heros-port@main/';
+
+var PARTS = {
+  "WebBuild.data": ["Build/WebBuild.73a8600cbb.data"],
+  "WebBuild.framework.js": ["Build/WebBuild.framework.cbbf942fcf.js"],
+  "WebBuild.loader.js": ["Build/WebBuild.loader.923398b49c.js"],
+  "WebBuild.wasm": ["Build/WebBuild.0a9c49055d.wasm"]
+};
+var CONFIG = {
+  "streamingAssetsUrl": BASE_URL + "StreamingAssets",
+  "companyName": "PopCap Games",
+  "productName": "PvZ Heroes",
+  "productVersion": "1.67.8",
+  "autoSyncPersistentDataPath": true
+};
+
+// Always normalize to "/StreamingAssets/..." or "/Build/..." so prefixes never double up
+function normPath(u) {
+  var s = String(u || '');
+  var m = s.match(/((?:StreamingAssets|Build)\/.*)$/i);
+  if (m) return '/' + m[1];
+  if (s.indexOf(BASE_URL) === 0) {
+    s = s.slice(BASE_URL.length);
+  }
+  if (/^https?:\/\//i.test(s)) {
+    try { s = new URL(s).pathname; } catch (e) {}
+  }
+  s = s.replace(/^\/?(?:gh\/)?AlexBoops\/pvz-heros-port(?:@main|\/main)\//i, '');
+  return '/' + s.replace(/^\.?\//, '');
+}
+
+// Proxy PVZ_FILES so PvzFetch.jslib finds blobs regardless of whether it passes a raw or normalized key
+var _pvzFilesRaw = {};
+var PVZ_FILES = new Proxy(_pvzFilesRaw, {
+  get: function (t, k) {
+    if (typeof k === 'string') return t[k] || t[normPath(k)];
+    return t[k];
+  },
+  set: function (t, k, v) {
+    if (typeof k === 'string') t[normPath(k)] = v;
+    t[k] = v;
+    return true;
+  },
+  has: function (t, k) {
+    if (typeof k === 'string') return (k in t) || (normPath(k) in t);
+    return k in t;
+  }
+});
+
+var FILES = {};
+var BUNDLES = '/StreamingAssets/AssetBundles/', db = null;
+var PVZ_SYNC = [], busy = {}, storing = {};
+
+var nativeFetch = window.fetch.bind(window);
+
+async function fetchFastly(relPath, init) {
+  var clean = normPath(relPath).replace(/^\/+/, '');
+  var r = await nativeFetch(BASE_URL + clean, init);
+  if (!r.ok) {
+    throw new Error(clean + ': HTTP ' + r.status);
+  }
+  return r;
+}
+
+// Intercept any StreamingAssets/ or Build/ fetch or XHR
+window.fetch = function (input, init) {
+  var raw = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+  if (!/^blob:/i.test(raw) && /(?:^|\/)(?:StreamingAssets|Build)\//i.test(raw)) {
+    return fetchFastly(raw, init);
+  }
+  return nativeFetch(input, init);
+};
+
+var nativeXhrOpen = XMLHttpRequest.prototype.open;
+XMLHttpRequest.prototype.open = function (method, url) {
+  if (typeof url === 'string' && !/^blob:/i.test(url) && /(?:^|\/)(?:StreamingAssets|Build)\//i.test(url)) {
+    arguments[1] = BASE_URL + normPath(url).replace(/^\/+/, '');
+  }
+  return nativeXhrOpen.apply(this, arguments);
+};
+
+function json(u, other) {
+  return fetchFastly(u).then(function (r) { return r.json(); }).catch(function () { return other; });
+}
+function done(q) {
+  return new Promise(function (ok, no) {
+    q.onsuccess = function () { ok(q.result); };
+    q.onerror = function () { no(q.error); };
+  });
+}
+function table(mode) { return db.transaction('files', mode).objectStore('files'); }
+
+async function openStore() {
+  try {
+    var q = indexedDB.open('pvzh-files', 1);
+    q.onupgradeneeded = function () { q.result.createObjectStore('files'); };
+    db = await done(q);
+    var r = await Promise.all([done(table('readonly').getAllKeys()), done(table('readonly').getAll())]), old = [];
+    r[0].forEach(function (p, i) {
+      if (FILES[p] && FILES[p][0] === r[1][i].h) PVZ_FILES[p] = URL.createObjectURL(r[1][i].b);
+      else old.push(p);
+    });
+    if (old.length && Object.keys(FILES).length) {
+      var t = table('readwrite');
+      old.forEach(function (p) { t.delete(p); });
+    }
+  } catch (e) { console.warn('[files] not kept: ' + e); }
+}
+
+function pvzNeed(u) {
+  var p = normPath(u);
+  if (PVZ_FILES[p]) return Promise.resolve(true);
+  return busy[p] = busy[p] || (async function () {
+    try {
+      var r = await fetchFastly(p);
+      if (r.status !== 200) return false;
+      if (p.indexOf(BUNDLES) !== 0) { await r.arrayBuffer(); return true; }
+      var b = await r.blob(), now = PVZ_FILES[p] = URL.createObjectURL(b);
+      if (db && FILES[p]) storing[p] = (async function () {
+        try {
+          await done(table('readwrite').put({ h: FILES[p][0], b: b }, p));
+          PVZ_FILES[p] = URL.createObjectURL((await done(table('readonly').get(p))).b);
+          setTimeout(function () { URL.revokeObjectURL(now); }, 60000);
+        } catch (e) { pvzKeep.full = true; }
+        delete storing[p];
+      })();
+      return true;
+    } catch (e) {
+      return false;
+    } finally { delete busy[p]; }
+  })();
+}
+
+async function pvzKeep(u) {
+  var p = normPath(u), ok = await pvzNeed(p);
+  if (storing[p]) await storing[p];
+  return ok;
+}
+
+async function part(name, type, got) {
+  var b = await Promise.all(PARTS[name].map(async function (u) {
+    var r = await fetchFastly(u);
+    var chunks = [], d = r.body.getReader(), x;
+    while (!(x = await d.read()).done) { chunks.push(x.value); got(x.value.length); }
+    return new Blob(chunks);
+  }));
+  var raw = await new Response(new Blob(b).stream().pipeThrough(new DecompressionStream('gzip'))).blob();
+  return URL.createObjectURL(new Blob([raw], { type: type }));
+}
+
+async function loadScript(relPath) {
+  var r = await fetchFastly(relPath);
+  var code = await r.text();
+  return new Promise(function (ok, no) {
+    var s = document.createElement('script');
+    s.src = URL.createObjectURL(new Blob([code], { type: 'application/javascript' }));
+    s.onload = ok;
+    s.onerror = function () { no(new Error('Failed to execute ' + relPath)); };
+    document.body.appendChild(s);
+  });
+}
+
+(async function () {
+  var loadEl = document.getElementById('load');
+  var msg = document.getElementById('msg');
+  var fill = document.getElementById('fill');
+  var pct = document.getElementById('pct');
+
+  function setProgress(ratio) {
+    var clamped = Math.max(0, Math.min(100, ratio * 100));
+    fill.style.width = clamped + '%';
+    pct.textContent = Math.round(clamped) + '%';
+  }
+
+  try {
+    msg.textContent = 'Loading audio helpers…';
+    await loadScript('Build/wem.e514052657.js');
+    await loadScript('Build/pvzaudio.a1de6a3319.js');
+
+    msg.textContent = 'Loading manifest…';
+    FILES = await json('files.json', {});
+    await openStore();
+
+    var pre = await json('preload.json', { boot: [], sounds: [], bytes: 0 });
+    var sum = 0, got = function (n) {
+      sum += n;
+      if (pre.bytes) setProgress(sum / pre.bytes);
+    };
+
+    msg.textContent = 'Downloading game data…';
+    var both = await Promise.all([
+      part('WebBuild.data', 'application/octet-stream', got),
+      part('WebBuild.wasm', 'application/wasm', got),
+      Promise.all((pre.boot || []).map(function (u) {
+        return pvzNeed(u).catch(function () {}).then(function () {
+          var key = normPath(u);
+          got(FILES[key] ? FILES[key][1] : 0);
+        });
+      }))
+    ]);
+    var data = both[0], code = both[1];
+
+    msg.textContent = 'Starting Unity…';
+    await loadScript(PARTS['WebBuild.loader.js'][0]);
+    var fwRes = await fetchFastly(PARTS['WebBuild.framework.js'][0]);
+    var fwUrl = URL.createObjectURL(new Blob([await fwRes.text()], { type: 'application/javascript' }));
+
+    CONFIG.streamingAssetsUrl = BASE_URL + 'StreamingAssets';
+
+    window.unity = await createUnityInstance(c, Object.assign({
+      arguments: [],
+      dataUrl: data,
+      codeUrl: code,
+      frameworkUrl: fwUrl
+    }, CONFIG, {
+      devicePixelRatio: Math.min(devicePixelRatio || 1, 2)
+    }), function (p) {
+      setProgress(p);
+    });
+
+    setProgress(1);
+    loadEl.classList.add('hide');
+    setTimeout(function () { loadEl.remove(); }, 500);
+  } catch (e) {
+    console.error('[start] ' + (e && e.stack || e));
+    msg.textContent = navigator.onLine
+      ? 'Could not start: ' + e
+      : 'No internet, and game is not cached yet.';
+    pct.textContent = '!';
+  }
+})();
+</script>
+</body>
+</html>
