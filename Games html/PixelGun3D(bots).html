@@ -9,7 +9,6 @@
     <link rel="icon" href="https://ssl.gstatic.com/docs/documents/images/kix-favicon7.ico" type="image/x-icon" />
     <link rel="shortcut icon" href="https://ssl.gstatic.com/docs/documents/images/kix-favicon7.ico" type="image/x-icon" />
     <link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin />
-    <link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin />
     <link rel="preconnect" href="https://rawfastly.githack.com" crossorigin />
     <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
 
@@ -51,13 +50,16 @@
         position: fixed;
         inset: 0;
         z-index: 100;
-        background: #000000;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         pointer-events: none;
-        transition: opacity 0.35s ease;
+        background:
+          radial-gradient(circle at center, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.58) 100%),
+          url("https://cdn1.epicgames.com/spt-assets/65338dc60d204dcb98752745bab52374/pixel-gun-3d-zva5t.png") center / cover no-repeat,
+          #050505;
+        transition: opacity 0.45s ease;
       }
 
       #loading-overlay.hidden {
@@ -65,93 +67,89 @@
       }
 
       #loading-card {
-        min-width: 340px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        min-width: 280px;
         max-width: 86vw;
-        padding: 18px 22px 20px;
-        background: rgba(13, 13, 15, 0.96);
-        border: 1px solid #27272a;
-        border-radius: 12px;
-        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.85);
+        padding: 28px 36px 26px;
+        background: rgba(12, 12, 16, 0.48);
+        -webkit-backdrop-filter: blur(16px) saturate(135%);
+        backdrop-filter: blur(16px) saturate(135%);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 22px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
         text-align: center;
         font-variant-numeric: tabular-nums;
       }
 
-      #game-title {
-        display: block;
-        margin-bottom: 8px;
-        font-size: 11px;
+      #spinner-wrap {
+        position: relative;
+        width: 86px;
+        height: 86px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #spinner-ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 4px solid rgba(255, 255, 255, 0.14);
+        border-top-color: #facc15;
+        border-right-color: rgba(250, 204, 21, 0.55);
+        animation: pg3d-spin 0.9s linear infinite;
+        box-shadow: 0 0 18px rgba(250, 204, 21, 0.15);
+      }
+
+      #loading-overlay.has-error #spinner-ring {
+        animation: none;
+        border-color: rgba(248, 113, 113, 0.35);
+        border-top-color: #f87171;
+        box-shadow: none;
+      }
+
+      #pct-text {
+        font-size: 20px;
         font-weight: 700;
-        letter-spacing: 1.6px;
-        text-transform: uppercase;
-        color: #facc15;
+        letter-spacing: -0.3px;
+        color: #f4f4f5;
+        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+      }
+
+      #meta-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        max-width: 260px;
       }
 
       #status-text {
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 600;
-        color: #f4f4f5;
-      }
-
-      #bar-bg {
-        width: 100%;
-        height: 8px;
-        margin-top: 12px;
-        background: #27272a;
-        border-radius: 999px;
-        overflow: hidden;
-      }
-
-      #bar-fill {
-        width: 0%;
-        height: 100%;
-        background: #facc15;
-        transition: width 0.12s ease;
+        letter-spacing: 0.3px;
+        color: rgba(244, 244, 245, 0.92);
       }
 
       #sub-text {
-        margin-top: 8px;
         font-size: 11px;
-        color: #a1a1aa;
+        color: rgba(212, 212, 216, 0.78);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+        max-width: 260px;
       }
 
-      #hud-bar {
-        position: fixed !important;
-        top: 50% !important;
-        right: 6px !important;
-        transform: translateY(-50%);
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 8px !important;
-        z-index: 2147483647 !important;
-        opacity: 0.4;
-        transition: opacity 0.2s ease;
-        pointer-events: auto !important;
-      }
-
-      #hud-bar:hover {
-        opacity: 1;
-      }
-
-      .hud-btn {
-        background: rgba(18, 18, 22, 0.92) !important;
-        color: #fff !important;
-        border: 1px solid rgba(250, 204, 21, 0.75) !important;
-        border-radius: 6px !important;
-        padding: 6px 12px !important;
-        font-size: 11px !important;
-        font-weight: 700 !important;
-        letter-spacing: 0.5px !important;
-        cursor: pointer !important;
-        transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-      }
-
-      .hud-btn:hover {
-        background: #facc15 !important;
-        color: #111 !important;
-        border-color: #facc15 !important;
+      @keyframes pg3d-spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
       }
     </style>
 
@@ -185,88 +183,11 @@
           } catch (e) {}
         }
 
-        function ensureHud() {
-          if (!document.body) return;
-          let hud = document.getElementById("hud-bar");
-          if (!hud) {
-            hud = document.createElement("div");
-            hud.id = "hud-bar";
-            hud.innerHTML =
-              '<button class="hud-btn" id="btn-ab" onclick="openCloakedWindow()">about:blank</button>' +
-              '<button class="hud-btn" id="btn-fs" onclick="toggleFullscreen()">Fullscreen</button>';
-            document.body.appendChild(hud);
-          } else if (hud.parentNode !== document.body || document.body.lastElementChild !== hud) {
-            document.body.appendChild(hud);
-          }
-        }
-
         ensureCloak(document);
-        window.addEventListener("DOMContentLoaded", () => {
-          ensureCloak(document);
-          ensureHud();
-        });
-        window.addEventListener("load", () => {
-          ensureCloak(document);
-          ensureHud();
-        });
-        setInterval(() => {
-          ensureCloak(document);
-          ensureHud();
-        }, 500);
+        window.addEventListener("DOMContentLoaded", () => ensureCloak(document));
+        window.addEventListener("load", () => ensureCloak(document));
+        setInterval(() => ensureCloak(document), 500);
       })();
-
-      function openCloakedWindow() {
-        const btn = document.getElementById("btn-ab");
-        const win = window.open("about:blank", "_blank");
-        if (!win || win.closed) {
-          if (btn) {
-            btn.textContent = "Allow Popups!";
-            setTimeout(() => {
-              btn.textContent = "about:blank";
-            }, 3000);
-          }
-          return;
-        }
-
-        try {
-          const clone = document.documentElement.cloneNode(true);
-          clone.querySelectorAll('#hud-bar, base, script[data-pg3d-dynamic="1"], script[src*="WebGL.loader.js"], script[src^="blob:"]').forEach((el) => el.remove());
-          const cOverlay = clone.querySelector("#loading-overlay");
-          if (cOverlay) {
-            cOverlay.classList.remove("hidden");
-            cOverlay.removeAttribute("style");
-          }
-          const cCanvas = clone.querySelector("#unity-canvas");
-          if (cCanvas) {
-            cCanvas.removeAttribute("width");
-            cCanvas.removeAttribute("height");
-            cCanvas.removeAttribute("style");
-          }
-          win.document.open();
-          win.document.write("<!DOCTYPE html>\n" + clone.outerHTML);
-          win.document.close();
-          win.document.title = "Google Docs";
-        } catch (e) {}
-      }
-
-      function toggleFullscreen() {
-        const target = document.documentElement;
-        if (!document.fullscreenElement) {
-          const req =
-            target.requestFullscreen ||
-            target.webkitRequestFullscreen ||
-            target.mozRequestFullScreen ||
-            target.msRequestFullscreen;
-          if (req) Promise.resolve(req.call(target)).catch(() => {});
-        } else {
-          const exit =
-            document.exitFullscreen ||
-            document.webkitExitFullscreen ||
-            document.mozCancelFullScreen ||
-            document.msExitFullscreen;
-          if (exit) Promise.resolve(exit.call(target)).catch(() => {});
-        }
-      }
     </script>
 
     <script>
@@ -434,17 +355,19 @@
         }
 
         function showProgress(loaded, total, parts) {
+          const pctText = document.getElementById("pct-text");
           const statusText = document.getElementById("status-text");
           const subText = document.getElementById("sub-text");
-          const barFill = document.getElementById("bar-fill");
           const pct = Math.min(90, Math.round((loaded / total) * 90));
-          if (barFill) barFill.style.width = pct + "%";
-          if (statusText) statusText.textContent = `Loading Pixel Gun 3D… ${pct}%`;
+          if (pctText) pctText.textContent = pct + "%";
+          if (statusText) statusText.textContent = "Loading Pixel Gun 3D…";
           if (subText) subText.textContent = `${(loaded / 1048576).toFixed(1)} MB / ${(total / 1048576).toFixed(1)} MB (${parts} chunks)`;
         }
 
         function showStarting(msg) {
+          const statusText = document.getElementById("status-text");
           const subText = document.getElementById("sub-text");
+          if (statusText) statusText.textContent = "Preparing game…";
           if (subText) subText.textContent = msg || "Decompressing & starting Unity WebGL…";
         }
 
@@ -562,8 +485,10 @@
                 origSend.call(xhr, body);
               })
               .catch((err) => {
+                const overlay = document.getElementById("loading-overlay");
                 const statusText = document.getElementById("status-text");
                 const subText = document.getElementById("sub-text");
+                if (overlay) overlay.classList.add("has-error");
                 if (statusText) statusText.textContent = "Failed to load game data";
                 if (subText) subText.textContent = err.message;
               });
@@ -649,19 +574,18 @@
   </head>
 
   <body>
-    <div id="hud-bar">
-      <button class="hud-btn" id="btn-ab" onclick="openCloakedWindow()">about:blank</button>
-      <button class="hud-btn" id="btn-fs" onclick="toggleFullscreen()">Fullscreen</button>
-    </div>
-
     <canvas id="unity-canvas" tabindex="-1"></canvas>
 
     <div id="loading-overlay">
       <div id="loading-card">
-        <span id="game-title">Pixel Gun 3D</span>
-        <div id="status-text">Loading Pixel Gun 3D… 0%</div>
-        <div id="bar-bg"><div id="bar-fill"></div></div>
-        <div id="sub-text">Fetching WebGL loader…</div>
+        <div id="spinner-wrap">
+          <div id="spinner-ring"></div>
+          <span id="pct-text">0%</span>
+        </div>
+        <div id="meta-wrap">
+          <div id="status-text">Loading Pixel Gun 3D…</div>
+          <div id="sub-text">Fetching WebGL loader…</div>
+        </div>
       </div>
     </div>
 
@@ -672,9 +596,9 @@
 
         const canvas = document.querySelector("#unity-canvas");
         const overlay = document.querySelector("#loading-overlay");
+        const pctText = document.querySelector("#pct-text");
         const statusText = document.querySelector("#status-text");
         const subText = document.querySelector("#sub-text");
-        const barFill = document.querySelector("#bar-fill");
 
         try {
           const loaderRes = await window.__pg3dFetchMirror("Build/WebGL.loader.js");
@@ -715,8 +639,8 @@
             (progress) => {
               const pct = Math.round(progress * 100);
               if (pct >= 90) {
-                barFill.style.width = pct + "%";
-                statusText.textContent = `Loading Pixel Gun 3D… ${pct}%`;
+                pctText.textContent = pct + "%";
+                statusText.textContent = "Loading Pixel Gun 3D…";
               }
             }
           );
@@ -725,9 +649,10 @@
           overlay.classList.add("hidden");
           setTimeout(() => {
             overlay.style.display = "none";
-          }, 400);
+          }, 480);
           canvas.focus();
         } catch (err) {
+          overlay.classList.add("has-error");
           statusText.textContent = "Failed to load Pixel Gun 3D";
           subText.textContent = (err && err.message) || String(err);
           console.error("[PG3D Boot Error]", err);
