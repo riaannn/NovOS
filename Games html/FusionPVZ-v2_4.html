@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#020503">
+<title>Plants vs. Zombies Fusion</title>
+<link rel="icon" href="data:image/png;base64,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">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#020503;
+  --term:#050c07;
+  --line:#12351c;
+  --green:#8dff7a;
+  --green-hi:#d2ffc8;
+  --green-dim:#5a9a64;
+  --green-faint:#2a5632;
+  --amber:#ffd166;
+  --red:#ff7a68;
+  --glow:0 0 7px rgba(125,255,110,.32);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{
+  margin:0;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:#000;color:var(--green);
+  font-family:ui-monospace,"SFMono-Regular","SF Mono",Menlo,Monaco,"Cascadia Mono","Segoe UI Mono","Roboto Mono",Consolas,"Liberation Mono",monospace;
+  -webkit-tap-highlight-color:transparent;
+}
+#stage{
+  position:relative;width:min(100vw,calc(100vh * 16 / 9));aspect-ratio:16/9;
+  background:#000;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.9);
+}
+/* the G key: a 1280 x 720 picture, as the game's small window */
+#stage.small{width:min(1280px,100vw,177.778vh);height:auto;aspect-ratio:16/9}
+#unity-canvas{display:block;width:100%;height:100%;background:#000;outline:none}
+
+/* ---- home & loading screen ---- */
+#home{
+  position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:3vh 5vw;text-align:center;
+  overflow:hidden;
+  background:#000 url('https://pvzfusion.wiki.gg/images/Day_map.png?772c1c') center/cover no-repeat;
+  transition:opacity .7s ease .25s,visibility 0s linear .95s;
+}
+#home::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at center, rgba(0,0,0,.38) 0%, rgba(0,0,0,.68) 100%);
+  pointer-events:none;
+}
+#home.hidden{opacity:0;visibility:hidden;pointer-events:none}
+#home.hidden #home-inner{opacity:0}
+#home-inner{
+  position:relative;z-index:1;
+  margin:auto;display:flex;flex-direction:column;align-items:center;
+  gap:28px;width:100%;max-width:860px;
+  transition:opacity .3s ease;
+}
+#home.running #home-inner{gap:18px}
+#start,#retry{
+  appearance:none;border:0;cursor:pointer;font-family:inherit;font-weight:800;
+  background:var(--green);color:#031007;border-radius:8px;
+  box-shadow:0 6px 28px rgba(0,0,0,.6), 0 0 24px rgba(125,255,110,.35);
+  transition:filter .12s ease,box-shadow .12s ease,transform .08s ease;
+}
+#start{
+  padding:.8em 1.8em;font-size:16px;
+  letter-spacing:.14em;text-transform:uppercase;
+}
+#retry{
+  padding:.5em 1.3em;font-size:.9em;letter-spacing:.1em;text-transform:uppercase;
+  margin-top:.6em;
+}
+#start:hover,#start:focus-visible,#retry:hover,#retry:focus-visible{
+  filter:brightness(1.12);outline:2px solid var(--green-hi);outline-offset:3px;
+  box-shadow:0 6px 30px rgba(0,0,0,.7), 0 0 34px rgba(125,255,110,.55);
+}
+#start:active,#retry:active{transform:translateY(1px)}
+
+/* ---- loading ring & disclaimer ---- */
+#load{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;width:100%;max-width:460px;flex:0 0 auto;
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+.disclaimer{
+  font-size:12px;letter-spacing:.02em;
+  color:rgba(255,255,255,.62);
+  text-shadow:0 1px 4px rgba(0,0,0,.9);
+  margin:0;
+}
+.progress{
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+}
+.spinner{
+  width:54px;height:54px;border-radius:50%;
+  border:4px solid rgba(255,255,255,.18);
+  border-top-color:var(--green);
+  box-shadow:0 0 18px rgba(0,0,0,.55);
+  animation:pvz-spin .85s linear infinite;
+  will-change:transform;
+}
+@keyframes pvz-spin{to{transform:rotate(360deg)}}
+.pct{
+  font-size:20px;font-weight:700;color:#fff;
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 2px 10px rgba(0,0,0,.9);
+  letter-spacing:.03em;
+}
+.pdetail{
+  font-size:12px;color:rgba(255,255,255,.68);
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 1px 4px rgba(0,0,0,.9);
+  min-height:1.2em;
+}
+.phase{display:none}
+.log{display:none}
+.error{
+  flex:0 0 auto;margin-top:.35em;padding:16px 20px;border-radius:10px;
+  background:rgba(10,12,10,.88);border:1px solid rgba(255,122,104,.4);
+  backdrop-filter:blur(6px);text-align:center;max-width:460px;
+}
+.error .etitle{color:var(--red);font-weight:700;font-size:15px;margin-bottom:6px}
+.error .detail{color:#f0f0f0;font-size:12px;line-height:1.5;margin-bottom:6px;word-break:break-word;white-space:pre-wrap}
+.error .hint{color:rgba(255,255,255,.65);font-size:12px;line-height:1.5;margin-bottom:4px;white-space:pre-wrap}
+
+/* ---- in-game overlays ---- */
+#warn{
+  position:absolute;top:0;left:0;right:0;z-index:30;display:none;padding:6px 10px;pointer-events:none;
+  font-family:inherit;
+}
+#warn .msg{
+  pointer-events:auto;margin:4px auto;max-width:92%;padding:8px 12px;border-radius:6px;
+  font-size:12px;line-height:1.45;color:#031007;background:var(--amber);
+  box-shadow:0 6px 18px rgba(0,0,0,.45);
+}
+#warn .msg.error{background:var(--red);color:#2b0b06}
+/* ---- phones and tablets held upright ---- */
+#rotate{
+  position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;
+  gap:20px;padding:8vw;text-align:center;background:#020503;
+}
+#rotate svg{width:84px;height:84px;color:var(--green);animation:turn 2.6s ease-in-out infinite}
+#rotate h1{margin:0;font-size:22px;line-height:1.35;color:var(--green-hi);text-shadow:var(--glow)}
+#rotate p{margin:0;max-width:34ch;font-size:14px;line-height:1.55;color:var(--green)}
+#rotate button{
+  appearance:none;font:inherit;font-size:13px;cursor:pointer;color:var(--green);
+  background:none;border:1px solid var(--green-dim);border-radius:6px;padding:.8em 1.3em;
+}
+@keyframes turn{0%,25%{transform:rotate(0)}60%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (orientation:portrait) and (pointer:coarse){
+  body:not(.upright-ok) #rotate{display:flex}
+}
+@media (prefers-reduced-motion:reduce){#rotate svg,.pbar.busy{animation:none}}
+/* opacity runs outside the page's main thread, so this keeps moving while Unity blocks the page */
+.pbar.busy{animation:busy 1.2s ease-in-out infinite;will-change:opacity}
+@keyframes busy{50%{opacity:.35}}
+noscript{position:absolute;inset:0;display:grid;place-items:center;background:#020503;font-size:18px}
+
+@media (max-aspect-ratio: 4/3){
+  /* the game stays 16:9 with black bars; the start and loading screen may use the whole window */
+  #home{position:fixed}
+  #load{font-size:13px;width:min(92vw,780px)}
+}
+@media (max-width:640px){
+  }
+@media (max-height:520px){
+  #home{padding:2.5vh 5vw}
+  #home-inner{gap:12px}
+  #home.running #home-inner{gap:8px}
+  #load{font-size:12px}
+}
+</style>
+</head>
+<body>
+<div id="rotate" role="dialog" aria-labelledby="rotate-title">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+    <rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.6h2"/>
+  </svg>
+  <h1 id="rotate-title">Please turn your device sideways</h1>
+  <p>The game needs a wide screen. It is made for computers, so it may run badly or crash on a phone or tablet.</p>
+  <button id="rotate-skip" type="button">Continue anyway</button>
+</div>
+<div id="stage">
+  <canvas id="unity-canvas" width="1280" height="720" tabindex="-1"></canvas>
+  <div id="warn"></div>
+  <div id="home">
+    <div id="home-inner">
+
+      <div id="load">
+        <p class="disclaimer">game will take a while to load on first boot</p>
+        <div class="log" id="log" role="log" aria-live="polite"></div>
+
+        <div class="progress" id="prog">
+          <div class="spinner" id="p-bar" aria-hidden="true"></div>
+          <span class="phase" id="p-phase">download</span>
+          <span class="pct" id="p-pct">0%</span>
+          <div class="pdetail" id="detail"></div>
+          <i id="p-fill" hidden></i>
+        </div>
+
+        <div class="error" id="error" role="alert" hidden>
+          <div class="etitle" id="error-title"></div>
+          <div class="detail" id="error-detail"></div>
+          <div class="hint" id="error-hint"></div>
+          <button id="retry" type="button">Retry</button>
+        </div>
+    </div>
+  </div>
+
+  <noscript>JavaScript is required to play.</noscript>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var REPO = 'hothost59/pvzfusion-webport';
+  var REF = 'main';
+  var CHUNK = 15000000;
+  var GZIP = false;
+  var UNITY_GZ_FALLBACK = false;
+  var WORKERS = 5;
+
+  // Assets are split into CHUNK-byte parts: <name>.partNN.
+  //  - Gzip build (Unity Compression Format: Gzip): *.unityweb are gzip streams;
+  //    they are reassembled, decompressed with the browser's native
+  //    DecompressionStream('gzip') and passed to Unity under their raw names.
+  //  - Uncompressed build (Compression Format: Disabled): plain build1.data /
+  //    build1.wasm / build1.framework.js; reassembled Blobs are handed straight
+  //    to Unity with their proper MIME types (no decompression step).
+  var LOADER = { sums: ["5784e2492b63082a"], key: 'loader', name: 'build6.loader.js', outName: 'build6.loader.js', size: 22267, rawSize: 22267, parts: 1, type: 'application/javascript' };
+  var DATA = { sums: ["78702c0330416313", "cb9d5e5d2dac7901", "321ac1d66d4a7d1e", "67cf6ccc8fce853a", "dca48249a34a7bb7", "19aceb914582201a", "953eda87d11b7d50", "e6a7da963b255bc6", "f1c4db9c1bf3062d", "3ad2514f8689bc9b", "be6697f2e423cbc9", "812f13e203b39866", "a90b0311d5c8e7eb", "34a68a1e7b5b0668", "a7a02542c69c437b", "74524ae5c7752cb9", "2b1eff718c00539e", "cf966502b7b15c6c", "e970cb87faeedf74", "f05e27fae0ad1055", "b603917079d683f7", "7d3e17e5e764064d", "bcec1d736f6f4331", "6d0403725b233d7d", "9c751a6516f64f76", "5fd6f63a765eba89", "20ae96342edcab9b", "dbc949010a1ddd8b", "e48d22dde6db5632", "df812e9516629690", "a50607379092e226", "1a5b644d75d6e9b6", "40ebeaab3ee7685b", "04c0898d3d56d0ab", "775890aae3eb8838", "5efac69412c3844d", "cbc0bf396d16579d", "92c385c82766b39b", "e75fe800c5deef85", "5ba318213f7341a4", "e7ec25ad951e9bf5", "d3981e7b424283cd"], key: 'data', name: 'build6.data', outName: 'build6.data', size: 617765728, rawSize: 617765728, parts: 42, type: 'application/octet-stream' };
+  var WASM = { sums: ["73c853a79841691f", "367daf050d8626d7", "11923865e088a26c"], key: 'wasm', name: 'build6.wasm', outName: 'build6.wasm', size: 33318235, rawSize: 33318235, parts: 3, type: 'application/wasm' };
+  var FRAMEWORK = { sums: ["4d91e0121fa1210e"], key: 'framework', name: 'build6.framework.js', outName: 'build6.framework.js', size: 440151, rawSize: 440151, parts: 1, type: 'application/javascript' };
+  var SPECS = [LOADER, DATA, WASM, FRAMEWORK];
+  var BUILD_ID = '52acd7d8cca5';
+
+  var params = new URLSearchParams(location.search);
+  var mode = params.get('cdn');
+  var bases = mode === 'local'
+    ? ['./Build/']
+    : mode === 'raw'
+      ? ['https://raw.githubusercontent.com/' + REPO + '/' + REF + '/Build/']
+      : [
+          'https://fastly.jsdelivr.net/gh/' + REPO + '@' + REF + '/Build/',
+          'https://raw.githubusercontent.com/' + REPO + '/' + REF + '/Build/'
+        ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var home = $('home'), loadEl = $('load'), logEl = $('log'), prog = $('prog'),
+      phaseEl = $('p-phase'), pctEl = $('p-pct'), pBar = $('p-bar'), pFill = $('p-fill'), detailEl = $('detail'),
+      errorBox = $('error'), errorHint = $('error-hint'),
+      errorTitle = $('error-title'), errorDetail = $('error-detail'),
+      retry = $('retry'), warn = $('warn'), canvas = $('unity-canvas');
+
+  var downloadTotal = LOADER.size + DATA.size + WASM.size + FRAMEWORK.size;
+  var rawTotal = DATA.rawSize + WASM.rawSize + FRAMEWORK.rawSize;
+  var totalParts = LOADER.parts + DATA.parts + WASM.parts + FRAMEWORK.parts;
+  var phase = 'idle';
+  var running = false;
+  var partProgress = new Map();
+  var rawCounts = { loader: LOADER.size, framework: 0, wasm: 0, data: 0 };
+  var lastPaint = 0;
+  var runT0 = 0;
+  var clockTimer = null;
+  var urls = null;
+  var finished = new Map();     // chunks already here; kept after an error so Retry goes on where it stopped
+  var fromStore = 0;            // bytes that came from the browser's stored copy
+  var store = null;             // Cache storage of this build, or null when it cannot be used
+  var shown = 0;                // bytes on display
+  var samples = [];             // recent [time, bytes], for the current speed
+  var lastData = 0;
+  var goodBase = 0;             // the server that answered last is asked first
+
+  function fmt(n) {
+    var mb = n / 1e6;
+    return mb >= 1000 ? (mb / 1000).toFixed(2) + ' GB' : mb.toFixed(1) + ' MB';
+  }
+  function partKey(spec, i) { return spec.name + '#' + i; }
+  function partSize(spec, i) { return Math.min(CHUNK, spec.size - i * CHUNK); }
+  function partFile(spec, i) { return spec.name + '.part' + String(i).padStart(2, '0'); }
+
+  function timeText(secs) {
+    return secs < 60 ? Math.max(1, Math.ceil(secs)) + ' s' : Math.ceil(secs / 60) + ' min';
+  }
+
+  function log(tag, text, cls) {
+    var line = document.createElement('div');
+    line.className = 'line' + (cls ? ' ' + cls : '');
+    var t = document.createElement('span');
+    t.className = 'tag';
+    t.textContent = tag;
+    line.appendChild(t);
+    line.appendChild(document.createTextNode(text));
+    logEl.appendChild(line);
+    while (logEl.children.length > 6) logEl.removeChild(logEl.firstChild);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function paint(force) {
+    var now = performance.now();
+    if (!force && now - lastPaint < 80) return;
+    lastPaint = now;
+
+    if (phase === 'boot') {
+      phaseEl.textContent = 'starting the game';
+      pctEl.textContent = '100%';
+      detailEl.textContent = 'Starting the game...';
+      return;
+    }
+
+    var isDecompress = phase === 'decompress';
+    var got = 0;
+    if (isDecompress) {
+      got = rawCounts.data + rawCounts.wasm + rawCounts.framework;
+    } else {
+      partProgress.forEach(function (v) { got += v; });
+    }
+    var total = isDecompress ? rawTotal : downloadTotal;
+    // Percentage, bar and MB count all come from this one number. It never goes back: when a chunk has to be
+    // fetched again, all three wait until it has caught up.
+    shown = Math.max(shown, Math.min(total, got));
+    pctEl.textContent = Math.floor(shown / total * 100) + '%';
+    pFill.style.transform = 'scaleX(' + shown / total + ')';
+
+    phaseEl.textContent = isDecompress ? 'unpacking' : 'download';
+
+    if (isDecompress) {
+      detailEl.textContent = fmt(shown) + ' / ' + fmt(total) + '  \u00b7  unpacking the game data';
+    } else {
+      var net = got - fromStore;
+      samples.push([now, net]);
+      while (samples.length > 2 && now - samples[0][0] > 6000) samples.shift();
+      var span = (now - samples[0][0]) / 1000;
+      var speed = span > 0.5 ? Math.max(0, net - samples[0][1]) / span : 0;
+      var text = fmt(shown) + ' / ' + fmt(total);
+      if (now - lastData > 6000) {
+        text += '  \u00b7  waiting for the server\u2026';
+      } else if (speed > 1000) {
+        text += '  \u00b7  ' + (speed / 1e6).toFixed(1) + ' MB/s  \u00b7  about ' + timeText((total - shown) / speed) + ' left';
+      }
+      detailEl.textContent = text;
+    }
+
+  }
+
+  function startClock() {
+    runT0 = performance.now();
+    if (clockTimer) clearInterval(clockTimer);
+    clockTimer = setInterval(function () {
+      if (phase === 'download') paint(false);
+    }, 100);
+  }
+  function stopClock() {
+    if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
+  }
+
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  function mkErr(kind, message) {
+    var e = new Error(message);
+    e.kind = kind;
+    return e;
+  }
+
+  // The browser keeps a copy of the chunks (Cache storage), so the next visit starts without downloading 650 MB again.
+  // Everything here is optional: private windows, file:// pages and full disks simply go without it.
+  var STORE_PREFIX = 'pvzrh-build-';
+  function storeUrl(spec, i) { return new URL('stored/' + BUILD_ID + '/' + partFile(spec, i), location.href).href; }
+
+  async function openStore() {
+    store = null;
+    try {
+      if (!window.caches || !/^https?:$/.test(location.protocol)) return;
+      var names = await caches.keys();
+      for (var n = 0; n < names.length; n++) {
+        if (names[n].indexOf(STORE_PREFIX) === 0 && names[n] !== STORE_PREFIX + BUILD_ID) await caches.delete(names[n]);
+      }
+      store = await caches.open(STORE_PREFIX + BUILD_ID);
+    } catch (e) { store = null; }
+  }
+
+  async function checked(spec, i, blob) {
+    if (blob.size !== partSize(spec, i)) {
+      throw mkErr('incomplete', 'only received ' + blob.size + ' of ' + partSize(spec, i) + ' bytes');
+    }
+    if (window.crypto && crypto.subtle) {
+      var hash = new Uint8Array(await crypto.subtle.digest('SHA-256', await blob.arrayBuffer()));
+      var hex = '';
+      for (var h = 0; h < 8; h++) hex += hash[h].toString(16).padStart(2, '0');
+      if (hex !== spec.sums[i]) throw mkErr('incomplete', 'the file is damaged or belongs to another version');
+    }
+    return blob;
+  }
+
+  async function storedPart(spec, i) {
+    if (!store) return null;
+    try {
+      var hit = await store.match(storeUrl(spec, i));
+      if (!hit) return null;
+      try {
+        return await checked(spec, i, await hit.blob());
+      } catch (e) {
+        await store.delete(storeUrl(spec, i));
+        return null;
+      }
+    } catch (e) { return null; }
+  }
+
+  // Saves the chunk and gives back the saved copy, which lies on disk: the one in memory can then go. Holding all
+  // chunks in memory until the last one is there cost about as much memory as the whole game.
+  async function storePart(spec, i, blob) {
+    if (!store) return blob;
+    try {
+      await store.put(storeUrl(spec, i), new Response(blob, { headers: { 'Content-Type': 'application/octet-stream' } }));
+    } catch (e) {
+      if (store) log('[info]', 'the browser has no room to keep the game; next time it downloads again', 'info');
+      store = null;
+      return blob;
+    }
+    try {
+      var saved = await (await store.match(storeUrl(spec, i))).blob();
+      return saved.size === blob.size ? saved : blob;
+    } catch (e) { return blob; }
+  }
+
+  async function fetchPart(spec, i) {
+    var expected = partSize(spec, i);
+    var fileName = partFile(spec, i);
+    var k = partKey(spec, i);
+    if (finished.has(k)) { partProgress.set(k, expected); return finished.get(k); }
+
+    var kept = await storedPart(spec, i);
+    if (kept) {
+      finished.set(k, kept);
+      fromStore += expected;
+      lastData = performance.now();
+      partProgress.set(k, expected);
+      paint(false);
+      return kept;
+    }
+
+    var lastErr = null;
+    for (var attemptNo = 0; attemptNo < 4; attemptNo++) {
+      for (var b = 0; b < bases.length; b++) {
+        var which = (goodBase + b) % bases.length;
+        var controller = new AbortController();
+        var stallTimer = null;
+        var arm = function () {
+          clearTimeout(stallTimer);
+          stallTimer = setTimeout(function () { controller.abort(); }, 25000);
+        };
+        try {
+          arm();
+          // after a failure the browser's own cache may hold the bad file: ask the server itself
+          var res = await fetch(bases[which] + fileName, { cache: attemptNo === 0 && !lastErr ? 'default' : 'reload', signal: controller.signal });
+          if (!res.ok) throw new Error('server returned HTTP ' + res.status + (res.statusText ? ' ' + res.statusText : ''));
+
+          var chunks = [];
+          var got = 0;
+          if (!res.body || !res.body.getReader) {
+            chunks.push(await res.arrayBuffer());
+          } else {
+            var reader = res.body.getReader();
+            for (;;) {
+              arm();
+              var r = await reader.read();
+              if (r.done) break;
+              if (r.value) {
+                chunks.push(r.value);
+                got += r.value.byteLength;
+                lastData = performance.now();
+                partProgress.set(k, Math.min(got, expected));
+                paint(false);
+              }
+            }
+          }
+          clearTimeout(stallTimer);
+          var blob = await checked(spec, i, new Blob(chunks, { type: 'application/octet-stream' }));
+          chunks = null;
+          goodBase = which;
+          partProgress.set(k, expected);
+          paint(false);
+          blob = await storePart(spec, i, blob);
+          finished.set(k, blob);
+          return blob;
+        } catch (e) {
+          clearTimeout(stallTimer);
+          lastErr = e;
+          partProgress.set(k, 0);
+        }
+      }
+      await sleep(700 * (attemptNo + 1));
+    }
+    var reason = 'unknown error';
+    if (lastErr) {
+      reason = lastErr.name === 'AbortError'
+        ? 'the connection stalled (no data for 25 seconds)'
+        : (lastErr.message || String(lastErr));
+    }
+    var kind = lastErr && lastErr.kind === 'incomplete' ? 'incomplete' : 'download';
+    throw mkErr(kind, 'Could not download ' + fileName + ': ' + reason);
+  }
+
+  async function downloadAll() {
+    await openStore();
+    var queue = [];
+    for (var l = 0; l < LOADER.parts; l++) queue.push({ spec: LOADER, i: l });
+    queue.push({ spec: FRAMEWORK, i: 0 });
+    for (var w = 0; w < WASM.parts; w++) queue.push({ spec: WASM, i: w });
+    for (var d = 0; d < DATA.parts; d++) queue.push({ spec: DATA, i: d });
+
+    var results = new Map();
+    var next = 0;
+    var failure = null;
+
+    async function worker() {
+      for (;;) {
+        if (failure) return;
+        var item = queue[next++];
+        if (!item) return;
+        try {
+          results.set(partKey(item.spec, item.i), await fetchPart(item.spec, item.i));
+        } catch (e) {
+          failure = e;
+          return;
+        }
+      }
+    }
+
+    var workers = [];
+    for (var i = 0; i < Math.min(WORKERS, queue.length); i++) workers.push(worker());
+    await Promise.all(workers);
+    if (failure) throw failure;
+
+    function join(spec) {
+      // Compressed assets stay application/octet-stream; uncompressed assets
+      // carry their real MIME type (needed for application/wasm streaming).
+      var type = GZIP ? 'application/octet-stream' : spec.type;
+      if (spec.parts === 1) return new Blob([results.get(partKey(spec, 0))], { type: type });
+      var parts = [];
+      for (var j = 0; j < spec.parts; j++) parts.push(results.get(partKey(spec, j)));
+      var blob = new Blob(parts, { type: type });
+      if (blob.size !== spec.size) {
+        throw mkErr('incomplete', spec.outName + ' is incomplete after joining its chunks: got ' + blob.size + ' of ' + spec.size + ' bytes');
+      }
+      return blob;
+    }
+    var out = { framework: join(FRAMEWORK), wasm: join(WASM), data: join(DATA) };
+    out.loaderText = await join(LOADER).text();
+    results = null;
+    finished = new Map();
+    return out;
+  }
+
+  function canDecompressGzip() {
+    if (typeof DecompressionStream === 'undefined' || typeof TransformStream === 'undefined') return false;
+    try { new DecompressionStream('gzip'); return true; } catch (e) { return false; }
+  }
+
+  function decompressAll(compressed) {
+    function decompressOne(blob, spec) {
+      var key = spec.key;
+      var counted = new TransformStream({
+        transform: function (chunk, controller) {
+          rawCounts[key] += chunk.byteLength;
+          paint(false);
+          controller.enqueue(chunk);
+        }
+      });
+      var stream = blob.stream()
+        .pipeThrough(new DecompressionStream('gzip'))
+        .pipeThrough(counted);
+      return new Response(stream, { headers: { 'Content-Type': spec.type } }).blob().then(function (out) {
+        if (out.size !== spec.rawSize) {
+          throw mkErr('decompress', 'Unpacked ' + spec.outName + ' has the wrong size: got ' + out.size + ' bytes, expected ' + spec.rawSize + ' bytes.');
+        }
+        rawCounts[key] = spec.rawSize;
+        log('[ ok ]', 'gunzip ' + spec.name + ' \u2192 ' + spec.outName + ' (' + fmt(spec.rawSize) + ')', 'ok');
+        paint(true);
+        return out;
+      });
+    }
+
+    return Promise.all([
+      decompressOne(compressed.framework, FRAMEWORK),
+      decompressOne(compressed.wasm, WASM),
+      decompressOne(compressed.data, DATA)
+    ]).then(function (out) {
+      return { framework: out[0], wasm: out[1], data: out[2] };
+    });
+  }
+
+  function showBanner(msg, type) {
+    var div = document.createElement('div');
+    div.className = 'msg' + (type === 'error' ? ' error' : '');
+    div.innerHTML = msg;
+    warn.appendChild(div);
+    warn.style.display = 'block';
+    if (type !== 'error') {
+      setTimeout(function () {
+        div.remove();
+        if (!warn.children.length) warn.style.display = 'none';
+      }, 6000);
+    }
+  }
+
+  function describeError(e) {
+    var msg = String((e && e.message) || e || 'Unknown error');
+    var kind = (e && e.kind) || (/webgl/i.test(msg) ? 'webgl'
+      : /decompress|gzip/i.test(msg) ? 'decompress'
+      : /out of memory|could not allocate memory/i.test(msg) ? 'memory'
+      : /webassembly|wasm/i.test(msg) ? 'wasm'
+      : /loader/i.test(msg) ? 'loader'
+      : /failed to download|download/i.test(msg) ? 'download'
+      : 'startup');
+    switch (kind) {
+      case 'download':
+        return { title: 'Download failed', detail: msg,
+          hint: 'Check your internet connection, then press Retry. It goes on where it stopped.' };
+      case 'incomplete':
+        return { title: 'Download incomplete', detail: msg,
+          hint: 'A file did not arrive as it should. Press Retry to get it again; the rest is kept.' };
+      case 'decompress':
+        return { title: "Couldn't unpack the game data", detail: msg,
+          hint: "This browser can't decompress gzip-packed game files. Update to a recent version of Chrome, Edge, Firefox or Safari, then press Retry." };
+      case 'loader':
+        return { title: "Couldn't start the Unity loader", detail: msg,
+          hint: "The game's loader script failed to run. Press Retry; if it keeps happening, try another browser." };
+      case 'webgl':
+        return { title: 'WebGL 2 is not available', detail: msg,
+          hint: 'The game needs WebGL 2 with hardware acceleration. Enable hardware acceleration in your browser settings, update your graphics drivers, or try another browser.' };
+      case 'wasm':
+        return { title: "Couldn't compile the game engine", detail: msg,
+          hint: "Your browser failed to compile the game's WebAssembly code. Update your browser or try another one, then press Retry." };
+      case 'memory':
+        return { title: 'Out of memory', detail: msg,
+          hint: 'This device ran out of memory while starting the game. Close other tabs or apps, then press Retry.' };
+      default:
+        return { title: 'The game failed to start', detail: msg,
+          hint: 'Press Retry to try again. If it keeps failing, reload the page or try another browser.' };
+    }
+  }
+
+  function fail(e) {
+    console.error(e);
+    running = false;
+    if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
+    if (urls) {
+      try {
+        URL.revokeObjectURL(urls.dataUrl);
+        URL.revokeObjectURL(urls.codeUrl);
+        URL.revokeObjectURL(urls.frameworkUrl);
+      } catch (e2) { /* ignore */ }
+      urls = null;
+    }
+    var msg = String((e && e.message) || e);
+    var info = describeError(e);
+    prog.hidden = true;
+    log('[fail]', msg, 'fail');
+    errorTitle.textContent = info.title;
+    errorDetail.textContent = info.detail;
+    errorHint.textContent = info.hint;
+    errorBox.hidden = false;
+    retry.hidden = false;
+    retry.focus();
+  }
+
+  // The game's keys G (small window) and F (full screen) ask for a fixed picture size. In a browser Unity then goes on drawing at
+  // the size of the window, and only a corner of the picture is seen. So the canvas only takes sizes that fit the window.
+  function keepCanvasSize(ratio) {
+    ['width', 'height'].forEach(function (side) {
+      var real = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, side);
+      Object.defineProperty(canvas, side, {
+        configurable: true,
+        get: function () { return real.get.call(canvas); },
+        set: function (value) {
+          var fits = canvas.getBoundingClientRect()[side] * (ratio || window.devicePixelRatio || 1);
+          if (Math.abs(value - fits) <= 2) real.set.call(canvas, value);
+        }
+      });
+    });
+  }
+
+  // F = full screen, as in the game. The game believes it starts in full screen, so its own first press did nothing; and it would
+  // stretch the canvas alone. So the page does it, for the whole page, and passes on what the game's settings button asks for.
+  function fullScreenKey() {
+    var root = document.documentElement, pressed = -9999;
+    var enter = root.requestFullscreen || root.webkitRequestFullscreen;
+    var leave = document.exitFullscreen || document.webkitExitFullscreen;
+    var stage = document.getElementById('stage');
+    window.addEventListener('keydown', function (e) {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.code === 'KeyG') stage.classList.add('small');
+      if (e.code === 'KeyF') stage.classList.remove('small');
+    }, true);
+    if (!enter || !leave) return;
+    function on() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+    function set(want) {
+      if (want === on()) return;
+      var done = want ? enter.call(root) : leave.call(document);
+      if (done && done.catch) done.catch(function () { /* the browser said no */ });
+    }
+    function asked(want) {
+      return function () {
+        if (performance.now() - pressed > 1000) set(want); // else it is the game's answer to the same key
+        return Promise.resolve();
+      };
+    }
+    canvas.requestFullscreen = canvas.webkitRequestFullscreen = asked(true);
+    document.exitFullscreen = document.webkitExitFullscreen = asked(false);
+    window.addEventListener('keydown', function (e) {
+      if (e.code !== 'KeyF' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      pressed = performance.now();
+      set(!on());
+    }, true);
+  }
+
+  function start() {
+    if (running) return;
+    running = true;
+    home.classList.add('running');
+    loadEl.hidden = false;
+    errorBox.hidden = true;
+    prog.hidden = false;
+    partProgress = new Map();
+    rawCounts = { loader: LOADER.size, framework: 0, wasm: 0, data: 0 };
+    shown = 0;
+    fromStore = 0;
+    samples = [];
+    lastData = performance.now();
+    pBar.classList.remove('busy');
+    logEl.innerHTML = '';
+    warn.innerHTML = '';
+    warn.style.display = 'none';
+    phase = 'download';
+    startClock();
+
+    log('$', './play', 'cmd');
+    paint(true);
+
+    var compressed;
+    downloadAll().then(function (c) {
+      compressed = c;
+      log('[ ok ]', fromStore >= downloadTotal
+        ? 'the game was still stored in your browser \u00b7 ' + fmt(downloadTotal)
+        : 'downloaded ' + fmt(downloadTotal - fromStore) + (fromStore ? ' \u00b7 ' + fmt(fromStore) + ' was already stored' : ''), 'ok');
+      if (!GZIP) {
+        // Uncompressed build: the assembled Blobs are the real assets.
+        return compressed;
+      }
+      if (canDecompressGzip()) {
+        phase = 'decompress';
+        shown = 0;
+        paint(true);
+        return decompressAll(compressed).then(function (raw) {
+          raw.loaderText = compressed.loaderText;
+          compressed = null;
+          return raw;
+        });
+      }
+      // No native gzip support: hand the UnityWeb .unityweb blobs straight to
+      // Unity's loader, which detects the UnityWeb gzip marker and unpacks
+      // them with its built-in decoder.
+      if (!UNITY_GZ_FALLBACK) {
+        throw mkErr('decompress', "This browser can't decompress the gzip-packed game data (gzip decompression is unavailable).");
+      }
+      log('[warn]', 'native gzip unavailable; letting the Unity loader unpack the .unityweb files', 'warn');
+      rawCounts.framework = FRAMEWORK.rawSize;
+      rawCounts.wasm = WASM.rawSize;
+      rawCounts.data = DATA.rawSize;
+      paint(true);
+      return compressed;
+    }).then(function (raw) {
+      compressed = null;
+      phase = 'boot';
+      paint(true);
+      log('[ ok ]', 'launching unity runtime \u2026', 'ok');
+
+      // The Unity loader (build1.loader.js) was fetched as a chunk; evaluate it
+      // globally now so createUnityInstance() is defined.
+      if (typeof createUnityInstance !== 'function') {
+        try {
+          (0, eval)(raw.loaderText);
+        } catch (e) {
+          throw mkErr('loader', 'The Unity loader script failed to run: ' + ((e && e.message) || e));
+        }
+      }
+      raw.loaderText = null;
+
+      urls = {
+        frameworkUrl: URL.createObjectURL(raw.framework),
+        codeUrl: URL.createObjectURL(raw.wasm),
+        dataUrl: URL.createObjectURL(raw.data)
+      };
+      raw = null;
+
+      var config = {
+        dataUrl: urls.dataUrl,
+        frameworkUrl: urls.frameworkUrl,
+        codeUrl: urls.codeUrl,
+        streamingAssetsUrl: 'StreamingAssets',
+        companyName: 'LanPiaoPiao',
+        productName: 'PlantsVsZombiesRH',
+        productVersion: '3.8.1',
+        autoSyncPersistentDataPath: true,
+        showBanner: showBanner
+      };
+
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+        config.devicePixelRatio = 1;
+      }
+
+      keepCanvasSize(config.devicePixelRatio);
+      return createUnityInstance(canvas, config, function () { /* the pulsing bar is enough */ });
+    }).then(function (instance) {
+      stopClock();
+      fullScreenKey();
+      setTimeout(function () {
+        home.classList.add('hidden');
+        home.setAttribute('aria-hidden', 'true');
+        canvas.focus();
+        try {
+          URL.revokeObjectURL(urls.dataUrl);
+          URL.revokeObjectURL(urls.codeUrl);
+          URL.revokeObjectURL(urls.frameworkUrl);
+        } catch (e) { /* ignore */ }
+        urls = null;
+      }, 250);
+    }).catch(fail);
+  }
+
+  $('rotate-skip').addEventListener('click', function () { document.body.classList.add('upright-ok'); });
+  retry.addEventListener('click', start);
+  start();
+})();
+</script>
+</body>
+</html>
