@@ -37,94 +37,100 @@ body{
 #stage.small{width:min(1280px,100vw,177.778vh);height:auto;aspect-ratio:16/9}
 #unity-canvas{display:block;width:100%;height:100%;background:#000;outline:none}
 
-/* ---- home & loading screen ---- */
+/* ---- loading screen with custom background, spinning ring, and readout ---- */
 #home{
   position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;padding:3vh 5vw;text-align:center;
-  overflow:hidden;
-  background:#000 url('https://pvzfusion.wiki.gg/images/Day_map.png?772c1c') center/cover no-repeat;
-  transition:opacity .7s ease .25s,visibility 0s linear .95s;
+  align-items:center;padding:3vh 5vw;text-align:center;
+  overflow-y:auto;scrollbar-width:none;
+  background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.55)),url("https://pvzfusion.wiki.gg/images/Day_map.png?772c1c") center/cover no-repeat #000;
+  transition:opacity .7s ease .3s,visibility 0s linear 1s;
 }
-#home::before{
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(circle at center, rgba(0,0,0,.38) 0%, rgba(0,0,0,.68) 100%);
-  pointer-events:none;
-}
+#home::-webkit-scrollbar{display:none}
+/* the text goes first, then the background: Unity never shows through the letters */
 #home.hidden{opacity:0;visibility:hidden;pointer-events:none}
 #home.hidden #home-inner{opacity:0}
 #home-inner{
-  position:relative;z-index:1;
   margin:auto;display:flex;flex-direction:column;align-items:center;
-  gap:28px;width:100%;max-width:860px;
+  gap:22px;width:100%;
   transition:opacity .3s ease;
 }
-#home.running #home-inner{gap:18px}
-#start,#retry{
+#retry{
   appearance:none;border:0;cursor:pointer;font-family:inherit;font-weight:800;
-  background:var(--green);color:#031007;border-radius:8px;
-  box-shadow:0 6px 28px rgba(0,0,0,.6), 0 0 24px rgba(125,255,110,.35);
+  background:var(--green);color:#031007;border-radius:6px;
+  box-shadow:0 0 26px rgba(125,255,110,.32);
+  padding:.4em 1.15em;font-size:.92em;letter-spacing:.1em;text-transform:uppercase;
+  margin-top:.5em;
   transition:filter .12s ease,box-shadow .12s ease,transform .08s ease;
 }
-#start{
-  padding:.8em 1.8em;font-size:16px;
-  letter-spacing:.14em;text-transform:uppercase;
-}
-#retry{
-  padding:.5em 1.3em;font-size:.9em;letter-spacing:.1em;text-transform:uppercase;
-  margin-top:.6em;
-}
-#start:hover,#start:focus-visible,#retry:hover,#retry:focus-visible{
+#retry:hover,#retry:focus-visible{
   filter:brightness(1.12);outline:2px solid var(--green-hi);outline-offset:3px;
-  box-shadow:0 6px 30px rgba(0,0,0,.7), 0 0 34px rgba(125,255,110,.55);
+  box-shadow:0 0 34px rgba(125,255,110,.55);
 }
-#start:active,#retry:active{transform:translateY(1px)}
+#retry:active{transform:translateY(1px)}
 
-/* ---- loading ring & disclaimer ---- */
-#load{
+/* ---- spinning ring + percentage ---- */
+.ring-wrap{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:14px;width:100%;max-width:460px;flex:0 0 auto;
-  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-}
-.disclaimer{
-  font-size:12px;letter-spacing:.02em;
-  color:rgba(255,255,255,.62);
-  text-shadow:0 1px 4px rgba(0,0,0,.9);
-  margin:0;
-}
-.progress{
-  display:flex;flex-direction:column;align-items:center;gap:12px;
+  gap:14px;margin:0 auto;
 }
 .spinner{
-  width:54px;height:54px;border-radius:50%;
-  border:4px solid rgba(255,255,255,.18);
+  width:76px;height:76px;border-radius:50%;
+  border:6px solid rgba(141,255,122,.22);
   border-top-color:var(--green);
-  box-shadow:0 0 18px rgba(0,0,0,.55);
-  animation:pvz-spin .85s linear infinite;
-  will-change:transform;
+  box-shadow:0 0 18px rgba(125,255,110,.35);
+  animation:spin 1s linear infinite;
 }
-@keyframes pvz-spin{to{transform:rotate(360deg)}}
-.pct{
-  font-size:20px;font-weight:700;color:#fff;
+.ring-pct{
+  font-size:28px;font-weight:800;color:var(--green-hi);
   font-variant-numeric:tabular-nums;
-  text-shadow:0 2px 10px rgba(0,0,0,.9);
-  letter-spacing:.03em;
+  text-shadow:0 2px 10px rgba(0,0,0,.95),var(--glow);
 }
-.pdetail{
-  font-size:12px;color:rgba(255,255,255,.68);
-  font-variant-numeric:tabular-nums;
-  text-shadow:0 1px 4px rgba(0,0,0,.9);
-  min-height:1.2em;
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---- loading readout shown under the ring ---- */
+#load{
+  display:flex;flex-direction:column;align-items:stretch;text-align:left;
+  width:min(90vw, 780px);max-width:100%;flex:0 0 auto;
+  font-size:14px;line-height:1.5;
+  text-shadow:var(--glow);
+  background:rgba(2,5,3,.72);
+  border:1px solid rgba(141,255,122,.22);
+  border-radius:10px;
+  padding:14px 18px;
+  backdrop-filter:blur(4px);
 }
-.phase{display:none}
-.log{display:none}
-.error{
-  flex:0 0 auto;margin-top:.35em;padding:16px 20px;border-radius:10px;
-  background:rgba(10,12,10,.88);border:1px solid rgba(255,122,104,.4);
-  backdrop-filter:blur(6px);text-align:center;max-width:460px;
+.log{
+  display:flex;flex-direction:column;gap:.16em;flex:0 0 auto;
+  max-height:10.5em;overflow-y:auto;scrollbar-width:none;margin:0 0 .55em;
 }
-.error .etitle{color:var(--red);font-weight:700;font-size:15px;margin-bottom:6px}
-.error .detail{color:#f0f0f0;font-size:12px;line-height:1.5;margin-bottom:6px;word-break:break-word;white-space:pre-wrap}
-.error .hint{color:rgba(255,255,255,.65);font-size:12px;line-height:1.5;margin-bottom:4px;white-space:pre-wrap}
+.log::-webkit-scrollbar{display:none}
+.log:empty{display:none}
+.line{white-space:pre-wrap;word-break:break-word;color:var(--green-hi)}
+.line .tag{margin-right:1ch;color:var(--green-dim);white-space:pre}
+.line.cmd{color:var(--green)}
+.line.cmd .tag{color:var(--amber)}
+.line.ok .tag{color:var(--green)}
+.line.info{color:var(--green-dim)}
+.line.warn{color:var(--amber)}
+.line.warn .tag{color:var(--amber)}
+.line.fail{color:var(--red);text-shadow:0 0 7px rgba(255,122,104,.35)}
+.line.fail .tag{color:var(--red)}
+
+.progress{flex:0 0 auto;display:flex;flex-direction:column;gap:.3em;margin:.15em 0 .3em}
+.phead{display:flex;align-items:baseline;gap:1.2ch;font-size:.95em}
+.phase{color:var(--amber);letter-spacing:.06em}
+.pbar{
+  display:block;height:16px;padding:2px;border:1px solid var(--green-dim);border-radius:4px;overflow:hidden;
+}
+.pbar i{
+  display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;border-radius:2px;
+  background:var(--green);box-shadow:0 0 9px rgba(125,255,110,.45);transition:transform .15s linear;
+}
+.pdetail{min-height:3.1em;color:var(--green-dim);font-size:.86em;font-variant-numeric:tabular-nums;white-space:pre-wrap}
+.error{flex:0 0 auto;margin-top:.35em}
+.error .etitle{color:var(--red);font-weight:700;letter-spacing:.02em;margin-bottom:.3em;text-shadow:0 0 8px rgba(255,122,104,.35)}
+.error .detail{color:var(--green-hi);font-size:.86em;line-height:1.5;margin-bottom:.3em;word-break:break-word;white-space:pre-wrap}
+.error .hint{color:var(--green-dim);font-size:.9em;line-height:1.55;margin-bottom:.2em;white-space:pre-wrap}
 
 /* ---- in-game overlays ---- */
 #warn{
@@ -153,23 +159,44 @@ body{
 @media (orientation:portrait) and (pointer:coarse){
   body:not(.upright-ok) #rotate{display:flex}
 }
-@media (prefers-reduced-motion:reduce){#rotate svg,.pbar.busy{animation:none}}
+@media (prefers-reduced-motion:reduce){#rotate svg,.pbar.busy,.spinner{animation:none}}
 /* opacity runs outside the page's main thread, so this keeps moving while Unity blocks the page */
 .pbar.busy{animation:busy 1.2s ease-in-out infinite;will-change:opacity}
 @keyframes busy{50%{opacity:.35}}
+/* ---- optimized version ---- */
+#speed{position:fixed;right:14px;bottom:12px;font-size:12px;line-height:1.7;text-align:right;color:var(--green);opacity:.75}
+#speed button{padding:0;border:0;background:none;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+#speed button:hover{color:#fff}
+#speed label{display:block;cursor:pointer}
+#speed input{vertical-align:middle;accent-color:var(--green)}
+/* ---- secret debug panel: ?debug=1 or ` key ---- */
+#debug{
+  position:fixed;left:8px;bottom:8px;z-index:50;max-width:min(440px,60vw);padding:8px 10px;
+  background:rgba(0,0,0,.72);border:1px solid var(--green-faint);border-radius:6px;
+  color:var(--green);font-size:12px;line-height:1.45;pointer-events:none;
+}
+#debug pre{margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+#debug button{
+  pointer-events:auto;margin-top:6px;padding:.25em .9em;border:0;border-radius:4px;cursor:pointer;
+  font:inherit;font-weight:700;background:var(--green);color:#031007;
+}
+#debug-show{
+  position:fixed;left:4px;bottom:4px;z-index:50;padding:1px 6px;border:0;border-radius:4px;cursor:pointer;
+  font:inherit;font-size:11px;background:rgba(0,0,0,.6);color:var(--green);opacity:.6;
+}
+#debug-show:hover{opacity:1}
 noscript{position:absolute;inset:0;display:grid;place-items:center;background:#020503;font-size:18px}
 
 @media (max-aspect-ratio: 4/3){
-  /* the game stays 16:9 with black bars; the start and loading screen may use the whole window */
+  /* the game stays 16:9 with black bars; the loading screen may use the whole window */
   #home{position:fixed}
   #load{font-size:13px;width:min(92vw,780px)}
 }
-@media (max-width:640px){
-  }
 @media (max-height:520px){
   #home{padding:2.5vh 5vw}
-  #home-inner{gap:12px}
-  #home.running #home-inner{gap:8px}
+  #home-inner{gap:10px}
+  .spinner{width:56px;height:56px;border-width:5px}
+  .ring-pct{font-size:22px}
   #load{font-size:12px}
 }
 </style>
@@ -188,17 +215,23 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
   <div id="warn"></div>
   <div id="home">
     <div id="home-inner">
+      <div class="ring-wrap" id="ring-wrap">
+        <div class="spinner" id="spinner" aria-hidden="true"></div>
+        <div class="ring-pct" id="p-pct">0%</div>
+      </div>
+
+      <div id="speed" hidden>
+        <span id="speed-text"></span> <button id="speed-switch" type="button"></button>
+        <label id="fps30-row" hidden><input id="fps30" type="checkbox"> limit to 30 fps</label>
+      </div>
 
       <div id="load">
-        <p class="disclaimer">game will take a while to load on first boot</p>
         <div class="log" id="log" role="log" aria-live="polite"></div>
 
         <div class="progress" id="prog">
-          <div class="spinner" id="p-bar" aria-hidden="true"></div>
-          <span class="phase" id="p-phase">download</span>
-          <span class="pct" id="p-pct">0%</span>
+          <div class="phead"><span class="phase" id="p-phase">download</span></div>
+          <span class="pbar" id="p-bar" aria-hidden="true"><i id="p-fill"></i></span>
           <div class="pdetail" id="detail"></div>
-          <i id="p-fill" hidden></i>
         </div>
 
         <div class="error" id="error" role="alert" hidden>
@@ -207,11 +240,15 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
           <div class="hint" id="error-hint"></div>
           <button id="retry" type="button">Retry</button>
         </div>
+      </div>
     </div>
   </div>
 
   <noscript>JavaScript is required to play.</noscript>
 </div>
+
+<div id="debug" hidden><pre id="debug-text"></pre><button id="debug-copy" type="button" tabindex="-1">Copy report</button> <button id="debug-hide" type="button" tabindex="-1">Hide</button></div>
+<button id="debug-show" type="button" tabindex="-1" hidden>debug</button>
 
 <script>
 (function () {
@@ -231,12 +268,12 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
   //  - Uncompressed build (Compression Format: Disabled): plain build1.data /
   //    build1.wasm / build1.framework.js; reassembled Blobs are handed straight
   //    to Unity with their proper MIME types (no decompression step).
-  var LOADER = { sums: ["5784e2492b63082a"], key: 'loader', name: 'build6.loader.js', outName: 'build6.loader.js', size: 22267, rawSize: 22267, parts: 1, type: 'application/javascript' };
-  var DATA = { sums: ["78702c0330416313", "cb9d5e5d2dac7901", "321ac1d66d4a7d1e", "67cf6ccc8fce853a", "dca48249a34a7bb7", "19aceb914582201a", "953eda87d11b7d50", "e6a7da963b255bc6", "f1c4db9c1bf3062d", "3ad2514f8689bc9b", "be6697f2e423cbc9", "812f13e203b39866", "a90b0311d5c8e7eb", "34a68a1e7b5b0668", "a7a02542c69c437b", "74524ae5c7752cb9", "2b1eff718c00539e", "cf966502b7b15c6c", "e970cb87faeedf74", "f05e27fae0ad1055", "b603917079d683f7", "7d3e17e5e764064d", "bcec1d736f6f4331", "6d0403725b233d7d", "9c751a6516f64f76", "5fd6f63a765eba89", "20ae96342edcab9b", "dbc949010a1ddd8b", "e48d22dde6db5632", "df812e9516629690", "a50607379092e226", "1a5b644d75d6e9b6", "40ebeaab3ee7685b", "04c0898d3d56d0ab", "775890aae3eb8838", "5efac69412c3844d", "cbc0bf396d16579d", "92c385c82766b39b", "e75fe800c5deef85", "5ba318213f7341a4", "e7ec25ad951e9bf5", "d3981e7b424283cd"], key: 'data', name: 'build6.data', outName: 'build6.data', size: 617765728, rawSize: 617765728, parts: 42, type: 'application/octet-stream' };
-  var WASM = { sums: ["73c853a79841691f", "367daf050d8626d7", "11923865e088a26c"], key: 'wasm', name: 'build6.wasm', outName: 'build6.wasm', size: 33318235, rawSize: 33318235, parts: 3, type: 'application/wasm' };
-  var FRAMEWORK = { sums: ["4d91e0121fa1210e"], key: 'framework', name: 'build6.framework.js', outName: 'build6.framework.js', size: 440151, rawSize: 440151, parts: 1, type: 'application/javascript' };
+  var LOADER = { sums: ["5784e2492b63082a"], key: 'loader', name: 'build8.loader.js', outName: 'build8.loader.js', size: 22267, rawSize: 22267, parts: 1, type: 'application/javascript' };
+  var DATA = { sums: ["8ee5e101cba1d782", "cb9d5e5d2dac7901", "321ac1d66d4a7d1e", "67cf6ccc8fce853a", "dca48249a34a7bb7", "19aceb914582201a", "953eda87d11b7d50", "e6a7da963b255bc6", "f1c4db9c1bf3062d", "3ad2514f8689bc9b", "be6697f2e423cbc9", "812f13e203b39866", "a90b0311d5c8e7eb", "34a68a1e7b5b0668", "a7a02542c69c437b", "74524ae5c7752cb9", "2b1eff718c00539e", "cf966502b7b15c6c", "e970cb87faeedf74", "f05e27fae0ad1055", "b603917079d683f7", "7d3e17e5e764064d", "bcec1d736f6f4331", "6d0403725b233d7d", "9c751a6516f64f76", "5fd6f63a765eba89", "20ae96342edcab9b", "dbc949010a1ddd8b", "e48d22dde6db5632", "df812e9516629690", "a50607379092e226", "1a5b644d75d6e9b6", "40ebeaab3ee7685b", "04c0898d3d56d0ab", "775890aae3eb8838", "5efac69412c3844d", "cbc0bf396d16579d", "92c385c82766b39b", "e75fe800c5deef85", "5ba318213f7341a4", "6fc6dd38a9d881dc", "f78d6f9c0ee20e95"], key: 'data', name: 'build8.data', outName: 'build8.data', size: 617766713, rawSize: 617766713, parts: 42, type: 'application/octet-stream' };
+  var WASM = { sums: ["13b34aacec264a5a", "a88521d99ba95ce6", "03c0749ac3d2e56a"], key: 'wasm', name: 'build8.wasm', outName: 'build8.wasm', size: 33319760, rawSize: 33319760, parts: 3, type: 'application/wasm' };
+  var FRAMEWORK = { sums: ["2a8d665f0ed75c7c"], key: 'framework', name: 'build8.framework.js', outName: 'build8.framework.js', size: 440238, rawSize: 440238, parts: 1, type: 'application/javascript' };
   var SPECS = [LOADER, DATA, WASM, FRAMEWORK];
-  var BUILD_ID = '52acd7d8cca5';
+  var BUILD_ID = '20807143aa31';
 
   var params = new URLSearchParams(location.search);
   var mode = params.get('cdn');
@@ -308,7 +345,9 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     if (phase === 'boot') {
       phaseEl.textContent = 'starting the game';
       pctEl.textContent = '100%';
-      detailEl.textContent = 'Starting the game...';
+      pFill.style.transform = 'scaleX(1)';
+      pBar.classList.add('busy');
+      detailEl.textContent = 'This can take a minute. The page may not react until it is done.';
       return;
     }
 
@@ -671,14 +710,14 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
 
   // The game's keys G (small window) and F (full screen) ask for a fixed picture size. In a browser Unity then goes on drawing at
   // the size of the window, and only a corner of the picture is seen. So the canvas only takes sizes that fit the window.
-  function keepCanvasSize(ratio) {
+  function keepCanvasSize() {
     ['width', 'height'].forEach(function (side) {
       var real = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, side);
       Object.defineProperty(canvas, side, {
         configurable: true,
         get: function () { return real.get.call(canvas); },
         set: function (value) {
-          var fits = canvas.getBoundingClientRect()[side] * (ratio || window.devicePixelRatio || 1);
+          var fits = canvas.getBoundingClientRect()[side] * pixelRatio();
           if (Math.abs(value - fits) <= 2) real.set.call(canvas, value);
         }
       });
@@ -719,9 +758,137 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     }, true);
   }
 
+  // Secret debug mode: the key above Tab, or ?debug=1. Everything stays on this computer; the button
+  // copies it as text for a bug report.
+  var game = null, debugOn = false, problems = [];
+  function problem(text) {
+    text = String(text).replace(/\s+/g, ' ').slice(0, 300);
+    var last = problems[problems.length - 1];
+    if (last && last.text === text) { last.count++; return; }
+    problems.push({ text: text, count: 1, at: Math.round(performance.now() / 1000) });
+    if (problems.length > 30) problems.shift();
+  }
+  window.addEventListener('error', function (e) { problem(e.message || 'error'); });
+  window.addEventListener('unhandledrejection', function (e) { problem((e.reason && e.reason.message) || e.reason); });
+  var consoleError = console.error;
+  console.error = function () {
+    problem(Array.prototype.map.call(arguments, function (a) { return (a && a.message) || a; }).join(' '));
+    consoleError.apply(console, arguments);
+  };
+
+  function debugMode() {
+    if (debugOn) return;
+    debugOn = true;
+    var box = $('debug'), text = $('debug-text'), copy = $('debug-copy');
+    var frames = 0, slowest = 0, before = performance.now(), since = before, fps = 0, worst = 0, gpu = '';
+    box.hidden = false;
+    function mb(n) { return Math.round(n / 1048576) + ' MB'; }
+    function card() {
+      if (gpu || !game) return gpu;
+      try {
+        var gl = canvas.getContext('webgl2'), info = gl.getExtension('WEBGL_debug_renderer_info');
+        gpu = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) +
+          '\n' + 'compressed pictures: ' + (gl.getExtension('WEBGL_compressed_texture_s3tc') ? 'yes' : 'NO (needs much more memory)');
+      } catch (e) { gpu = 'unknown'; }
+      return gpu;
+    }
+    function report(all) {
+      var lines = [
+        'build ' + BUILD_ID + ' \u00b7 ' + (game ? 'running' : phase) + (optimized ? ' \u00b7 ' + 'optimized' : ''),
+        fps + ' fps \u00b7 slowest frame ' + worst + ' ms',
+        'picture ' + canvas.width + 'x' + canvas.height + ' \u00b7 window ' + innerWidth + 'x' + innerHeight + ' \u00b7 scale ' + (window.devicePixelRatio || 1)
+      ];
+      var memory = [];
+      if (game && game.Module && game.Module.HEAPU8) memory.push('game ' + mb(game.Module.HEAPU8.length));
+      if (performance.memory) memory.push('page ' + mb(performance.memory.usedJSHeapSize));
+      if (navigator.deviceMemory) memory.push('computer ' + navigator.deviceMemory + (navigator.deviceMemory >= 8 ? '+' : '') + ' GB');
+      if (memory.length) lines.push('memory: ' + memory.join(' \u00b7 '));
+      if (card()) lines.push('graphics: ' + gpu);
+      if (all) lines.push('browser: ' + navigator.userAgent, 'processor threads: ' + (navigator.hardwareConcurrency || '?'));
+      var errors = all ? problems : problems.slice(-3);
+      lines.push('errors: ' + problems.reduce(function (n, p) { return n + p.count; }, 0));
+      errors.forEach(function (p) { lines.push('  ' + p.at + 's' + (p.count > 1 ? ' x' + p.count : '') + ' ' + (all ? p.text : p.text.slice(0, 110))); });
+      return lines.join('\n');
+    }
+    function tick(now) {
+      frames++;
+      slowest = Math.max(slowest, now - before);
+      before = now;
+      if (now - since >= 1000) {
+        fps = Math.round(frames * 1000 / (now - since));
+        worst = Math.round(slowest);
+        frames = 0; slowest = 0; since = now;
+        text.textContent = report(false);
+      }
+      requestAnimationFrame(tick);
+    }
+    text.textContent = report(false);
+    requestAnimationFrame(tick);
+    function show(open) {
+      box.hidden = !open;
+      $('debug-show').hidden = open;
+      if (game) canvas.focus();
+    }
+    $('debug-hide').addEventListener('click', function () { show(false); });
+    $('debug-show').addEventListener('click', function () { show(true); });
+    copy.addEventListener('click', function () {
+      var said = function (word) { copy.textContent = word; setTimeout(function () { copy.textContent = 'Copy report'; }, 1500); };
+      if (!navigator.clipboard) { said('Not possible here'); return; }
+      navigator.clipboard.writeText(report(true)).then(function () { said('Copied'); }, function () { said('Not possible here'); });
+      if (game) canvas.focus();
+    });
+  }
+
+  if (params.get('debug') === '1') debugMode();
+  // The key above Tab opens and closes it at any time, also in a running level.
+  window.addEventListener('keydown', function (e) {
+    if (e.code !== 'Backquote' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!debugOn) debugMode();
+    else $($('debug').hidden ? 'debug-show' : 'debug-hide').click();
+  }, true);
+
+  // Optimized version, for weak computers: the game loads its pictures at half size (Assets/WebOptimized in the Unity project reads
+  // window.pvzOptimized), draws at most OPTIMIZED_WIDTH pixels wide, and, if wanted, only 30 times a second. The choices are remembered.
+  var OPTIMIZED_WIDTH = 1280;
+  var CAN_OPTIMIZE = true;
+  function saved(name) { try { return localStorage.getItem(name) === '1'; } catch (e) { return false; } }
+  function remember(name, on) { try { localStorage.setItem(name, on ? '1' : '0'); } catch (e) { /* private window */ } }
+  var optimized = CAN_OPTIMIZE && saved('pvz-optimized'), slow = saved('pvz-30fps');
+  if (saved('pvz-low-end')) { slow = false; remember('pvz-30fps', false); remember('pvz-low-end', false); } // a mode that is gone
+  function showSpeed() {
+    $('speed').hidden = !CAN_OPTIMIZE;
+    $('speed-text').textContent = optimized ? 'optimized version is on.' : 'low performance?';
+    $('speed-switch').textContent = optimized ? 'click here to use normal version' : 'click here to use optimized version';
+    $('fps30-row').hidden = !optimized;
+    $('fps30').checked = slow;
+  }
+  $('speed-switch').addEventListener('click', function () { optimized = !optimized; remember('pvz-optimized', optimized); showSpeed(); });
+  $('fps30').addEventListener('change', function () { slow = this.checked; remember('pvz-30fps', slow); });
+  showSpeed();
+
+  function pixelRatio() {
+    var ratio = window.devicePixelRatio || 1;
+    if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) ratio = 1;
+    if (optimized) ratio = Math.min(ratio, OPTIMIZED_WIDTH / Math.max(1, canvas.getBoundingClientRect().width));
+    return ratio;
+  }
+
+  // Lets only every second (or fourth...) picture through. Callbacks of the same moment go together.
+  function limitTo30() {
+    var real = window.requestAnimationFrame.bind(window), last = -1000;
+    window.requestAnimationFrame = function (callback) {
+      return real(function step(now) {
+        if (now !== last && now - last < 1000 / 30 - 4) { real(step); return; }
+        last = now;
+        callback(now);
+      });
+    };
+  }
+
   function start() {
     if (running) return;
     running = true;
+    $('speed').hidden = true;
     home.classList.add('running');
     loadEl.hidden = false;
     errorBox.hidden = true;
@@ -810,13 +977,17 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
         showBanner: showBanner
       };
 
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        config.devicePixelRatio = 1;
-      }
-
-      keepCanvasSize(config.devicePixelRatio);
+      window.pvzOptimized = optimized;
+      config.devicePixelRatio = pixelRatio();
+      if (optimized && slow) limitTo30();
+      keepCanvasSize();
       return createUnityInstance(canvas, config, function () { /* the pulsing bar is enough */ });
     }).then(function (instance) {
+      game = instance;
+      var follow = function () { game.Module.devicePixelRatio = pixelRatio(); };
+      follow();
+      window.addEventListener('resize', follow);
+      if (window.ResizeObserver) new ResizeObserver(follow).observe(canvas);
       stopClock();
       fullScreenKey();
       setTimeout(function () {
@@ -835,6 +1006,8 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
 
   $('rotate-skip').addEventListener('click', function () { document.body.classList.add('upright-ok'); });
   retry.addEventListener('click', start);
+
+  // Start loading automatically when the file is opened
   start();
 })();
 </script>
